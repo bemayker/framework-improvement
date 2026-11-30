@@ -23,11 +23,21 @@ test.describe("TEST-08 footer app version", () => {
 
     await page.goto("/");
 
-    const { version } = (await (await versionResponse).json()) as { version: string };
+    const { version, commit } = (await (await versionResponse).json()) as {
+      version: string;
+      commit?: unknown;
+    };
+    // The stack may be built with or without BUILD_COMMIT: the footer shows the
+    // commit only when the backend reports a usable one ("unknown" is not one).
+    const hasUsableCommit =
+      typeof commit === "string" && commit.trim() !== "" && commit !== "unknown";
+    const expectedText = hasUsableCommit
+      ? `Task Notes v${version} (${commit.slice(0, 7)})`
+      : `Task Notes v${version}`;
     const footer = page.getByTestId("app-footer");
     await expect(footer).toBeVisible();
     await expect(page.getByTestId("app-version")).toBeVisible();
-    await expect(footer).toHaveText(`Task Notes v${version}`);
+    await expect(footer).toHaveText(expectedText);
   });
 
   test("shows only the app name when the version endpoint fails", async ({ page }) => {

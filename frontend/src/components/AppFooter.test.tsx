@@ -14,13 +14,29 @@ describe("AppFooter", () => {
     fetchBackendVersionMock.mockReset();
   });
 
-  it("shows the backend version once it resolves", async () => {
-    fetchBackendVersionMock.mockResolvedValue("9.8.7");
+  it("shows the first 7 characters of the build commit next to the version", async () => {
+    fetchBackendVersionMock.mockResolvedValue({
+      version: "9.8.7",
+      commit: "0123456",
+    });
+
+    render(<AppFooter />);
+
+    expect(await screen.findByTestId("app-version")).toHaveTextContent("v9.8.7");
+    expect(screen.getByTestId("app-commit")).toHaveTextContent("(0123456)");
+    expect(screen.getByTestId("app-footer").textContent).toBe(
+      "Task Notes v9.8.7 (0123456)",
+    );
+  });
+
+  it("shows the version alone when the backend reports no usable commit", async () => {
+    fetchBackendVersionMock.mockResolvedValue({ version: "9.8.7", commit: null });
 
     render(<AppFooter />);
 
     expect(await screen.findByTestId("app-version")).toHaveTextContent("v9.8.7");
     expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes v9.8.7");
+    expect(screen.queryByTestId("app-commit")).not.toBeInTheDocument();
   });
 
   it("shows only the app name when the version request fails", async () => {
@@ -32,6 +48,7 @@ describe("AppFooter", () => {
     await Promise.resolve();
     expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes");
     expect(screen.queryByTestId("app-version")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("app-commit")).not.toBeInTheDocument();
   });
 
   it("shows only the app name while the version is loading", () => {
