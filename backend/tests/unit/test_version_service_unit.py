@@ -39,3 +39,33 @@ def test_get_app_version_returns_unknown_when_distribution_not_installed(monkeyp
     monkeypatch.setattr(version_service, "version", raise_not_found)
 
     assert version_service.get_app_version() == version_service.UNKNOWN_VERSION
+
+
+def test_get_build_commit_returns_configured_value_when_set(monkeypatch):
+    """Happy path: a value of 12 characters or fewer is returned unchanged."""
+    monkeypatch.setenv("BUILD_COMMIT", "abc1234")
+
+    assert version_service.get_build_commit() == "abc1234"
+
+
+def test_get_build_commit_returns_unknown_when_unset(monkeypatch):
+    """Edge case: with BUILD_COMMIT unset the default sentinel is returned."""
+    monkeypatch.delenv("BUILD_COMMIT", raising=False)
+
+    assert version_service.get_build_commit() == "unknown"
+
+
+def test_get_build_commit_truncates_to_first_12_characters(monkeypatch):
+    """A full 40-character sha is cut to its first 12 characters."""
+    sha = "07d1ef9b1c2a3d4e5f60718293a4b5c6d7e8f901"
+    monkeypatch.setenv("BUILD_COMMIT", sha)
+
+    assert version_service.get_build_commit() == sha[:12] == "07d1ef9b1c2a"
+
+
+def test_get_build_commit_keeps_value_of_exactly_12_characters(monkeypatch):
+    """Boundary: a 12-character value is not shortened."""
+    monkeypatch.setenv("BUILD_COMMIT", "07d1ef9b1c2a")
+
+    assert version_service.BUILD_COMMIT_LENGTH == 12
+    assert version_service.get_build_commit() == "07d1ef9b1c2a"
