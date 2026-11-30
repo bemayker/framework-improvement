@@ -26,7 +26,10 @@ describe("version API client", () => {
   it("requests GET /api/version from the default base URL and returns the version", async () => {
     fetchMock.mockResolvedValue(okResponse({ version: "0.1.0" }));
 
-    await expect(fetchBackendVersion()).resolves.toBe("0.1.0");
+    await expect(fetchBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: null,
+    });
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith("http://localhost:8010/api/version");
@@ -45,6 +48,28 @@ describe("version API client", () => {
     expect(fetchMock).toHaveBeenCalledWith(
       "https://notes.example.test/api/version",
     );
+  });
+
+  it("returns the commit cut to its first 7 characters", async () => {
+    fetchMock.mockResolvedValue(
+      okResponse({ version: "0.1.0", commit: "0123456789ab" }),
+    );
+
+    await expect(fetchBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: "0123456",
+    });
+  });
+
+  it("returns a null commit when the commit is missing, blank or unknown", async () => {
+    for (const commit of [undefined, null, 5, "   ", "", "unknown"]) {
+      fetchMock.mockResolvedValue(okResponse({ version: "0.1.0", commit }));
+
+      await expect(fetchBackendVersion()).resolves.toEqual({
+        version: "0.1.0",
+        commit: null,
+      });
+    }
   });
 
   it("throws when the response is not OK", async () => {
