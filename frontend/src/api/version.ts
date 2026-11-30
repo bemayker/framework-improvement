@@ -6,6 +6,10 @@ const VERSION_URL = `${API_BASE_URL}/api/version`;
 // metadata is missing: a misconfiguration, never a version to display.
 const UNKNOWN_VERSION_SENTINEL = "unknown";
 
+// Answer of backend/app/core/config.py (DEFAULT_BUILD_COMMIT) when the build
+// commit was not injected: no commit to display.
+const UNKNOWN_COMMIT_SENTINEL = "unknown";
+
 const COMMIT_DISPLAY_LENGTH = 7;
 
 export type AppVersion = {
@@ -19,7 +23,7 @@ function shortCommit(commit: unknown): string | null {
     return null;
   }
   const trimmed = commit.trim();
-  if (trimmed === "" || trimmed === UNKNOWN_VERSION_SENTINEL) {
+  if (trimmed === "" || trimmed === UNKNOWN_COMMIT_SENTINEL) {
     return null;
   }
   return trimmed.slice(0, COMMIT_DISPLAY_LENGTH);
