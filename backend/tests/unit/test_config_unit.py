@@ -96,6 +96,32 @@ def test_settings_cors_origins_defaults_when_unset(monkeypatch):
     assert get_settings().cors_origins == DEFAULT_CORS_ORIGINS == ("http://localhost:5183",)
 
 
+def test_settings_cors_origins_strips_trailing_slash(monkeypatch):
+    """BUG-02: a trailing slash is dropped so the entry matches the browser's Origin."""
+    monkeypatch.setenv("CORS_ORIGINS", "http://localhost:5183/")
+
+    assert get_settings().cors_origins == ("http://localhost:5183",)
+
+
+def test_settings_cors_origins_strips_trailing_slash_per_entry(monkeypatch):
+    """Entries with and without a trailing slash are each normalized."""
+    monkeypatch.setenv("CORS_ORIGINS", "https://a.example/, https://b.example ,https://c.example//")
+
+    assert get_settings().cors_origins == (
+        "https://a.example",
+        "https://b.example",
+        "https://c.example",
+    )
+
+
+@pytest.mark.parametrize("slash_only", ["/", " / , "])
+def test_settings_cors_origins_slash_only_value_falls_back_to_default(monkeypatch, slash_only):
+    """Edge case: entries that are only slashes reduce to empty and use the default."""
+    monkeypatch.setenv("CORS_ORIGINS", slash_only)
+
+    assert get_settings().cors_origins == DEFAULT_CORS_ORIGINS
+
+
 @pytest.mark.parametrize("blank", ["", "   ", " , "])
 def test_settings_cors_origins_treats_blank_value_as_unset(monkeypatch, blank):
     """A blank CORS_ORIGINS falls back to the default rather than allowing nothing."""
