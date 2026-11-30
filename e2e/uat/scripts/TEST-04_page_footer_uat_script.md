@@ -6,7 +6,7 @@
 - Repository checked out locally, on branch `feature/TEST-04-page-footer` (or later, once merged, on `main`).
 - Copy `.env.example` to `.env` in the repository root (defaults are usable as-is for local UAT).
 - No other process bound to ports `5173` (frontend) or `8000` (backend).
-- Have the backend's `GET /api/version` answer open (for example `http://localhost:8000/api/version` in a browser tab) so the tester can read the current `version` — the footer's expected version comes from that response (TEST-08), not from `frontend/package.json` and not from this document.
+- Have the backend's `GET /api/version` answer open (for example `http://localhost:8010/api/version` in a browser tab) so the tester can read the current `version` — the footer's expected version comes from that response (TEST-08), not from `frontend/package.json` and not from this document.
 
 ## Test Environment Setup
 

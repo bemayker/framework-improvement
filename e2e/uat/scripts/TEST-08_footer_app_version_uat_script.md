@@ -4,7 +4,7 @@
 
 - Docker and Docker Compose installed and running.
 - Repository checked out on branch `feature/TEST-08-footer-app-version` (or `main` once merged).
-- Frontend dependencies installed (`npm --prefix frontend install`) for step 13.
+- Frontend dependencies installed (`npm --prefix frontend install`) for step 11.
 
 ## Test Environment Setup
 
