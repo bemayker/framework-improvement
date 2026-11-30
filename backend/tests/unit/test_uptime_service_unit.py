@@ -1,5 +1,7 @@
 """Unit tests for the uptime service (TEST-07)."""
 
+import pytest
+
 from app.services import uptime_service
 
 
@@ -8,7 +10,8 @@ def test_get_uptime_returns_seconds_elapsed_since_process_start(monkeypatch):
     start = uptime_service._PROCESS_STARTED_MONOTONIC
     monkeypatch.setattr(uptime_service.time, "monotonic", lambda: start + 42.5)
 
-    assert uptime_service.get_uptime().uptime_seconds == 42.5
+    # (start + 42.5) - start is not exact in binary floating point for a large clock reading.
+    assert uptime_service.get_uptime().uptime_seconds == pytest.approx(42.5)
 
 
 def test_get_uptime_returns_zero_when_no_time_has_elapsed(monkeypatch):
