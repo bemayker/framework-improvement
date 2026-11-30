@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import AppFooter from "./AppFooter";
 import { getAppVersion } from "../api/version";
 
@@ -38,6 +38,8 @@ describe("AppFooter", () => {
     render(<AppFooter />);
 
     await waitFor(() => expect(getAppVersionMock).toHaveBeenCalledTimes(1));
+    // The mock is called on mount, so let the rejection and its handler settle before asserting.
+    await act(async () => {});
     const footer = screen.getByTestId("app-footer");
     expect(footer.textContent).toBe("Task Notes");
     expect(screen.queryByTestId("app-footer-version")).not.toBeInTheDocument();
