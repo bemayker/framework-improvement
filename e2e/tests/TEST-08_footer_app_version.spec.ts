@@ -24,8 +24,10 @@ test.describe("TEST-08 footer shows the app version", () => {
 
     const { version } = (await (await versionResponse).json()) as { version: string };
     const footer = page.getByTestId("app-footer");
-    await expect(footer).toHaveText(`Task Notes v${version}`);
-    await expect(page.getByTestId("app-footer-version")).toBeVisible();
+    // TEST-10 appends the build commit whenever BUILD_COMMIT is set, so the
+    // footer is no longer exactly `Task Notes v{version}`.
+    await expect(page.getByTestId("app-footer-version")).toHaveText(`v${version}`);
+    await expect(footer).toContainText(`Task Notes v${version}`);
   });
 
   test("renders the footer without a version when /api/version fails", async ({ page }) => {

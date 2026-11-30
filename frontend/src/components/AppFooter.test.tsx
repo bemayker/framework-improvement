@@ -14,12 +14,25 @@ describe("AppFooter", () => {
     getAppVersionMock.mockReset();
   });
 
-  it("shows the version the backend reports once it resolves", async () => {
-    getAppVersionMock.mockResolvedValue("4.5.6");
+  it("shows the first 7 characters of the commit next to the version", async () => {
+    getAppVersionMock.mockResolvedValue({ version: "4.5.6", commit: "0123456" });
 
     render(<AppFooter />);
 
     expect(await screen.findByTestId("app-footer-version")).toHaveTextContent("v4.5.6");
+    expect(screen.getByTestId("app-footer-commit")).toHaveTextContent("(0123456)");
+    expect(screen.getByTestId("app-footer").textContent).toBe(
+      "Task Notes v4.5.6 (0123456)",
+    );
+  });
+
+  it("shows the version alone when the commit is unusable", async () => {
+    getAppVersionMock.mockResolvedValue({ version: "4.5.6", commit: null });
+
+    render(<AppFooter />);
+
+    expect(await screen.findByTestId("app-footer-version")).toHaveTextContent("v4.5.6");
+    expect(screen.queryByTestId("app-footer-commit")).not.toBeInTheDocument();
     expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes v4.5.6");
   });
 
@@ -30,6 +43,7 @@ describe("AppFooter", () => {
 
     expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes");
     expect(screen.queryByTestId("app-footer-version")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("app-footer-commit")).not.toBeInTheDocument();
   });
 
   it("renders without the version when it cannot be resolved", async () => {
@@ -43,6 +57,7 @@ describe("AppFooter", () => {
     const footer = screen.getByTestId("app-footer");
     expect(footer.textContent).toBe("Task Notes");
     expect(screen.queryByTestId("app-footer-version")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("app-footer-commit")).not.toBeInTheDocument();
     expect(footer).not.toHaveTextContent(/undefined|null|unknown/);
   });
 
