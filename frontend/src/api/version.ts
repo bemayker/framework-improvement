@@ -14,7 +14,7 @@ const VERSION_URL = `${API_BASE_URL}/api/version`;
 
 // The backend answers with this placeholder when its package metadata or
 // build commit is missing; it is not a value, so the client treats it as unresolved.
-const UNKNOWN_VERSION = "unknown";
+const UNKNOWN_SENTINEL = "unknown";
 
 const SHORT_COMMIT_LENGTH = 7;
 
@@ -23,7 +23,7 @@ function shortCommit(commit: unknown): string | null {
   if (
     typeof commit !== "string" ||
     commit.trim() === "" ||
-    commit === UNKNOWN_VERSION
+    commit === UNKNOWN_SENTINEL
   ) {
     return null;
   }
@@ -46,7 +46,7 @@ export async function fetchBackendVersion(): Promise<BackendVersion> {
   if (
     typeof version !== "string" ||
     version.trim() === "" ||
-    version === UNKNOWN_VERSION
+    version === UNKNOWN_SENTINEL
   ) {
     throw new Error("The backend did not report a usable version");
   }
