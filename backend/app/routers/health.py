@@ -6,6 +6,10 @@ from fastapi.responses import JSONResponse
 from app.schemas.health import DatabaseTarget, HealthResponse
 from app.services import health_service
 
+# The service's identity, not a deployment-dependent value: it is the same
+# wherever the code runs, so it is a constant and not an environment setting.
+SERVICE_NAME = "framework-improvement"
+
 router = APIRouter(prefix="/api", tags=["health"])
 
 
@@ -22,6 +26,7 @@ def get_health() -> Response:
     """
     report = health_service.get_health()
     body = HealthResponse(
+        service=SERVICE_NAME,
         status=report.status,
         database=DatabaseTarget(host=report.host, port=report.port),
     )

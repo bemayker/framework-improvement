@@ -19,5 +19,6 @@ class DatabaseTarget(BaseModel):
 class HealthResponse(BaseModel):
     """Response body for GET /api/health, on both the 200 and 503 paths."""
 
+    service: str
     status: Literal["ok", "degraded"]
     database: DatabaseTarget

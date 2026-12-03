@@ -25,6 +25,7 @@ def test_get_health_returns_200_ok_against_the_real_database(
     assert response.status_code == 200
     payload = response.json()
     assert payload["status"] == "ok"
+    assert payload["service"] == "framework-improvement"
 
     conninfo = conninfo_to_dict(database_url)
     configured_port = conninfo.get("port")
@@ -48,9 +49,26 @@ def test_get_health_returns_503_degraded_when_the_database_is_unreachable(monkey
 
     assert response.status_code == 503
     assert response.json() == {
+        "service": "framework-improvement",
         "status": "degraded",
         "database": {"host": "127.0.0.1", "port": 9},
     }
+
+
+def test_get_health_names_the_service(monkeypatch):
+    """BUG-07: the body names the service, observed on the 503 path.
+
+    Uses the unmanaged-client pattern so no database is needed; the 200 test
+    above asserts the same field on the other path.
+    """
+    monkeypatch.setenv("DATABASE_URL", UNREACHABLE_DATABASE_URL)
+
+    unmanaged_client = TestClient(create_app())
+
+    response = unmanaged_client.get("/api/health")
+
+    assert response.status_code == 503
+    assert response.json()["service"] == "framework-improvement"
 
 
 def test_post_health_returns_405_method_not_allowed(client: TestClient):
