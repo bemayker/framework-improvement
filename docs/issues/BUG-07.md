@@ -6,6 +6,7 @@ status: in_progress
 branch: feature/BUG-07-health-service-field
 depends_on: []
 scaffold: false
+pr: https://github.com/bemayker/framework-improvement/pull/1105
 ---
 
 ## Description / expected behaviour
