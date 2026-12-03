@@ -26,7 +26,7 @@ Neither acceptance criterion is verifiable through the UI: no frontend consumes 
 | # | Step | Expected Result | Pass/Fail |
 |---|------|------------------|-----------|
 | 1 | In a terminal, run `curl -i http://localhost:8010/api/health` | The first response line reads `HTTP/1.1 200 OK` | [ ] Pass [ ] Fail |
-| 2 | Read the response body | Exactly `{"status":"ok","database":{"host":"db","port":5432}}`. `status` is `ok`, and `database.host` / `database.port` are the values the backend actually connected with inside the compose network (`db`, `5432`), **not** the host-published port `5442` — the "resolved, not configured" behaviour the tracker comment asks for | [ ] Pass [ ] Fail |
+| 2 | Read the response body | Exactly `{"service":"framework-improvement","status":"ok","database":{"host":"db","port":5432}}`. `service` is `framework-improvement`, `status` is `ok`, and `database.host` / `database.port` are the values the backend actually connected with inside the compose network (`db`, `5432`), **not** the host-published port `5442` — the "resolved, not configured" behaviour the tracker comment asks for | [ ] Pass [ ] Fail |
 
 ### Criterion 2: when PostgreSQL is unreachable the endpoint returns HTTP 503 with `{"status": "degraded"}`
 
@@ -38,8 +38,8 @@ Prerequisites: criterion 1 just verified, stack still up.
 |---|------|------------------|-----------|
 | 3 | Run `docker compose stop db` | The command reports the `db` container stopped | [ ] Pass [ ] Fail |
 | 4 | Run `curl -i http://localhost:8010/api/health` | The first response line reads `HTTP/1.1 503 Service Unavailable`, returned promptly — at most about 2 seconds (the probe's connect timeout is the upper bound; with the container stopped the probe usually fails sooner, on name resolution). It must never hang | [ ] Pass [ ] Fail |
-| 5 | Read the response body | `{"status":"degraded","database":{"host":"db","port":5432}}`: `status` is `degraded` and `database` still names the attempted target | [ ] Pass [ ] Fail |
-| 6 | Run `docker compose start db`, wait for `docker compose ps` to show `db` healthy again, then re-run `curl -i http://localhost:8010/api/health` | `HTTP/1.1 200 OK` with `{"status":"ok","database":{"host":"db","port":5432}}`, confirming recovery without a backend restart | [ ] Pass [ ] Fail |
+| 5 | Read the response body | `{"service":"framework-improvement","status":"degraded","database":{"host":"db","port":5432}}`: `service` is `framework-improvement`, `status` is `degraded` and `database` still names the attempted target | [ ] Pass [ ] Fail |
+| 6 | Run `docker compose start db`, wait for `docker compose ps` to show `db` healthy again, then re-run `curl -i http://localhost:8010/api/health` | `HTTP/1.1 200 OK` with `{"service":"framework-improvement","status":"ok","database":{"host":"db","port":5432}}`, confirming recovery without a backend restart | [ ] Pass [ ] Fail |
 
 ### Edge case (optional): the backend runs with no `DATABASE_URL`
 
@@ -47,7 +47,7 @@ Covers the corresponding Gherkin scenario. It cannot be exercised through the co
 
 | # | Step | Expected Result | Pass/Fail |
 |---|------|------------------|-----------|
-| 7 | In one terminal run `cd backend && env -u DATABASE_URL uv run uvicorn app.main:create_app --factory --port 8011`; in a second terminal run `curl -i http://localhost:8011/api/health`, then stop the server with Ctrl-C | The server starts and logs a warning that schema initialisation was skipped because `DATABASE_URL` is not set. The request answers `HTTP/1.1 503 Service Unavailable` with body `{"status":"degraded","database":{"host":null,"port":null}}` — degraded with no target to name | [ ] Pass [ ] Fail |
+| 7 | In one terminal run `cd backend && env -u DATABASE_URL uv run uvicorn app.main:create_app --factory --port 8011`; in a second terminal run `curl -i http://localhost:8011/api/health`, then stop the server with Ctrl-C | The server starts and logs a warning that schema initialisation was skipped because `DATABASE_URL` is not set. The request answers `HTTP/1.1 503 Service Unavailable` with body `{"service":"framework-improvement","status":"degraded","database":{"host":null,"port":null}}` — degraded with no target to name | [ ] Pass [ ] Fail |
 
 ## Summary
 
