@@ -2,7 +2,7 @@
 id: BUG-07
 type: bug
 title: Health endpoint names the service
-status: in_progress
+status: in_review
 branch: feature/BUG-07-health-service-field
 depends_on: []
 scaffold: false
