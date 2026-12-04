@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type FormEvent } from "react";
+import { useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { createNote, type Note } from "../api/notes";
 
 const FIELD_LABEL = "New note";
@@ -53,6 +53,13 @@ const buttonStyle: CSSProperties = {
   cursor: "pointer",
 };
 
+// Dimmed look while a save is in flight, so the disabled button reads as such.
+const savingButtonStyle: CSSProperties = {
+  ...buttonStyle,
+  opacity: 0.6,
+  cursor: "not-allowed",
+};
+
 const errorStyle: CSSProperties = {
   fontSize: "0.875rem",
   color: "#b3261e",
@@ -67,6 +74,8 @@ type NoteFormProps = {
 function NoteForm({ onCreated }: NoteFormProps) {
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const saveInFlight = useRef(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -79,6 +88,14 @@ function NoteForm({ onCreated }: NoteFormProps) {
       return;
     }
 
+    // The ref flips synchronously, so a second submit that fires before React
+    // re-renders the disabled button is still rejected.
+    if (saveInFlight.current) {
+      return;
+    }
+    saveInFlight.current = true;
+    setIsSaving(true);
+
     try {
       const savedNote = await createNote(trimmedText);
       setError(null);
@@ -86,6 +103,9 @@ function NoteForm({ onCreated }: NoteFormProps) {
       onCreated(savedNote);
     } catch {
       setError(SAVE_FAILED_MESSAGE);
+    } finally {
+      saveInFlight.current = false;
+      setIsSaving(false);
     }
   }
 
@@ -105,7 +125,12 @@ function NoteForm({ onCreated }: NoteFormProps) {
           style={inputStyle}
           onChange={(event) => setText(event.target.value)}
         />
-        <button data-testid="note-submit" type="submit" style={buttonStyle}>
+        <button
+          data-testid="note-submit"
+          type="submit"
+          disabled={isSaving}
+          style={isSaving ? savingButtonStyle : buttonStyle}
+        >
           {SUBMIT_LABEL}
         </button>
       </div>
