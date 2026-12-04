@@ -34,18 +34,47 @@ describe("version API client", () => {
     vi.unstubAllEnvs();
   });
 
-  it("returns the version the backend sent", async () => {
-    fetchMock.mockResolvedValue(okResponse({ version: "0.1.0" }));
+  it("returns the version and commit the backend sent", async () => {
+    fetchMock.mockResolvedValue(
+      okResponse({ version: "0.1.0", commit: "abc1234def56" }),
+    );
 
-    await expect(fetchBackendVersion()).resolves.toBe("0.1.0");
+    await expect(fetchBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: "abc1234def56",
+    });
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith(DEFAULT_VERSION_URL);
   });
 
-  it("ignores fields other than version", async () => {
-    fetchMock.mockResolvedValue(okResponse({ version: "0.1.0", commit: "abc123" }));
+  it("ignores fields other than version and commit", async () => {
+    fetchMock.mockResolvedValue(
+      okResponse({ version: "0.1.0", commit: "abc123", extra: true }),
+    );
 
-    await expect(fetchBackendVersion()).resolves.toBe("0.1.0");
+    await expect(fetchBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: "abc123",
+    });
+  });
+
+  it("returns a null commit when the response carries no usable commit", async () => {
+    const unusableCommits = [{}, { commit: null }, { commit: 5 }, { commit: "" }, { commit: "   " }, { commit: "unknown" }];
+
+    for (const extra of unusableCommits) {
+      fetchMock.mockResolvedValueOnce(okResponse({ version: "0.1.0", ...extra }));
+
+      await expect(fetchBackendVersion()).resolves.toEqual({
+        version: "0.1.0",
+        commit: null,
+      });
+    }
+  });
+
+  it("returns null without a commit when the version is unusable even if a commit is sent", async () => {
+    fetchMock.mockResolvedValue(okResponse({ version: "unknown", commit: "abc1234def56" }));
+
+    await expect(fetchBackendVersion()).resolves.toBeNull();
   });
 
   it("returns null when the response carries no usable version", async () => {

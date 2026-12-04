@@ -2,16 +2,37 @@ import { API_BASE_URL } from "./config";
 
 export type VersionResponse = {
   version: string;
+  commit: string;
 };
 
-// The backend's own "cannot resolve" answer, see
-// backend/app/services/version_service.py (UNKNOWN_VERSION).
-const BACKEND_UNKNOWN_VERSION = "unknown";
+export type BackendVersion = {
+  version: string;
+  commit: string | null;
+};
+
+// The backend's own "cannot resolve" answer for both fields, see
+// backend/app/services/version_service.py (UNKNOWN_VERSION) and
+// backend/app/core/config.py (DEFAULT_BUILD_COMMIT).
+const BACKEND_UNKNOWN = "unknown";
 
 const VERSION_URL = `${API_BASE_URL}/api/version`;
 
-/** Fetches the backend version, or null when the backend reports no usable one. */
-export async function fetchBackendVersion(): Promise<string | null> {
+/** A string the backend sent that is worth showing, or null for absent, blank or "unknown". */
+function usableText(value: unknown): string | null {
+  if (typeof value !== "string") {
+    return null;
+  }
+
+  const trimmed = value.trim();
+  if (trimmed === "" || trimmed === BACKEND_UNKNOWN) {
+    return null;
+  }
+
+  return trimmed;
+}
+
+/** Fetches the backend version and build commit, or null when the backend reports no usable version. */
+export async function fetchBackendVersion(): Promise<BackendVersion | null> {
   const response = await fetch(VERSION_URL);
 
   if (!response.ok) {
@@ -21,15 +42,16 @@ export async function fetchBackendVersion(): Promise<string | null> {
   }
 
   const body: unknown = await response.json();
-  const version = (body as Partial<VersionResponse> | null)?.version;
+  const fields = body as Partial<VersionResponse> | null;
+  const version = fields?.version;
 
   if (
     typeof version !== "string" ||
     version === "" ||
-    version === BACKEND_UNKNOWN_VERSION
+    version === BACKEND_UNKNOWN
   ) {
     return null;
   }
 
-  return version;
+  return { version, commit: usableText(fields?.commit) };
 }
