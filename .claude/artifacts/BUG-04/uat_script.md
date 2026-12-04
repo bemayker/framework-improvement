@@ -1,6 +1,6 @@
 # UAT script, BUG-04: A double-clicked "Save note" stores the note once
 
-Frontend at `http://localhost:5183`, backend published on `http://localhost:8010`. The browser calls `POST /api/notes` through the frontend origin.
+Frontend at `http://localhost:5183`, backend published on `http://localhost:8010`. The browser calls `POST http://localhost:8010/api/notes` directly (cross-origin, preceded by a CORS preflight).
 
 ## Criterion 1: A double submit stores the note once
 
