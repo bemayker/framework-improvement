@@ -1,5 +1,6 @@
+import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
-import { version } from "../../package.json";
+import { fetchVersion } from "../api/version";
 
 const APP_NAME = "Task Notes";
 
@@ -10,9 +11,28 @@ const footerStyle: CSSProperties = {
 };
 
 function AppFooter() {
+  const [version, setVersion] = useState<string | null>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    // Loading and failure both leave the version null, so the footer reads
+    // just the app name until (and unless) the backend answers.
+    fetchVersion().then((resolved) => {
+      if (isMounted) {
+        setVersion(resolved);
+      }
+    });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <footer data-testid="app-footer" style={footerStyle}>
-      {APP_NAME} v{version}
+      {APP_NAME}
+      {version !== null && <span data-testid="app-version"> v{version}</span>}
     </footer>
   );
 }
