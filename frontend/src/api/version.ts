@@ -10,9 +10,10 @@ export type BackendVersion = {
   commit: string | null;
 };
 
-// The backend's own "cannot resolve" answer, see
-// backend/app/services/version_service.py (UNKNOWN_VERSION).
-const BACKEND_UNKNOWN_VERSION = "unknown";
+// The backend's own "cannot resolve" answer for both fields, see
+// backend/app/services/version_service.py (UNKNOWN_VERSION) and
+// backend/app/core/config.py (DEFAULT_BUILD_COMMIT).
+const BACKEND_UNKNOWN = "unknown";
 
 const VERSION_URL = `${API_BASE_URL}/api/version`;
 
@@ -23,7 +24,7 @@ function usableText(value: unknown): string | null {
   }
 
   const trimmed = value.trim();
-  if (trimmed === "" || trimmed === BACKEND_UNKNOWN_VERSION) {
+  if (trimmed === "" || trimmed === BACKEND_UNKNOWN) {
     return null;
   }
 
@@ -47,7 +48,7 @@ export async function fetchBackendVersion(): Promise<BackendVersion | null> {
   if (
     typeof version !== "string" ||
     version === "" ||
-    version === BACKEND_UNKNOWN_VERSION
+    version === BACKEND_UNKNOWN
   ) {
     return null;
   }
