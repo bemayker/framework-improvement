@@ -6,6 +6,9 @@ than bound once at import time: a dataclass field default is evaluated when
 the class is defined, which would make `get_settings()`'s "read fresh from
 the environment" promise false for anything that changes the variable after
 import (the version integration test does exactly that).
+
+TEST-09 adds `build_commit`, read per call from BUILD_COMMIT; the version
+service owns its default.
 """
 
 import os

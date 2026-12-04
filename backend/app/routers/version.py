@@ -1,4 +1,7 @@
-"""Router for GET /api/version (TEST-05)."""
+"""Router for GET /api/version (TEST-05).
+
+TEST-09 adds the build commit to the response, sourced from the version service.
+"""
 
 from fastapi import APIRouter
 

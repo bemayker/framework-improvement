@@ -1,4 +1,7 @@
-"""Response schema for the version endpoint (TEST-05)."""
+"""Response schema for the version endpoint (TEST-05).
+
+TEST-09 adds the `commit` field carrying the build commit.
+"""
 
 from pydantic import BaseModel
 
