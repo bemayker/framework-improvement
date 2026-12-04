@@ -29,25 +29,51 @@ describe("AppFooter", () => {
       "data-version-state",
       "loading",
     );
+    expect(screen.queryByTestId("app-footer-commit")).not.toBeInTheDocument();
   });
 
-  it("renders the backend version once it resolves", async () => {
-    fetchBackendVersionMock.mockResolvedValue("1.2.3");
+  it("renders the version and the 7-character commit once it resolves", async () => {
+    fetchBackendVersionMock.mockResolvedValue({
+      version: "1.2.3",
+      commit: "1b2117a",
+    });
 
     render(<AppFooter />);
 
-    await waitFor(() => expect(footerText()).toBe("Task Notes v1.2.3"));
+    await waitFor(() =>
+      expect(footerText()).toBe("Task Notes v1.2.3 (1b2117a)"),
+    );
     expect(screen.getByTestId("app-footer")).toHaveAttribute(
       "data-version-state",
       "resolved",
     );
+    expect(screen.getByTestId("app-footer-commit")).toHaveTextContent(
+      "(1b2117a)",
+    );
     expect(fetchBackendVersionMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("renders the version alone when the backend reports an unknown commit", async () => {
+    // The client turns the `unknown` commit into null.
+    fetchBackendVersionMock.mockResolvedValue({
+      version: "1.2.3",
+      commit: null,
+    });
+
+    render(<AppFooter />);
+
+    await waitFor(() => expect(footerText()).toBe("Task Notes v1.2.3"));
+    expect(screen.queryByTestId("app-footer-commit")).not.toBeInTheDocument();
+    expect(footerText()).not.toMatch(/unknown|undefined|null|\(\)/);
   });
 
   it("shows the backend version, not the frontend package version", async () => {
     // Differs from package.json on purpose: proves the source is the backend.
     const backendVersion = `${frontendPackageVersion}-backend`;
-    fetchBackendVersionMock.mockResolvedValue(backendVersion);
+    fetchBackendVersionMock.mockResolvedValue({
+      version: backendVersion,
+      commit: null,
+    });
 
     render(<AppFooter />);
 
@@ -68,6 +94,8 @@ describe("AppFooter", () => {
       ),
     );
     expect(footerText()).toBe("Task Notes");
+    expect(footerText()).not.toMatch(/undefined|unknown/);
+    expect(screen.queryByTestId("app-footer-commit")).not.toBeInTheDocument();
   });
 
   it("renders the app name without a version when the backend reports unknown", async () => {
@@ -89,7 +117,10 @@ describe("AppFooter", () => {
   });
 
   it("is exposed as the contentinfo landmark and carries the app-footer test id", async () => {
-    fetchBackendVersionMock.mockResolvedValue("1.2.3");
+    fetchBackendVersionMock.mockResolvedValue({
+      version: "1.2.3",
+      commit: null,
+    });
 
     render(<AppFooter />);
 
