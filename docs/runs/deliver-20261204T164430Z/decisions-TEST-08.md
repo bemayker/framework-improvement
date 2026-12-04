@@ -1,0 +1,14 @@
+# Decisions (TEST-08, after its final push): deliver-20261204T164430Z
+
+The entries `.claude/artifacts/TEST-08/decisions.md` received after the last push of its branch (641a192a), the head its pull request merged. The entries before them reached the default branch in that file.
+
+- 6.6 push: test-gate: verdict recorded for this push (head 641a192: full after 3s; pytest 42 passed 0 failed 14 skipped + vitest 33 passed 0 failed). Upstream: verdict=upstream-ok.
+- 6.6 PR: opened https://github.com/bemayker/framework-improvement/pull/1142 (draft). PR label: #1142 mayker:in-progress. Item-to-PR link comment posted on ClickUp.
+- 2026-12-04 [TEST-08] Merge verdict: merge PR #1142 (run=deliver-20261204T164430Z, squash). Rationale: all five conditions of autonomy.md Section 5 hold. (1) Phase E `VERDICT: PASS blocking=0 recommended=1 optional=1`, R1 applied by the refactor gate (3bf86d7d), O1 carried as a known improvement in the PR body. (2) `ci-poll.sh` read at the merge decision: `verdict=green next=none failed=0 poll=1`, 7 of 7 checks done, PR out of draft and MERGEABLE. (3) 4 of 4 acceptance criteria met, criterion 2 as amended by the tracker comment (backend at runtime via GET /api/version). (4) PR surface: 0 conversation comments, 0 inline comments, 0 reviews, no change request; tracker surface: the one actionable human comment is addressed in the plan's `## Re-Plan Feedback` and answered on the item, nothing new from a human since 6.1. (5) Escalation bar not triggered: a frontend-only change with no migration, secret or external side effect, undone by a revert PR.
+- 2026-12-04 [TEST-08] Residual gap accepted at merge: Phase A's `tsc --noEmit` printed usage text, so the build recorded no local type-check result. Rationale: not a Section 5 condition and not a red check; the push gate recorded a full pass on head 641a192 (pytest 42 passed, vitest 33 passed) and all 7 CI checks are green. Whether any of those checks type-checks the frontend was not verified in this dispatch, so the gap goes to the run report rather than being treated as closed.
+- 6.9 merged: PR #1142 squash, merge commit 15f276476463884ff0a5c01055cbcb8b319d1c36.
+- 6.10 auto-done: run 47384583751 succeeded. Status re-read: complete. No backstop flip.
+- 6.10 standards provenance: 4 dispatch(es) passed (Phase G builder, 6.5 reviewer, refactor gate builder, 6.9 merge verdict); 0 unbacked claims; read count self-reported. The planner, 6.2 plan-verdict and Phase A/D STANDARDS READ lines were lost to a context compaction in this session and are not in the call.
+- 6.10 [pull] result=pulled head=15f27647 removed=none set-aside=none blocked-by=none
+- 6.10 checkpoint: due=yes items=TEST-08 head=15f27647 verdict=pass (pytest 61 passed 14 skipped; vitest 33 passed).
+- 6.10 teardown: no `- env:` line of this run for TEST-08; nothing to tear down. Handover stack framework-improvement-test-08-handover left running for the tester.
