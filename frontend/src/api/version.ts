@@ -9,8 +9,8 @@ type VersionResponse = { version: string; commit: string };
 
 const VERSION_URL = `${API_BASE_URL}/api/version`;
 
-// The backend answers with this sentinel when its own metadata is missing.
-const UNKNOWN_VERSION = "unknown";
+// The backend answers with this sentinel for both version and commit when its own metadata is missing.
+const UNKNOWN_SENTINEL = "unknown";
 
 const SHORT_COMMIT_LENGTH = 7;
 
@@ -20,7 +20,7 @@ function usableValue(value: unknown): string | null {
     return null;
   }
   const trimmed = value.trim();
-  return trimmed === "" || trimmed === UNKNOWN_VERSION ? null : trimmed;
+  return trimmed === "" || trimmed === UNKNOWN_SENTINEL ? null : trimmed;
 }
 
 /** Returns the backend's version and short commit, or null when the version cannot be resolved. */
