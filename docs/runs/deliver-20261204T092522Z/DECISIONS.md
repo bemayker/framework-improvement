@@ -23,3 +23,11 @@ This run's section of the repository-root `DECISIONS.md`, which is cumulative ac
 - BUG-04 and TEST-10 are planned concurrently; the TEST-10 build is held behind BUG-04's merge if the whole-feature File Manifests overlap (BUG-04 first, wave 3 before wave 4). The hold lifts if the manifests are disjoint.
 - Re-ingest: no registry or feature-map write (registered=none, 50 tracker items registered, propose 0 waves 0 checkpoints); no register publish owed. 42 cancelled tracker items read unmapped and are not scheduled.
 - Leftover remote heads of merged items (squash merge without --delete-branch): feature/BUG-01-server-time-edge-cache, feature/TEST-08-footer-app-version, feature/TEST-09-version-build-commit. Harmless; named in the run report.
+- Section W wave-2 publish: arm=opened merge=merged, PR #1116 (chore/mayker-deliver-20261204T092522Z-wave-2), merge sha 98940304; pr-tests was a required check (main ruleset) at merge time. Paths: docs/runs/deliver-20261204T092522Z.
+- 2026-12-04 [deliver-20261204T092522Z] Released the BUG-04/TEST-10 serialization hold for BUG-04; BUG-04 builds now. Rationale: the hold was inferred on LandingPage files, and BUG-04's whole-feature manifest names none of them (NoteForm.tsx, NoteForm.test.tsx, one E2E spec, UAT files). TEST-10's plan (10 entries) names no NoteForm file either; its verdict decides its own admission.
+- 2026-12-04 [run] TEST-10 Phase D serialized after BUG-04 Phase D. Rationale: both E2E smoke runs bring up the app on the configured Base URL port (5183) in the primary host; concurrent runs could collide. Code phases stay parallel.
+- Section W final boundary, step 1: no follow-up filed. known-improvements: BUG-04 none, TEST-10 OPTIONAL only; unaddressed-comments: none at either merge.
+- FINAL-boundary re-ingest (main at 57449ff3): item-status.sh items=54 nodes=0 done=11 to_verify=1 unmapped=42 link=0 labels-ignored=0. The graph is empty; the run goes to Section 8.
+- BUG-04 (#1117, 749790f1) and TEST-10 (#1118, 57449ff3) dropped as done; BUG-01 stays to_verify (complete + mayker:to-verify). 42 cancelled tracker items unmapped, not nodes.
+- registered=none; no map or project_state write; propose 0 waves 0 checkpoints; map valid (54 rows).
+- Five feature/* heads of merged items remain on the remote (BUG-01, BUG-04, TEST-08, TEST-09, TEST-10); branch cleanup left to a human.
