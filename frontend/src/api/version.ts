@@ -3,15 +3,28 @@
 
 import { API_BASE_URL } from "./baseUrl";
 
-type VersionResponse = { version: string };
+export type AppVersion = { version: string; commit: string | null };
+
+type VersionResponse = { version: string; commit: string };
 
 const VERSION_URL = `${API_BASE_URL}/api/version`;
 
 // The backend answers with this sentinel when its own metadata is missing.
 const UNKNOWN_VERSION = "unknown";
 
-/** Returns the backend's version, or null when it cannot be resolved. */
-export async function fetchAppVersion(): Promise<string | null> {
+const SHORT_COMMIT_LENGTH = 7;
+
+/** Trims a backend value; blank, non-string and the unknown sentinel give null. */
+function usableValue(value: unknown): string | null {
+  if (typeof value !== "string") {
+    return null;
+  }
+  const trimmed = value.trim();
+  return trimmed === "" || trimmed === UNKNOWN_VERSION ? null : trimmed;
+}
+
+/** Returns the backend's version and short commit, or null when the version cannot be resolved. */
+export async function fetchAppVersion(): Promise<AppVersion | null> {
   try {
     const response = await fetch(VERSION_URL);
     if (!response.ok) {
@@ -19,12 +32,16 @@ export async function fetchAppVersion(): Promise<string | null> {
     }
 
     const body = (await response.json()) as Partial<VersionResponse> | null;
-    if (typeof body?.version !== "string") {
+    const version = usableValue(body?.version);
+    if (version === null) {
       return null;
     }
 
-    const version = body.version.trim();
-    return version === "" || version === UNKNOWN_VERSION ? null : version;
+    const commit = usableValue(body?.commit);
+    return {
+      version,
+      commit: commit === null ? null : commit.slice(0, SHORT_COMMIT_LENGTH),
+    };
   } catch {
     return null;
   }
