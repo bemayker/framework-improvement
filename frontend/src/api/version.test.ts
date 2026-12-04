@@ -26,12 +26,49 @@ describe("version API client", () => {
   });
 
   it("returns the version the backend reported", async () => {
-    fetchMock.mockResolvedValue(okResponse({ version: "0.1.0" }));
+    fetchMock.mockResolvedValue(
+      okResponse({ version: "0.1.0", commit: "1b2117a2a35e" }),
+    );
 
-    await expect(fetchBackendVersion()).resolves.toBe("0.1.0");
+    await expect(fetchBackendVersion()).resolves.toMatchObject({
+      version: "0.1.0",
+    });
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith(VERSION_URL);
+  });
+
+  it("returns the version and the first 7 characters of the commit", async () => {
+    fetchMock.mockResolvedValue(
+      okResponse({ version: "0.1.0", commit: "1b2117a2a35e" }),
+    );
+
+    await expect(fetchBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: "1b2117a",
+    });
+  });
+
+  it("returns a null commit when the backend reports unknown", async () => {
+    fetchMock.mockResolvedValue(
+      okResponse({ version: "0.1.0", commit: "unknown" }),
+    );
+
+    await expect(fetchBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: null,
+    });
+  });
+
+  it("returns a null commit when the commit is missing or not a string", async () => {
+    for (const commit of [undefined, null, "", 42, { sha: "abc" }]) {
+      fetchMock.mockResolvedValue(okResponse({ version: "0.1.0", commit }));
+
+      await expect(fetchBackendVersion()).resolves.toEqual({
+        version: "0.1.0",
+        commit: null,
+      });
+    }
   });
 
   it("throws when the response is not OK", async () => {

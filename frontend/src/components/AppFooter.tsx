@@ -15,7 +15,7 @@ const footerStyle: CSSProperties = {
 
 type VersionState =
   | { state: "loading" }
-  | { state: "resolved"; version: string }
+  | { state: "resolved"; version: string; commit: string | null }
   | { state: "unavailable" };
 
 function AppFooter() {
@@ -27,8 +27,8 @@ function AppFooter() {
     let isMounted = true;
 
     fetchBackendVersion()
-      .then((version) => {
-        if (isMounted) setVersionState({ state: "resolved", version });
+      .then(({ version, commit }) => {
+        if (isMounted) setVersionState({ state: "resolved", version, commit });
       })
       .catch(() => {
         if (isMounted) setVersionState({ state: "unavailable" });
@@ -47,6 +47,9 @@ function AppFooter() {
     >
       {APP_NAME}
       {versionState.state === "resolved" ? ` v${versionState.version}` : null}
+      {versionState.state === "resolved" && versionState.commit !== null ? (
+        <span data-testid="app-footer-commit"> ({versionState.commit})</span>
+      ) : null}
     </footer>
   );
 }

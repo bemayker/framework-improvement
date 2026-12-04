@@ -10,10 +10,19 @@ test.describe("TEST-08 footer app version", () => {
 
     await page.goto("/");
 
-    const { version } = (await (await versionResponse).json()) as { version: string };
+    const { version, commit } = (await (await versionResponse).json()) as {
+      version: string;
+      commit: string;
+    };
     const footer = page.getByTestId("app-footer");
 
-    await expect(footer).toHaveText(`Task Notes v${version}`);
+    // TEST-10 appends the 7-character commit, or nothing when it is "unknown".
+    const expectedText =
+      commit === "unknown"
+        ? `Task Notes v${version}`
+        : `Task Notes v${version} (${commit.slice(0, 7)})`;
+
+    await expect(footer).toHaveText(expectedText);
     await expect(footer).toHaveAttribute("data-version-state", "resolved");
   });
 
