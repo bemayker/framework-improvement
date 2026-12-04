@@ -1,20 +1,13 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import LandingPage from "./LandingPage";
+import { version } from "../../package.json";
 import { listNotes, createNote } from "../api/notes";
-import { fetchVersion } from "../api/version";
 
 vi.mock("../api/notes", () => ({
   listNotes: vi.fn(),
   createNote: vi.fn(),
 }));
-
-vi.mock("../api/version", () => ({
-  fetchVersion: vi.fn(),
-}));
-
-const BACKEND_VERSION = "9.8.7";
-const fetchVersionMock = vi.mocked(fetchVersion);
 
 const listNotesMock = vi.mocked(listNotes);
 const createNoteMock = vi.mocked(createNote);
@@ -30,8 +23,6 @@ describe("LandingPage", () => {
     listNotesMock.mockReset();
     createNoteMock.mockReset();
     listNotesMock.mockResolvedValue([]);
-    fetchVersionMock.mockReset();
-    fetchVersionMock.mockResolvedValue({ version: BACKEND_VERSION, commit: null });
   });
 
   it("renders the app title 'Task Notes'", async () => {
@@ -56,10 +47,7 @@ describe("LandingPage", () => {
     await renderLandingPage();
 
     expect(screen.getByTestId("app-footer")).toHaveTextContent("Task Notes");
-    // The version is the backend's (mocked), not frontend/package.json's.
-    expect(await screen.findByTestId("app-version")).toHaveTextContent(
-      `v${BACKEND_VERSION}`,
-    );
+    expect(screen.getByTestId("app-footer")).toHaveTextContent(version);
   });
 
   it("renders the note form and the note list", async () => {
