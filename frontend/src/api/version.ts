@@ -3,10 +3,18 @@
 
 type VersionResponse = {
   version: string;
+  commit: string;
+};
+
+export type AppVersion = {
+  version: string;
+  commit: string | null;
 };
 
 const DEFAULT_API_BASE_URL = "http://localhost:8010";
 const UNKNOWN_VERSION = "unknown";
+const UNKNOWN_COMMIT = "unknown";
+const SHORT_COMMIT_LENGTH = 7;
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? DEFAULT_API_BASE_URL;
 const VERSION_URL = `${API_BASE_URL}/api/version`;
@@ -22,8 +30,18 @@ function usableVersion(body: Partial<VersionResponse> | null): string | null {
   return version === UNKNOWN_VERSION ? null : version;
 }
 
-/** Resolves to the backend's version, or null when it cannot be resolved. Never throws. */
-export async function fetchVersion(): Promise<string | null> {
+function usableCommit(body: Partial<VersionResponse> | null): string | null {
+  const commit = body?.commit;
+
+  if (typeof commit !== "string" || commit.trim() === "" || commit === UNKNOWN_COMMIT) {
+    return null;
+  }
+
+  return commit.slice(0, SHORT_COMMIT_LENGTH);
+}
+
+/** Resolves to the backend's version and short commit, or null when the version cannot be resolved. Never throws. */
+export async function fetchVersion(): Promise<AppVersion | null> {
   try {
     const response = await fetch(VERSION_URL);
 
@@ -31,7 +49,10 @@ export async function fetchVersion(): Promise<string | null> {
       return null;
     }
 
-    return usableVersion((await response.json()) as Partial<VersionResponse> | null);
+    const body = (await response.json()) as Partial<VersionResponse> | null;
+    const version = usableVersion(body);
+
+    return version === null ? null : { version, commit: usableCommit(body) };
   } catch {
     return null;
   }
