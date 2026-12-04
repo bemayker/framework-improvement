@@ -25,7 +25,10 @@ describe("fetchAppVersion", () => {
   it("returns the version the backend reports, from the default base URL", async () => {
     const fetchMock = stubFetch(jsonResponse({ version: " 4.2.1 " }));
 
-    await expect(fetchAppVersion()).resolves.toBe("4.2.1");
+    await expect(fetchAppVersion()).resolves.toEqual({
+      version: "4.2.1",
+      commit: null,
+    });
     expect(fetchMock).toHaveBeenCalledWith(`${API_BASE_URL}/api/version`);
   });
 
@@ -67,5 +70,34 @@ describe("fetchAppVersion", () => {
     stubFetch(jsonResponse({ version: "unknown" }));
 
     await expect(fetchAppVersion()).resolves.toBeNull();
+  });
+
+  it("returns the version and the commit cut to its first 7 characters", async () => {
+    stubFetch(jsonResponse({ version: "0.1.0", commit: " 1b2117a9c3d4 " }));
+    await expect(fetchAppVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: "1b2117a",
+    });
+
+    stubFetch(jsonResponse({ version: "0.1.0", commit: "abc" }));
+    await expect(fetchAppVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: "abc",
+    });
+  });
+
+  it("returns a null commit when the commit is missing, blank, not a string or unknown", async () => {
+    for (const body of [
+      { version: "0.1.0" },
+      { version: "0.1.0", commit: "   " },
+      { version: "0.1.0", commit: 12345678 },
+      { version: "0.1.0", commit: "unknown" },
+    ]) {
+      stubFetch(jsonResponse(body));
+      await expect(fetchAppVersion()).resolves.toEqual({
+        version: "0.1.0",
+        commit: null,
+      });
+    }
   });
 });
