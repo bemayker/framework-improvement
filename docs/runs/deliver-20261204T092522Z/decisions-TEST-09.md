@@ -1,0 +1,8 @@
+# Decisions (TEST-09, after its final push): deliver-20261204T092522Z
+
+The entries `.claude/artifacts/TEST-09/decisions.md` received after the last push of its branch (161a7516), the head its pull request merged. The entries before them reached the default branch in that file.
+
+- 2026-12-04 [TEST-09] run=deliver-20261204T092522Z Merge verdict: merge PR #1113 (squash). Rationale: all five conditions of autonomy.md Section 5 hold. (1) Self-review `VERDICT: PASS blocking=0 recommended=0 optional=2`. (2) `verdict=green next=none failed=0 poll=1 pr=1113` (7/7 checks), PR not draft, MERGEABLE and CLEAN. (3) All 4 acceptance criteria met at head 161a751: gate recorded for this push (pytest 55 passed, 0 failed, 14 skipped and vitest 26 passed, 0 failed), handover rebuild status=rebuilt services=3/3 health=pass. (4) 0 inline comments, 0 general comments, 0 reviews and no change request on the PR; the one actionable tracker comment (12-character cap on BUILD_COMMIT) was addressed in code through criterion 2, and the only tracker comment since the plan is this run's own PR link. (5) Escalation bar not triggered: an additive response field and an environment variable, reversible by a revert PR. The 2 OPTIONAL findings go to known improvements and do not withhold the merge.
+- run=deliver-20261204T092522Z Merged #1113 squash 3184123d. auto-done #1113: run 47309098039 succeeded; tracker re-read: complete. No backstop flip.
+- run=deliver-20261204T092522Z Standards provenance: 6 dispatches, 0 unbacked provenance claims, no MISMATCH; always-on standards SELF-REPORTED as read by 4 of 6 (self-reported).
+- run=deliver-20261204T092522Z Handover rebuild: status=rebuilt sha=161a7516 services=3/3 health=pass project=framework-improvement-test-09-handover duration=16s.
