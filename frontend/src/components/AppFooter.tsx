@@ -1,5 +1,9 @@
+// The version comes from the backend at runtime (TEST-08), so a frontend built
+// against an older backend still shows what is actually running. Until it
+// resolves, and whenever it cannot, the footer shows the app name alone.
+import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
-import { version } from "../../package.json";
+import { fetchBackendVersion } from "../api/version";
 
 const APP_NAME = "Task Notes";
 
@@ -9,10 +13,40 @@ const footerStyle: CSSProperties = {
   marginTop: "1.5rem",
 };
 
+type VersionState =
+  | { state: "loading" }
+  | { state: "resolved"; version: string }
+  | { state: "unavailable" };
+
 function AppFooter() {
+  const [versionState, setVersionState] = useState<VersionState>({
+    state: "loading",
+  });
+
+  useEffect(() => {
+    let isMounted = true;
+
+    fetchBackendVersion()
+      .then((version) => {
+        if (isMounted) setVersionState({ state: "resolved", version });
+      })
+      .catch(() => {
+        if (isMounted) setVersionState({ state: "unavailable" });
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
-    <footer data-testid="app-footer" style={footerStyle}>
-      {APP_NAME} v{version}
+    <footer
+      data-testid="app-footer"
+      data-version-state={versionState.state}
+      style={footerStyle}
+    >
+      {APP_NAME}
+      {versionState.state === "resolved" ? ` v${versionState.version}` : null}
     </footer>
   );
 }
