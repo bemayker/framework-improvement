@@ -57,7 +57,9 @@ test.describe("BUG-04 double submit of a note", () => {
     await submitButton.dblclick();
 
     await expect(submitButton).toBeDisabled();
-    expect(createRequests).toHaveLength(1);
+    // The route handler records the POST asynchronously, so poll rather than
+    // assert once right after the button is disabled.
+    await expect.poll(() => createRequests.length).toBe(1);
 
     const createResponse = page.waitForResponse(
       (response) =>
