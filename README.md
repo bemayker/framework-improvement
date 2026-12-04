@@ -17,6 +17,8 @@ This project uses a Claude Code-driven, per-feature delivery framework: a human 
    - Backend (FastAPI): http://localhost:8010
    - Database: PostgreSQL, exposed on host port 5442
 
+To make `GET /api/version` report the commit you built, set `BUILD_COMMIT` (for example `BUILD_COMMIT=$(git rev-parse HEAD) docker compose up --build`, or uncomment it in `.env`). It is passed to the backend image as a build argument; left empty, the endpoint reports `unknown`.
+
 `docker compose up` starts three services: `db` (PostgreSQL 16), `backend` (FastAPI via uv), and `frontend` (Vite dev server). See [docs/DEVELOPMENT.md → Running tests locally](docs/DEVELOPMENT.md#running-tests-locally) to run the test suites without Docker.
 
 ---
