@@ -16,7 +16,8 @@ Feature: TEST-10 Footer shows the build commit next to the version
     And the footer carries the attribute data-version-state="resolved"
 
   Scenario: Footer shows the app name alone while the request is pending
-    Given the "GET /api/version" request is slow
+    Given the backend runs with BUILD_COMMIT "1b2117a2a35e0a2cafb6223fdbed8c26b06a9673"
+    And the "GET /api/version" request is slow
     When the landing page first renders
     Then the footer reads exactly "Task Notes"
     And it shows no version, no brackets, no "undefined" and no "loading" text
