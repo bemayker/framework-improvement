@@ -133,3 +133,7 @@ Prerequisites: the branch checked out.
 Prerequisites: a database for the integration tier is optional here (these tests need none); `uv` installed.
 1. Run `uv run --directory backend pytest -q tests/unit/test_server_time_schema_unit.py tests/unit/test_main_unit.py tests/integration/test_server_time_integration.py` → the run passes: its summary line reports no failed or errored test, and the command exits 0.
 2. Read the test names in `tests/integration/test_server_time_integration.py` → `test_get_time_returns_200_with_now_and_timezone_utc` (shape), `test_get_time_now_ends_with_plus_zero_offset` (offset) and `test_get_time_computes_now_per_request` (freshness) are all present.
+
+## Scope changes
+
+- 2026-12-04 Removed the unused `import os` line from backend/app/main.py, which the Backend Plan said would otherwise not change. Reason: nothing in main.py uses `os` (a leftover of the sandbox reset that removed TEST-06's echo router), and the commit gate's ruff F401 check on changed files refuses a commit that keeps it; the removal changes no behaviour.
