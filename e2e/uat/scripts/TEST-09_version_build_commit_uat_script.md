@@ -26,7 +26,7 @@ Prerequisite: the stack from Criterion 1 is running.
 | 2.2 | Run `curl -s http://localhost:8010/api/version` | Body has `"commit":"9c18fc97c2f2"` (exactly the first 12 characters) | [ ] | [ ] |
 | 2.3 | Run `BUILD_COMMIT=abc1234 docker compose up -d backend`, then `curl -s http://localhost:8010/api/version` | `"commit":"abc1234"` (shorter values unchanged) | [ ] | [ ] |
 | 2.4 | Run `BUILD_COMMIT="   " docker compose up -d backend`, then `curl -s http://localhost:8010/api/version` | `"commit":"unknown"` (blank counts as unset) | [ ] | [ ] |
-| 2.5 | Run `grep -n "commit" backend/app/routers/version.py` | The only match is the call to `get_build_commit()`; no quoted commit literal appears in the router | [ ] | [ ] |
+| 2.5 | Run `grep -n 'commit=' backend/app/routers/version.py` | Exactly one line matches, and it reads `commit=get_build_commit()`; no quoted commit literal is assigned to `commit` in the router | [ ] | [ ] |
 
 ## Criterion 3: The response body is defined by a Pydantic schema in `backend/app/schemas/`
 

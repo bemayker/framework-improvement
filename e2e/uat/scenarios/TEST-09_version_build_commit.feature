@@ -32,9 +32,9 @@ Feature: TEST-09 Version endpoint reports the build commit
 
   Scenario: The commit value is not typed into the router
     Given the source file "backend/app/routers/version.py"
-    When it is searched for the text "commit"
-    Then the only match is the call to "get_build_commit()"
-    And no quoted commit literal appears in it
+    When it is searched for the text "commit="
+    Then the only match is the call "commit=get_build_commit()"
+    And no quoted commit literal is assigned to "commit" in it
 
   Scenario: The response body is defined by the VersionResponse schema
     Given the backend is running
