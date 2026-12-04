@@ -3,15 +3,35 @@
 The version is read from installed package metadata rather than hardcoded,
 so it always reflects `[project].version` in backend/pyproject.toml without
 any code change when that value is bumped.
+
+TEST-09 adds the build commit: it comes from the BUILD_COMMIT setting and is
+cut to 12 characters, because CI passes a full 40-character sha.
 """
 
 import logging
 from importlib.metadata import PackageNotFoundError, version
 
+from app.core.config import get_settings
+
 logger = logging.getLogger(__name__)
 
 DISTRIBUTION_NAME = "task-notes-backend"
 UNKNOWN_VERSION = "unknown"
+UNKNOWN_COMMIT = "unknown"
+BUILD_COMMIT_LENGTH = 12
+
+
+def get_build_commit() -> str:
+    """Return the build commit, at most BUILD_COMMIT_LENGTH characters long.
+
+    A missing or blank BUILD_COMMIT means "unset" and yields UNKNOWN_COMMIT,
+    so the default has this one source (Docker and compose pass an empty
+    value through rather than repeating it).
+    """
+    value = (get_settings().build_commit or "").strip()
+    if not value:
+        return UNKNOWN_COMMIT
+    return value[:BUILD_COMMIT_LENGTH]
 
 
 def get_app_version() -> str:
