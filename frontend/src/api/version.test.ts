@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { API_BASE_URL } from "./baseUrl";
 import { fetchBackendVersion } from "./version";
 
-const DEFAULT_VERSION_URL = "http://localhost:8010/api/version";
+const VERSION_URL = `${API_BASE_URL}/api/version`;
 
 function okResponse(body: unknown): Response {
   return {
@@ -30,7 +31,7 @@ describe("version API client", () => {
     await expect(fetchBackendVersion()).resolves.toBe("0.1.0");
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(fetchMock).toHaveBeenCalledWith(DEFAULT_VERSION_URL);
+    expect(fetchMock).toHaveBeenCalledWith(VERSION_URL);
   });
 
   it("throws when the response is not OK", async () => {
