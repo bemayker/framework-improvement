@@ -6,9 +6,6 @@ than bound once at import time: a dataclass field default is evaluated when
 the class is defined, which would make `get_settings()`'s "read fresh from
 the environment" promise false for anything that changes the variable after
 import (the version integration test does exactly that).
-
-TEST-09 adds `build_commit`, read per call from BUILD_COMMIT; the version
-service owns its default.
 """
 
 import os
@@ -36,11 +33,6 @@ class Settings:
     )
     # CORS_ORIGINS (comma-separated), read per call; unset or blank uses the default.
     cors_origins: tuple[str, ...] = field(default_factory=_read_cors_origins)
-    # BUILD_COMMIT (TEST-09), read per call: the one declared source of the
-    # commit the version endpoint reports. Normalising it is the service's job.
-    build_commit: str | None = field(
-        default_factory=lambda: os.environ.get("BUILD_COMMIT")
-    )
 
 
 def get_settings() -> Settings:
