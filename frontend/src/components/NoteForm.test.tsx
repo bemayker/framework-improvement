@@ -99,7 +99,29 @@ describe("NoteForm", () => {
     await waitFor(() => expect(onCreated).toHaveBeenCalledTimes(1));
   });
 
-  it("disables Save note while a save is in progress and re-enables it after success", async () => {
+  it("sends a single save request when the form is submitted twice before the first save finishes", async () => {
+    // Dispatching submit on the form bypasses the disabled button, so only the
+    // saveInFlight ref guard can stop the second request.
+    let resolveSave: (note: { id: number; text: string }) => void = () => {};
+    createNoteMock.mockReturnValue(
+      new Promise((resolve) => {
+        resolveSave = resolve;
+      }),
+    );
+    const onCreated = vi.fn();
+    render(<NoteForm onCreated={onCreated} />);
+
+    typeNote("Buy milk");
+    fireEvent.submit(screen.getByTestId("note-form"));
+    fireEvent.submit(screen.getByTestId("note-form"));
+
+    expect(createNoteMock).toHaveBeenCalledTimes(1);
+
+    resolveSave({ id: 13, text: "Buy milk" });
+    await waitFor(() => expect(onCreated).toHaveBeenCalledTimes(1));
+  });
+
+  it("disables Save note while a save is in flight and re-enables it after the save succeeds", async () => {
     let resolveSave: (note: { id: number; text: string }) => void = () => {};
     createNoteMock.mockReturnValue(
       new Promise((resolve) => {
@@ -122,7 +144,7 @@ describe("NoteForm", () => {
     expect(screen.getByTestId("note-submit")).toHaveStyle({ cursor: "pointer" });
   });
 
-  it("re-enables Save note after a failed save so the user can retry", async () => {
+  it("re-enables Save note after a failed save so the note can be retried", async () => {
     createNoteMock.mockRejectedValueOnce(new Error("Saving the note failed: 500"));
     createNoteMock.mockResolvedValueOnce({ id: 12, text: "Buy milk" });
     const onCreated = vi.fn();
