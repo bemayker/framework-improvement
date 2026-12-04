@@ -53,6 +53,13 @@ const buttonStyle: CSSProperties = {
   cursor: "pointer",
 };
 
+// Dimmed look while a save is in flight, so the disabled button reads as such.
+const savingButtonStyle: CSSProperties = {
+  ...buttonStyle,
+  opacity: 0.6,
+  cursor: "not-allowed",
+};
+
 const errorStyle: CSSProperties = {
   fontSize: "0.875rem",
   color: "#b3261e",
@@ -122,7 +129,7 @@ function NoteForm({ onCreated }: NoteFormProps) {
           data-testid="note-submit"
           type="submit"
           disabled={isSaving}
-          style={buttonStyle}
+          style={isSaving ? savingButtonStyle : buttonStyle}
         >
           {SUBMIT_LABEL}
         </button>

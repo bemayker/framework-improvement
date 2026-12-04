@@ -112,9 +112,14 @@ describe("NoteForm", () => {
     submitForm();
 
     expect(screen.getByTestId("note-submit")).toBeDisabled();
+    expect(screen.getByTestId("note-submit")).toHaveStyle({
+      opacity: "0.6",
+      cursor: "not-allowed",
+    });
 
     resolveSave({ id: 11, text: "Buy milk" });
     await waitFor(() => expect(screen.getByTestId("note-submit")).toBeEnabled());
+    expect(screen.getByTestId("note-submit")).toHaveStyle({ cursor: "pointer" });
   });
 
   it("re-enables Save note after a failed save so the user can retry", async () => {
