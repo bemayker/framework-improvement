@@ -5,11 +5,19 @@ import { API_BASE_URL } from "./baseUrl";
 const VERSION_URL = `${API_BASE_URL}/api/version`;
 
 // What the backend reports when its package metadata is not installed
-// (version_service.UNKNOWN_VERSION).
-const UNKNOWN_VERSION = "unknown";
+// (version_service.UNKNOWN_VERSION), and when BUILD_COMMIT is unset or blank.
+const UNKNOWN_VALUE = "unknown";
+
+export const SHORT_COMMIT_LENGTH = 7;
+
+export type BackendBuild = {
+  version: string | null;
+  commit: string | null;
+};
 
 type VersionResponse = {
   version: string;
+  commit?: unknown;
 };
 
 function isVersionResponse(body: unknown): body is VersionResponse {
@@ -20,11 +28,20 @@ function isVersionResponse(body: unknown): body is VersionResponse {
   );
 }
 
+function shortCommit(commit: unknown): string | null {
+  if (typeof commit !== "string" || commit === "" || commit === UNKNOWN_VALUE) {
+    return null;
+  }
+
+  return commit.slice(0, SHORT_COMMIT_LENGTH);
+}
+
 /**
- * Fetches the backend's version. Returns null when the backend reports no
- * resolvable version; throws on a network, HTTP or response-shape failure.
+ * Fetches the backend's version and build commit from one request. Each field
+ * is null when the backend reports nothing usable for it; throws on a network,
+ * HTTP or response-shape failure.
  */
-export async function getBackendVersion(): Promise<string | null> {
+export async function getBackendBuild(): Promise<BackendBuild> {
   const response = await fetch(VERSION_URL);
 
   if (!response.ok) {
@@ -39,9 +56,8 @@ export async function getBackendVersion(): Promise<string | null> {
     throw new Error("Loading the version failed: unexpected response shape");
   }
 
-  if (body.version === "" || body.version === UNKNOWN_VERSION) {
-    return null;
-  }
+  const version =
+    body.version === "" || body.version === UNKNOWN_VALUE ? null : body.version;
 
-  return body.version;
+  return { version, commit: shortCommit(body.commit) };
 }
