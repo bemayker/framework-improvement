@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import LandingPage from "./LandingPage";
 import { listNotes, createNote } from "../api/notes";
-import { getBackendVersion } from "../api/version";
+import { getBackendBuildInfo } from "../api/version";
 
 vi.mock("../api/notes", () => ({
   listNotes: vi.fn(),
@@ -10,7 +10,7 @@ vi.mock("../api/notes", () => ({
 }));
 
 vi.mock("../api/version", () => ({
-  getBackendVersion: vi.fn(),
+  getBackendBuildInfo: vi.fn(),
 }));
 
 const listNotesMock = vi.mocked(listNotes);
@@ -27,8 +27,11 @@ describe("LandingPage", () => {
     listNotesMock.mockReset();
     createNoteMock.mockReset();
     listNotesMock.mockResolvedValue([]);
-    vi.mocked(getBackendVersion).mockReset();
-    vi.mocked(getBackendVersion).mockResolvedValue("0.1.0");
+    vi.mocked(getBackendBuildInfo).mockReset();
+    vi.mocked(getBackendBuildInfo).mockResolvedValue({
+      version: "0.1.0",
+      commit: null,
+    });
   });
 
   it("renders the app title 'Task Notes'", async () => {
