@@ -1,12 +1,16 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import LandingPage from "./LandingPage";
-import { version } from "../../package.json";
 import { listNotes, createNote } from "../api/notes";
+import { getBackendVersion } from "../api/version";
 
 vi.mock("../api/notes", () => ({
   listNotes: vi.fn(),
   createNote: vi.fn(),
+}));
+
+vi.mock("../api/version", () => ({
+  getBackendVersion: vi.fn(),
 }));
 
 const listNotesMock = vi.mocked(listNotes);
@@ -23,6 +27,8 @@ describe("LandingPage", () => {
     listNotesMock.mockReset();
     createNoteMock.mockReset();
     listNotesMock.mockResolvedValue([]);
+    vi.mocked(getBackendVersion).mockReset();
+    vi.mocked(getBackendVersion).mockResolvedValue("0.1.0");
   });
 
   it("renders the app title 'Task Notes'", async () => {
@@ -43,11 +49,13 @@ describe("LandingPage", () => {
     expect(screen.getByRole("heading", { name: "Task Notes" })).toBeInTheDocument();
   });
 
-  it("renders the footer with the app name and version", async () => {
+  it("renders the footer with the app name and the backend version", async () => {
     await renderLandingPage();
 
-    expect(screen.getByTestId("app-footer")).toHaveTextContent("Task Notes");
-    expect(screen.getByTestId("app-footer")).toHaveTextContent(version);
+    expect(await screen.findByTestId("app-footer-version")).toHaveTextContent(
+      "v0.1.0",
+    );
+    expect(screen.getByTestId("app-footer")).toHaveTextContent("Task Notes v0.1.0");
   });
 
   it("renders the note form and the note list", async () => {

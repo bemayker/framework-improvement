@@ -1,17 +1,23 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { test, expect } from "@playwright/test";
+import type { Page } from "@playwright/test";
 
-const frontendPackageJsonPath = path.resolve(__dirname, "../../frontend/package.json");
-const { version } = JSON.parse(readFileSync(frontendPackageJsonPath, "utf-8")) as {
-  version: string;
-};
+// The footer's version is the backend's, fetched at runtime (TEST-08). The
+// expected value is read from the live response so the spec holds whatever
+// the deployed backend reports.
+async function openLandingPage(page: Page): Promise<string> {
+  const versionResponse = page.waitForResponse(
+    (response) => response.url().endsWith("/api/version") && response.ok(),
+  );
+  await page.goto("/");
+  const { version } = (await (await versionResponse).json()) as { version: string };
+  return version;
+}
 
 test.describe("TEST-04 page footer", () => {
-  test("shows a footer with the app name and the version from frontend/package.json", async ({
+  test("shows a footer with the app name and the version from the backend /api/version", async ({
     page,
   }) => {
-    await page.goto("/");
+    const version = await openLandingPage(page);
 
     const footer = page.getByTestId("app-footer");
     await expect(footer).toBeVisible();
@@ -20,7 +26,7 @@ test.describe("TEST-04 page footer", () => {
   });
 
   test("exposes the footer as a contentinfo landmark", async ({ page }) => {
-    await page.goto("/");
+    const version = await openLandingPage(page);
 
     await expect(page.getByRole("contentinfo")).toContainText(version);
   });
@@ -38,7 +44,7 @@ test.describe("TEST-04 page footer", () => {
 
   test("keeps the footer visible on a mobile viewport", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
-    await page.goto("/");
+    const version = await openLandingPage(page);
 
     const footer = page.getByTestId("app-footer");
     await expect(footer).toBeVisible();
