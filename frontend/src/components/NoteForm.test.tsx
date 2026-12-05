@@ -93,4 +93,65 @@ describe("NoteForm", () => {
       expect(screen.queryByTestId("note-form-error")).not.toBeInTheDocument(),
     );
   });
+
+  it("sends one save request when Save note is clicked twice while a save is in flight", async () => {
+    createNoteMock.mockReturnValue(new Promise(() => {}));
+    render(<NoteForm onCreated={vi.fn()} />);
+
+    typeNote("Buy milk");
+    submitForm();
+    submitForm();
+
+    expect(createNoteMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("sends one save request when Enter submits the form after a click while a save is in flight", async () => {
+    createNoteMock.mockReturnValue(new Promise(() => {}));
+    render(<NoteForm onCreated={vi.fn()} />);
+
+    typeNote("Buy milk");
+    submitForm();
+    fireEvent.submit(screen.getByTestId("note-form"));
+
+    expect(createNoteMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("disables Save note while a save is in flight", async () => {
+    createNoteMock.mockReturnValue(new Promise(() => {}));
+    render(<NoteForm onCreated={vi.fn()} />);
+
+    expect(screen.getByTestId("note-submit")).toBeEnabled();
+    typeNote("Buy milk");
+    submitForm();
+
+    expect(await screen.findByTestId("note-submit")).toBeDisabled();
+  });
+
+  it("re-enables Save note after the save succeeds", async () => {
+    createNoteMock.mockResolvedValue({ id: 10, text: "Buy milk" });
+    render(<NoteForm onCreated={vi.fn()} />);
+
+    typeNote("Buy milk");
+    submitForm();
+
+    await waitFor(() => expect(screen.getByTestId("note-submit")).toBeEnabled());
+    expect(createNoteMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("re-enables Save note and accepts the next submit after the save fails", async () => {
+    createNoteMock.mockRejectedValueOnce(new Error("Saving the note failed: 500"));
+    createNoteMock.mockResolvedValueOnce({ id: 11, text: "Buy milk" });
+    const onCreated = vi.fn();
+    render(<NoteForm onCreated={onCreated} />);
+
+    typeNote("Buy milk");
+    submitForm();
+    await screen.findByTestId("note-form-error");
+    await waitFor(() => expect(screen.getByTestId("note-submit")).toBeEnabled());
+
+    submitForm();
+
+    await waitFor(() => expect(onCreated).toHaveBeenCalledWith({ id: 11, text: "Buy milk" }));
+    expect(createNoteMock).toHaveBeenCalledTimes(2);
+  });
 });
