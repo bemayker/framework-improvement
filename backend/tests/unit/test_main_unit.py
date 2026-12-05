@@ -1,5 +1,7 @@
 """Unit tests for the FastAPI app factory (backend/app/main.py)."""
 
+from fastapi.testclient import TestClient
+
 from app.main import create_app
 
 # FastAPI's own routes, present on every app regardless of what this project
@@ -56,6 +58,29 @@ def test_create_app_registers_health_route():
     custom_paths = _collect_route_paths(app.routes) - BUILT_IN_ROUTE_PATHS
 
     assert "/api/health" in custom_paths
+
+
+def test_create_app_registers_uptime_route():
+    """Edge case: the app registers the TEST-07 uptime route."""
+    app = create_app()
+
+    custom_paths = _collect_route_paths(app.routes) - BUILT_IN_ROUTE_PATHS
+
+    assert "/api/uptime" in custom_paths
+
+
+def test_create_app_captures_process_clock_once_per_app():
+    """Criterion 3: each app owns one clock, captured at creation and never replaced."""
+    first_app = create_app()
+    second_app = create_app()
+    first_clock = first_app.state.process_clock
+
+    with TestClient(first_app) as test_client:
+        test_client.get("/api/uptime")
+        test_client.get("/api/uptime")
+
+    assert first_app.state.process_clock is first_clock
+    assert second_app.state.process_clock is not first_clock
 
 
 def test_create_app_returns_independent_instances():
