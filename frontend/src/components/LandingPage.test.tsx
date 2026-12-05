@@ -1,19 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import LandingPage from "./LandingPage";
+import { version } from "../../package.json";
 import { listNotes, createNote } from "../api/notes";
-
-const BACKEND_VERSION = "0.1.0";
 
 vi.mock("../api/notes", () => ({
   listNotes: vi.fn(),
   createNote: vi.fn(),
-}));
-
-vi.mock("../api/version", () => ({
-  fetchBackendVersion: vi
-    .fn()
-    .mockResolvedValue({ version: "0.1.0", commit: null }),
 }));
 
 const listNotesMock = vi.mocked(listNotes);
@@ -54,9 +47,7 @@ describe("LandingPage", () => {
     await renderLandingPage();
 
     expect(screen.getByTestId("app-footer")).toHaveTextContent("Task Notes");
-    expect(await screen.findByTestId("app-version")).toHaveTextContent(
-      `v${BACKEND_VERSION}`,
-    );
+    expect(screen.getByTestId("app-footer")).toHaveTextContent(version);
   });
 
   it("renders the note form and the note list", async () => {

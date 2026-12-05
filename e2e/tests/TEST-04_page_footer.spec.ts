@@ -1,12 +1,16 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { test, expect } from "@playwright/test";
-import { readBackendVersion } from "../helpers/backendVersion";
+
+const frontendPackageJsonPath = path.resolve(__dirname, "../../frontend/package.json");
+const { version } = JSON.parse(readFileSync(frontendPackageJsonPath, "utf-8")) as {
+  version: string;
+};
 
 test.describe("TEST-04 page footer", () => {
-  test("shows a footer with the app name and the version the backend reports", async ({
+  test("shows a footer with the app name and the version from frontend/package.json", async ({
     page,
-    request,
   }) => {
-    const version = await readBackendVersion(request);
     await page.goto("/");
 
     const footer = page.getByTestId("app-footer");
@@ -15,8 +19,7 @@ test.describe("TEST-04 page footer", () => {
     await expect(footer).toContainText(version);
   });
 
-  test("exposes the footer as a contentinfo landmark", async ({ page, request }) => {
-    const version = await readBackendVersion(request);
+  test("exposes the footer as a contentinfo landmark", async ({ page }) => {
     await page.goto("/");
 
     await expect(page.getByRole("contentinfo")).toContainText(version);
@@ -33,8 +36,7 @@ test.describe("TEST-04 page footer", () => {
     ).toBeVisible();
   });
 
-  test("keeps the footer visible on a mobile viewport", async ({ page, request }) => {
-    const version = await readBackendVersion(request);
+  test("keeps the footer visible on a mobile viewport", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto("/");
 
