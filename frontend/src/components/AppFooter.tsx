@@ -1,7 +1,9 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { fetchBackendVersion } from "../api/version";
+import { fetchBackendVersion, type BackendVersion } from "../api/version";
 
 const APP_NAME = "Task Notes";
+// Display rule: the footer shows a short commit, whatever length the backend serves.
+const SHORT_COMMIT_LENGTH = 7;
 
 const footerStyle: CSSProperties = {
   fontSize: "0.875rem",
@@ -10,22 +12,24 @@ const footerStyle: CSSProperties = {
 };
 
 function AppFooter() {
-  const [version, setVersion] = useState<string | null>(null);
+  const [backendVersion, setBackendVersion] = useState<BackendVersion | null>(
+    null,
+  );
 
   useEffect(() => {
     let isMounted = true;
 
     fetchBackendVersion()
-      .then((backendVersion) => {
+      .then((result) => {
         if (isMounted) {
-          setVersion(backendVersion);
+          setBackendVersion(result);
         }
       })
       .catch(() => {
         // While loading and on failure the footer shows the app name alone,
         // so it never flashes a placeholder or collapses to blank.
         if (isMounted) {
-          setVersion(null);
+          setBackendVersion(null);
         }
       });
 
@@ -37,8 +41,13 @@ function AppFooter() {
   return (
     <footer data-testid="app-footer" style={footerStyle}>
       {APP_NAME}
-      {version !== null && (
-        <span data-testid="app-footer-version"> v{version}</span>
+      {backendVersion !== null && (
+        <span data-testid="app-footer-version"> v{backendVersion.version}</span>
+      )}
+      {backendVersion?.commit != null && (
+        <span data-testid="app-footer-commit">
+          {` (${backendVersion.commit.slice(0, SHORT_COMMIT_LENGTH)})`}
+        </span>
       )}
     </footer>
   );

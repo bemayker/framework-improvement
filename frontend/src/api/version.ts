@@ -5,16 +5,26 @@ const VERSION_URL = `${API_BASE_URL}/api/version`;
 
 // The backend answers with this sentinel when it cannot read its own metadata.
 const UNKNOWN_VERSION = "unknown";
+// Same sentinel for the build commit when BUILD_COMMIT is not set.
+const UNKNOWN_COMMIT = "unknown";
+
+export type BackendVersion = {
+  version: string;
+  commit: string | null;
+};
 
 type VersionResponse = {
   version?: unknown;
+  commit?: unknown;
 };
 
 /**
- * Fetches the backend version, or null when the backend has none to report.
- * Extra response fields are ignored; a non-OK response throws.
+ * Fetches the backend version and build commit, or null when the backend has
+ * no usable version to report. The commit is null when it is missing, empty,
+ * not a string or the unknown sentinel. Other response fields are ignored; a
+ * non-OK response throws.
  */
-export async function fetchBackendVersion(): Promise<string | null> {
+export async function fetchBackendVersion(): Promise<BackendVersion | null> {
   const response = await fetch(VERSION_URL);
 
   if (!response.ok) {
@@ -24,11 +34,16 @@ export async function fetchBackendVersion(): Promise<string | null> {
   }
 
   const body = (await response.json()) as VersionResponse;
-  const { version } = body;
+  const { version, commit } = body;
 
   if (typeof version !== "string" || version === "" || version === UNKNOWN_VERSION) {
     return null;
   }
 
-  return version;
+  const usableCommit =
+    typeof commit === "string" && commit !== "" && commit !== UNKNOWN_COMMIT
+      ? commit
+      : null;
+
+  return { version, commit: usableCommit };
 }

@@ -13,7 +13,65 @@ const fetchBackendVersionMock = vi.mocked(fetchBackendVersion);
 describe("AppFooter", () => {
   beforeEach(() => {
     fetchBackendVersionMock.mockReset();
-    fetchBackendVersionMock.mockResolvedValue("9.8.7");
+    fetchBackendVersionMock.mockResolvedValue({ version: "9.8.7", commit: null });
+  });
+
+  it("renders the first 7 characters of the commit next to the version", async () => {
+    fetchBackendVersionMock.mockResolvedValue({
+      version: "9.8.7",
+      commit: "0123456789ab",
+    });
+
+    render(<AppFooter />);
+
+    expect(await screen.findByTestId("app-footer-commit")).toHaveTextContent(
+      "(0123456)",
+    );
+    expect(screen.getByTestId("app-footer").textContent).toBe(
+      "Task Notes v9.8.7 (0123456)",
+    );
+  });
+
+  it("renders a commit shorter than 7 characters as served", async () => {
+    fetchBackendVersionMock.mockResolvedValue({ version: "9.8.7", commit: "abc" });
+
+    render(<AppFooter />);
+
+    expect(await screen.findByTestId("app-footer-commit")).toHaveTextContent(
+      "(abc)",
+    );
+  });
+
+  it("renders the version alone when the backend reports the unknown commit", async () => {
+    // The client turns the unknown commit sentinel into a null commit.
+    render(<AppFooter />);
+
+    expect(await screen.findByTestId("app-footer-version")).toBeInTheDocument();
+    expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes v9.8.7");
+    expect(screen.queryByTestId("app-footer-commit")).not.toBeInTheDocument();
+  });
+
+  it("renders no commit while the version request is pending", () => {
+    fetchBackendVersionMock.mockReturnValue(new Promise(() => {}));
+
+    render(<AppFooter />);
+
+    expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes");
+    expect(screen.queryByTestId("app-footer-commit")).not.toBeInTheDocument();
+  });
+
+  it("renders no commit when the version request fails", async () => {
+    fetchBackendVersionMock.mockRejectedValue(
+      new Error("Loading the version failed: 503 Service Unavailable"),
+    );
+
+    render(<AppFooter />);
+    await waitFor(() => expect(fetchBackendVersionMock).toHaveBeenCalledTimes(1));
+
+    const footer = screen.getByTestId("app-footer");
+    expect(footer.textContent).toBe("Task Notes");
+    expect(footer).not.toHaveTextContent(/undefined|null|error/i);
+    expect(screen.queryByTestId("app-footer-commit")).not.toBeInTheDocument();
   });
 
   it("renders the application name", async () => {
