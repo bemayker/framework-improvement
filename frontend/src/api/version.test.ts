@@ -23,12 +23,29 @@ describe("version API client", () => {
     vi.unstubAllGlobals();
   });
 
-  it("returns the version string from GET /api/version", async () => {
-    fetchMock.mockResolvedValue(okResponse({ version: "0.1.0" }));
+  it("returns the version and commit from GET /api/version", async () => {
+    fetchMock.mockResolvedValue(
+      okResponse({ version: "0.1.0", commit: "a1b2c3d4e5f6" }),
+    );
 
-    await expect(getBackendVersion()).resolves.toBe("0.1.0");
+    await expect(getBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: "a1b2c3d4e5f6",
+    });
 
     expect(fetchMock).toHaveBeenCalledWith("http://localhost:8010/api/version");
+  });
+
+  it("returns a null commit when the body carries no usable commit", async () => {
+    const unusableCommits = [{}, { commit: "" }, { commit: 7 }, { commit: "unknown" }];
+
+    for (const extra of unusableCommits) {
+      fetchMock.mockResolvedValueOnce(okResponse({ version: "0.1.0", ...extra }));
+      await expect(getBackendVersion()).resolves.toEqual({
+        version: "0.1.0",
+        commit: null,
+      });
+    }
   });
 
   it("rejects when the response is not ok", async () => {

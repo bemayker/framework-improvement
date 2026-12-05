@@ -9,8 +9,14 @@ export const UNKNOWN_BACKEND_VERSION = "unknown";
 
 const VERSION_URL = `${API_BASE_URL}/api/version`;
 
-/** Fetches the backend's version string; rejects when it cannot be read. */
-export async function getBackendVersion(): Promise<string> {
+/** The backend's version and build commit; commit is null when it is unusable. */
+export interface BackendVersion {
+  version: string;
+  commit: string | null;
+}
+
+/** Fetches the backend's version and commit; rejects when the version cannot be read. */
+export async function getBackendVersion(): Promise<BackendVersion> {
   const response = await fetch(VERSION_URL);
 
   if (!response.ok) {
@@ -19,11 +25,23 @@ export async function getBackendVersion(): Promise<string> {
     );
   }
 
-  const body = (await response.json()) as { version?: unknown };
+  const body = (await response.json()) as {
+    version?: unknown;
+    commit?: unknown;
+  };
 
   if (typeof body.version !== "string" || body.version === "") {
     throw new Error("Loading the version failed: no version in the response");
   }
 
-  return body.version;
+  // A bad commit never rejects: the footer then shows the version alone.
+  const hasUsableCommit =
+    typeof body.commit === "string" &&
+    body.commit !== "" &&
+    body.commit !== UNKNOWN_BACKEND_VERSION;
+
+  return {
+    version: body.version,
+    commit: hasUsableCommit ? (body.commit as string) : null,
+  };
 }
