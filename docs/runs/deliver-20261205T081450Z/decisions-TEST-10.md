@@ -1,0 +1,13 @@
+# Decisions (TEST-10, after its final push): deliver-20261205T081450Z
+
+The entries `.claude/artifacts/TEST-10/decisions.md` received after the last push of its branch (0f4a0630), the head its pull request merged. The entries before them reached the default branch in that file.
+
+- 2026-12-05 PR #1200 opened as draft (feat(TEST-10): Footer shows the build commit). PR label: #1200 mayker:in-progress. Gate: verdict recorded for this push (head 0f4a063: full; pytest 62 passed, 14 skipped + vitest 37 passed). Upstream: origin/feature/TEST-10-footer-build-commit verdict=upstream-ok. Refactor gate: 1 improvements applied (9 files examined); gate-recheck skipped (no source or test file added). Tracker link comment posted.
+- 2026-12-05 [TEST-10] Merge verdict (run=deliver-20261205T081450Z, /deliver 6.9, orchestrator): MERGE PR #1200 at head 0f4a0630d72c4ddad9ba42753dadde117960c56d, method squash. Rationale: all five conditions of autonomy.md Section 5 hold.
+  - Condition 1 (self-review): `PASS blocking=0 recommended=1 optional=2`; the RECOMMENDED finding was applied by the refactor gate (1 improvement, 9 files), the 2 OPTIONAL ones are listed in the PR body under Known improvements.
+  - Condition 2 (checks): `ci-poll.sh --poll 1` printed `verdict=green next=none failed=0`, 7/7 checks, relayed by the session; the PR's own rollup read at this verdict shows every run COMPLETED and SUCCESS, both `Notify Slack on PR` runs included. PR is out of draft, mergeable=MERGEABLE, mergeStateStatus=CLEAN.
+  - Condition 3 (criteria): 1 met, `frontend/src/components/AppFooter.tsx` renders the first 7 characters of the commit after the version span. 2 met under recorded scope change D1: pending and failed render `Task Notes` alone, never `undefined` or error text, and a version with no usable commit renders the version alone. 3 met, `AppFooter.test.tsx` covers success, pending and failure (vitest 37 passed at this head).
+  - Condition 4 (comments): 0 PR reviews, 0 PR comments, reviewDecision empty, no human tracker comment; nothing unanswered, no change request.
+  - Condition 5 (escalation bar, Section 4): not triggered. A frontend-only change, undone by a revert PR, with no migration, secret or external side effect.
+  - Residual, not a merge blocker: the commit segment has no live browser proof. Phase D ran 6 passed with BUILD_COMMIT unset, so only the version-only branch ran on the real stack; the segment rests on unit and component tests plus the manual UAT script. For the run report.
+  - Base: BUG-04 (PR #1199) merges in parallel with a disjoint diff. No base sync is made up front; `update-branch` and a CI re-run only if the provider rejects this merge as stale (/deliver 6.9 Merge bullet).
