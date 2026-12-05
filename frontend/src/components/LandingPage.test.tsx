@@ -11,7 +11,9 @@ vi.mock("../api/notes", () => ({
 }));
 
 vi.mock("../api/version", () => ({
-  fetchBackendVersion: vi.fn().mockResolvedValue("0.1.0"),
+  fetchBackendVersion: vi
+    .fn()
+    .mockResolvedValue({ version: "0.1.0", commit: null }),
 }));
 
 const listNotesMock = vi.mocked(listNotes);
