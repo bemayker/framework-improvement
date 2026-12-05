@@ -25,6 +25,10 @@ See the [README → Running the project](../README.md#running-the-project) for t
 
 How to start the application is in the README → Running the project. Ports, environment files (`.env.example`) and backing services the application needs are listed there or under Development environment.
 
+### Build commit (`BUILD_COMMIT`)
+
+The backend reports the commit it was built from in the version response. It reads the `BUILD_COMMIT` environment variable on each call; `docker-compose.yml` passes it through to the backend as `${BUILD_COMMIT:-}`, so whoever starts the stack exports it before `docker compose up`. A full sha is cut to its first 12 characters. This repository's CI does not set it today, so CI-started stacks report `unknown`. When it is unset or blank, the backend reports `unknown`, a default declared only in `backend/app/core/config.py`.
+
 ## Testing
 
 The test gate runs the command in `CLAUDE.md` → `Test gate command:` before every push, and CI runs the suites on every pull request. Test directories, naming and the tier toggles are in `CLAUDE.md` → Test Configuration and Feature Toggles.
