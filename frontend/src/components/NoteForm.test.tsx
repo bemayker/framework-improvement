@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import NoteForm from "./NoteForm";
-import { createNote } from "../api/notes";
+import { createNote, type Note } from "../api/notes";
 
 vi.mock("../api/notes", () => ({
   createNote: vi.fn(),
@@ -15,6 +15,16 @@ function submitForm() {
 
 function typeNote(text: string) {
   fireEvent.change(screen.getByTestId("note-input"), { target: { value: text } });
+}
+
+// A save the test settles by hand, so the request stays in flight while the
+// test submits the form again.
+function deferredSave() {
+  let resolve!: (note: Note) => void;
+  const promise = new Promise<Note>((res) => {
+    resolve = res;
+  });
+  return { promise, resolve };
 }
 
 describe("NoteForm", () => {
@@ -92,5 +102,91 @@ describe("NoteForm", () => {
     await waitFor(() =>
       expect(screen.queryByTestId("note-form-error")).not.toBeInTheDocument(),
     );
+  });
+
+  describe("while a save is in flight", () => {
+    it("sends one create request when Save note is clicked twice before the first save finishes", async () => {
+      const save = deferredSave();
+      createNoteMock.mockReturnValue(save.promise);
+      const onCreated = vi.fn();
+      render(<NoteForm onCreated={onCreated} />);
+
+      typeNote("Buy milk");
+      submitForm();
+      submitForm();
+      save.resolve({ id: 7, text: "Buy milk" });
+
+      await waitFor(() => expect(onCreated).toHaveBeenCalledTimes(1));
+      expect(createNoteMock).toHaveBeenCalledTimes(1);
+      expect(createNoteMock).toHaveBeenCalledWith("Buy milk");
+    });
+
+    it("ignores a second form submit while the first save is in flight", async () => {
+      const save = deferredSave();
+      createNoteMock.mockReturnValue(save.promise);
+      const onCreated = vi.fn();
+      render(<NoteForm onCreated={onCreated} />);
+
+      typeNote("Call mum");
+      // A submit event reaches the handler even when the button is disabled
+      // (for example a programmatic submit), so the guard cannot rely on it.
+      fireEvent.submit(screen.getByTestId("note-form"));
+      fireEvent.submit(screen.getByTestId("note-form"));
+      save.resolve({ id: 8, text: "Call mum" });
+
+      await waitFor(() => expect(onCreated).toHaveBeenCalledTimes(1));
+      expect(createNoteMock).toHaveBeenCalledTimes(1);
+    });
+
+    it("disables Save note while a save is in flight", async () => {
+      const save = deferredSave();
+      createNoteMock.mockReturnValue(save.promise);
+      render(<NoteForm onCreated={vi.fn()} />);
+
+      typeNote("Buy milk");
+      submitForm();
+
+      await waitFor(() => expect(screen.getByTestId("note-submit")).toBeDisabled());
+      save.resolve({ id: 7, text: "Buy milk" });
+      await waitFor(() => expect(screen.getByTestId("note-submit")).toBeEnabled());
+    });
+
+    it("accepts a new note once the previous save has finished", async () => {
+      createNoteMock
+        .mockResolvedValueOnce({ id: 1, text: "Walk dog" })
+        .mockResolvedValueOnce({ id: 2, text: "Feed cat" });
+      const onCreated = vi.fn();
+      render(<NoteForm onCreated={onCreated} />);
+
+      typeNote("Walk dog");
+      submitForm();
+      await waitFor(() => expect(onCreated).toHaveBeenCalledTimes(1));
+      await waitFor(() => expect(screen.getByTestId("note-submit")).toBeEnabled());
+
+      typeNote("Feed cat");
+      submitForm();
+
+      await waitFor(() => expect(onCreated).toHaveBeenCalledTimes(2));
+      expect(createNoteMock).toHaveBeenNthCalledWith(2, "Feed cat");
+    });
+
+    it("allows a retry after a failed save", async () => {
+      createNoteMock
+        .mockRejectedValueOnce(new Error("Saving the note failed: 500"))
+        .mockResolvedValueOnce({ id: 3, text: "Pay rent" });
+      const onCreated = vi.fn();
+      render(<NoteForm onCreated={onCreated} />);
+
+      typeNote("Pay rent");
+      submitForm();
+      expect(await screen.findByTestId("note-form-error")).toBeInTheDocument();
+      await waitFor(() => expect(screen.getByTestId("note-submit")).toBeEnabled());
+
+      submitForm();
+
+      await waitFor(() => expect(onCreated).toHaveBeenCalledTimes(1));
+      expect(createNoteMock).toHaveBeenCalledTimes(2);
+      expect(createNoteMock).toHaveBeenNthCalledWith(2, "Pay rent");
+    });
   });
 });
