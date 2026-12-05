@@ -8,20 +8,10 @@ any code change when that value is bumped.
 import logging
 from importlib.metadata import PackageNotFoundError, version
 
-from app.core.config import get_settings
-
 logger = logging.getLogger(__name__)
 
 DISTRIBUTION_NAME = "task-notes-backend"
 UNKNOWN_VERSION = "unknown"
-# TEST-09: whoever starts the stack exports BUILD_COMMIT; a full sha is cut to its
-# first COMMIT_LENGTH characters. This repository's CI does not set it today.
-COMMIT_LENGTH = 12
-
-
-def get_build_commit() -> str:
-    """Return the configured build commit, capped at its first COMMIT_LENGTH characters."""
-    return get_settings().build_commit[:COMMIT_LENGTH]
 
 
 def get_app_version() -> str:
