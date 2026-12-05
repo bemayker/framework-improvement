@@ -33,6 +33,11 @@ class Settings:
     )
     # CORS_ORIGINS (comma-separated), read per call; unset or blank uses the default.
     cors_origins: tuple[str, ...] = field(default_factory=_read_cors_origins)
+    # BUILD_COMMIT (TEST-09), read per call; set at image build time. Unset means
+    # the commit is unknown, which the version service reports as "unknown".
+    build_commit: str | None = field(
+        default_factory=lambda: os.environ.get("BUILD_COMMIT")
+    )
 
 
 def get_settings() -> Settings:

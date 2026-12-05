@@ -1,4 +1,6 @@
-"""Business logic for resolving the running application's version (TEST-05).
+"""Business logic for resolving the running application's version (TEST-05, TEST-09).
+
+TEST-09 adds the build commit, read from BUILD_COMMIT through the settings module.
 
 The version is read from installed package metadata rather than hardcoded,
 so it always reflects `[project].version` in backend/pyproject.toml without
@@ -8,10 +10,20 @@ any code change when that value is bumped.
 import logging
 from importlib.metadata import PackageNotFoundError, version
 
+from app.core.config import get_settings
+
 logger = logging.getLogger(__name__)
 
 DISTRIBUTION_NAME = "task-notes-backend"
 UNKNOWN_VERSION = "unknown"
+UNKNOWN_COMMIT = "unknown"
+BUILD_COMMIT_LENGTH = 12
+
+
+def get_build_commit() -> str:
+    """Return BUILD_COMMIT stripped and cut to 12 characters, or "unknown" when blank."""
+    value = (get_settings().build_commit or "").strip()
+    return value[:BUILD_COMMIT_LENGTH] if value else UNKNOWN_COMMIT
 
 
 def get_app_version() -> str:
