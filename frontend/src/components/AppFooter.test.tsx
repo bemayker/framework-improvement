@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import AppFooter from "./AppFooter";
 import { getBackendVersion } from "../api/version";
 
@@ -9,6 +9,10 @@ vi.mock("../api/version", () => ({
 }));
 
 const getBackendVersionMock = vi.mocked(getBackendVersion);
+
+// Lets an already-settled mocked request run its then/catch handlers, so a
+// no-change assertion reads the post-settlement state, not the pending one.
+const settlePendingPromises = () => act(async () => {});
 
 describe("AppFooter", () => {
   beforeEach(() => {
@@ -61,7 +65,7 @@ describe("AppFooter", () => {
 
     render(<AppFooter />);
 
-    await waitFor(() => expect(getBackendVersionMock).toHaveBeenCalledTimes(1));
+    await settlePendingPromises();
     const text = screen.getByTestId("app-footer").textContent;
     expect(text).toBe("Task Notes");
     expect(text).not.toMatch(/undefined|null|\(|Failed/);
@@ -95,7 +99,7 @@ describe("AppFooter", () => {
 
     render(<AppFooter />);
 
-    await waitFor(() => expect(getBackendVersionMock).toHaveBeenCalledTimes(1));
+    await settlePendingPromises();
     expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes");
   });
 
@@ -104,7 +108,7 @@ describe("AppFooter", () => {
 
     render(<AppFooter />);
 
-    await waitFor(() => expect(getBackendVersionMock).toHaveBeenCalledTimes(1));
+    await settlePendingPromises();
     expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes");
   });
 
