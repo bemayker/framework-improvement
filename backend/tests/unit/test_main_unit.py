@@ -1,5 +1,7 @@
 """Unit tests for the FastAPI app factory (backend/app/main.py)."""
 
+from fastapi.testclient import TestClient
+
 from app.main import create_app
 
 # FastAPI's own routes, present on every app regardless of what this project
@@ -56,6 +58,21 @@ def test_create_app_registers_health_route():
     custom_paths = _collect_route_paths(app.routes) - BUILT_IN_ROUTE_PATHS
 
     assert "/api/health" in custom_paths
+
+
+def test_create_app_cors_origin_with_trailing_slash_allows_browser_origin(monkeypatch):
+    """BUG-02: a configured origin with a trailing slash matches the browser's origin.
+
+    The browser sends `Origin: http://localhost:5183` (never a trailing slash),
+    so an entry configured as `http://localhost:5183/` must still produce the
+    Access-Control-Allow-Origin header. /openapi.json answers without a database.
+    """
+    monkeypatch.setenv("CORS_ORIGINS", "http://localhost:5183/")
+    client = TestClient(create_app())
+
+    response = client.get("/openapi.json", headers={"Origin": "http://localhost:5183"})
+
+    assert response.headers.get("access-control-allow-origin") == "http://localhost:5183"
 
 
 def test_create_app_returns_independent_instances():
