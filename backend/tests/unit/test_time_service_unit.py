@@ -1,7 +1,8 @@
 """Unit tests for the time service (FEAT-1, recreated by BUG-01)."""
 
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 
+from app.services import time_service
 from app.services.time_service import get_current_time
 
 
@@ -13,12 +14,29 @@ def test_get_current_time_returns_aware_utc():
     assert current.utcoffset() == timedelta(0)
 
 
-def test_get_current_time_is_computed_per_call():
-    """Edge case: two calls differ and time never goes backwards (no import-time caching)."""
-    first = get_current_time()
-    second = get_current_time()
+def test_get_current_time_is_computed_per_call(monkeypatch):
+    """Edge case: each call reads the clock again (no import-time caching).
 
-    assert second != first
+    The clock is patched with two fixed instants: real consecutive reads can land in the
+    same microsecond, which would make a comparison of real values flaky.
+    """
+    instants = iter(
+        [
+            datetime(2026, 1, 1, 12, 0, 0, tzinfo=timezone.utc),
+            datetime(2026, 1, 1, 12, 0, 1, tzinfo=timezone.utc),
+        ]
+    )
+
+    class FakeDatetime:
+        @staticmethod
+        def now(tz):
+            return next(instants)
+
+    monkeypatch.setattr(time_service, "datetime", FakeDatetime)
+
+    first = time_service.get_current_time()
+    second = time_service.get_current_time()
+
     assert second > first
 
 

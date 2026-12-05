@@ -1,8 +1,10 @@
 """Integration tests for GET /api/time (FEAT-1, recreated by BUG-01), full HTTP cycle."""
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from fastapi.testclient import TestClient
+
+from app.services import time_service
 
 
 def test_get_time_returns_200_with_utc_now_and_timezone(client: TestClient):
@@ -25,8 +27,25 @@ def test_get_time_sets_cache_control_no_store(client: TestClient):
     assert response.headers["cache-control"] == "no-store"
 
 
-def test_get_time_two_calls_return_different_now(client: TestClient):
-    """BUG-01 criterion 3, local part: each request computes a fresh now."""
+def test_get_time_two_calls_return_different_now(client: TestClient, monkeypatch):
+    """BUG-01 criterion 3, local part: each request computes a fresh now.
+
+    The clock is patched with two fixed instants so the test cannot flake on a same-tick read.
+    """
+    instants = iter(
+        [
+            datetime(2026, 1, 1, 12, 0, 0, tzinfo=timezone.utc),
+            datetime(2026, 1, 1, 12, 0, 1, tzinfo=timezone.utc),
+        ]
+    )
+
+    class FakeDatetime:
+        @staticmethod
+        def now(tz):
+            return next(instants)
+
+    monkeypatch.setattr(time_service, "datetime", FakeDatetime)
+
     first = client.get("/api/time").json()["now"]
     second = client.get("/api/time").json()["now"]
 
