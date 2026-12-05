@@ -39,3 +39,34 @@ def test_get_app_version_returns_unknown_when_distribution_not_installed(monkeyp
     monkeypatch.setattr(version_service, "version", raise_not_found)
 
     assert version_service.get_app_version() == version_service.UNKNOWN_VERSION
+
+
+FULL_SHA = "0123456789abcdef0123456789abcdef01234567"
+
+
+def test_get_build_commit_truncates_full_sha_to_12_characters(monkeypatch):
+    """Happy path: a 40-character sha, as CI passes it, is cut to its first 12."""
+    monkeypatch.setenv("BUILD_COMMIT", FULL_SHA)
+
+    assert version_service.get_build_commit() == "0123456789ab"
+
+
+def test_get_build_commit_returns_exactly_12_characters_unchanged(monkeypatch):
+    """Edge case: the boundary length is returned as is."""
+    monkeypatch.setenv("BUILD_COMMIT", "0123456789ab")
+
+    assert version_service.get_build_commit() == "0123456789ab"
+
+
+def test_get_build_commit_returns_shorter_value_unchanged(monkeypatch):
+    """Edge case: a value under 12 characters is not padded or altered."""
+    monkeypatch.setenv("BUILD_COMMIT", "abc1234")
+
+    assert version_service.get_build_commit() == "abc1234"
+
+
+def test_get_build_commit_returns_unknown_when_unset(monkeypatch):
+    """Error case: with no BUILD_COMMIT the default sentinel is returned."""
+    monkeypatch.delenv("BUILD_COMMIT", raising=False)
+
+    assert version_service.get_build_commit() == "unknown"
