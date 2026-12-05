@@ -52,7 +52,7 @@
 
 | Item | Result |
 |------|--------|
-| Total steps | 16 |
+| Total steps | 14 |
 | Passed | ___ |
 | Failed | ___ |
 | Tester | ___________________ |

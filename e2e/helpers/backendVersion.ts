@@ -4,7 +4,7 @@
 
 import type { APIRequestContext } from "@playwright/test";
 
-const BACKEND_BASE_URL = process.env.PLAYWRIGHT_API_BASE_URL ?? "http://localhost:8010";
+const BACKEND_BASE_URL = process.env.VITE_API_BASE_URL ?? "http://localhost:8010";
 
 export async function readBackendVersion(request: APIRequestContext): Promise<string> {
   const response = await request.get(`${BACKEND_BASE_URL}/api/version`);
