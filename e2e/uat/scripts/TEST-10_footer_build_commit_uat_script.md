@@ -7,7 +7,8 @@
 - Commands run from the repository root. The stack starts down: run `docker compose down` first.
 - The backend serves the commit `unknown` unless the `BUILD_COMMIT` environment variable is set when the stack starts. `docker-compose.yml` passes it through to the backend (`BUILD_COMMIT: ${BUILD_COMMIT:-}`), so every step that expects a commit sets it on the `docker compose up` command itself, as in step 1.
 - The backend version is the `version =` line in `backend/pyproject.toml`, `0.1.0` at the time of writing.
-- Frontend dependencies installed for steps 8 and 9: `npm --prefix frontend ci`.
+- For steps 7 and 9: install the frontend dependencies with `npm --prefix frontend ci`.
+- For step 10: run `npm ci` at the repository root, then `npx playwright install chromium`.
 
 ## Steps
 
