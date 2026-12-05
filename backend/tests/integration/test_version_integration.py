@@ -63,7 +63,7 @@ def test_version_openapi_schema_declares_version_and_commit(client: TestClient):
 
 
 def test_get_version_answers_when_database_url_is_unset(monkeypatch):
-    """Criterion 3: no database connection is needed; DATABASE_URL may be absent."""
+    """TEST-05 regression: no database connection is needed; DATABASE_URL may be absent."""
     monkeypatch.delenv("DATABASE_URL", raising=False)
     monkeypatch.delenv("BUILD_COMMIT", raising=False)
 
