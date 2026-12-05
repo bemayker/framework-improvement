@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import { getBackendVersion, UNKNOWN_BACKEND_VERSION } from "../api/version";
+import type { BackendVersion } from "../api/version";
 
 const APP_NAME = "Task Notes";
+const SHORT_COMMIT_LENGTH = 7;
 
 const footerStyle: CSSProperties = {
   fontSize: "0.875rem",
@@ -13,15 +15,17 @@ const footerStyle: CSSProperties = {
 function AppFooter() {
   // Null covers pending, failed and unknown alike: the footer then shows the
   // app name alone, never a placeholder or the word "unknown".
-  const [version, setVersion] = useState<string | null>(null);
+  const [backendVersion, setBackendVersion] = useState<BackendVersion | null>(
+    null,
+  );
 
   useEffect(() => {
     let isMounted = true;
 
     getBackendVersion()
-      .then((backendVersion) => {
-        if (isMounted && backendVersion !== UNKNOWN_BACKEND_VERSION) {
-          setVersion(backendVersion);
+      .then((resolved) => {
+        if (isMounted && resolved.version !== UNKNOWN_BACKEND_VERSION) {
+          setBackendVersion(resolved);
         }
       })
       .catch(() => {
@@ -36,7 +40,10 @@ function AppFooter() {
   return (
     <footer data-testid="app-footer" style={footerStyle}>
       {APP_NAME}
-      {version !== null ? ` v${version}` : null}
+      {backendVersion !== null ? ` v${backendVersion.version}` : null}
+      {backendVersion?.commit
+        ? ` (${backendVersion.commit.slice(0, SHORT_COMMIT_LENGTH)})`
+        : null}
     </footer>
   );
 }
