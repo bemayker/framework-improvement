@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import NoteForm from "./NoteForm";
-import { createNote } from "../api/notes";
+import { createNote, type Note } from "../api/notes";
 
 vi.mock("../api/notes", () => ({
   createNote: vi.fn(),
@@ -15,6 +15,17 @@ function submitForm() {
 
 function typeNote(text: string) {
   fireEvent.change(screen.getByTestId("note-input"), { target: { value: text } });
+}
+
+/** Makes the next save hang until the returned `resolveSave` is called. */
+function holdNextSaveOpen(): { resolveSave: (note: Note) => void } {
+  let resolveSave: (note: Note) => void = () => {};
+  createNoteMock.mockReturnValue(
+    new Promise<Note>((resolve) => {
+      resolveSave = resolve;
+    }),
+  );
+  return { resolveSave: (note) => resolveSave(note) };
 }
 
 describe("NoteForm", () => {
@@ -80,12 +91,7 @@ describe("NoteForm", () => {
   });
 
   it("sends one save request when the form is submitted twice before the first save settles", async () => {
-    let resolveSave: (note: { id: number; text: string }) => void = () => {};
-    createNoteMock.mockReturnValue(
-      new Promise((resolve) => {
-        resolveSave = resolve;
-      }),
-    );
+    const { resolveSave } = holdNextSaveOpen();
     const onCreated = vi.fn();
     render(<NoteForm onCreated={onCreated} />);
 
@@ -103,12 +109,7 @@ describe("NoteForm", () => {
   });
 
   it("disables the save button while a save is in flight", async () => {
-    let resolveSave: (note: { id: number; text: string }) => void = () => {};
-    createNoteMock.mockReturnValue(
-      new Promise((resolve) => {
-        resolveSave = resolve;
-      }),
-    );
+    const { resolveSave } = holdNextSaveOpen();
     render(<NoteForm onCreated={vi.fn()} />);
 
     typeNote("Buy milk");
