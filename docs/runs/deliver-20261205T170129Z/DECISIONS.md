@@ -22,3 +22,4 @@ This run's section of the repository-root `DECISIONS.md`, which is cumulative ac
 - [run] Section W final boundary (waves 3-4 drained): Follow-ups filed: none. Sources read for BUG-04 and TEST-10: known-improvements (each has one OPTIONAL finding only, no RECOMMENDED) and unaddressed-comments (none at either merge).
 - [run] Final re-ingest (main at 8660211c): graph empty. [item-status] items=54 nodes=0 done=11 to_verify=1 unmapped=42 link=0 labels-ignored=0. registered=none; no map or registry write. BUG-01 is the only to_verify item, left for a human to verify on the deployed environment.
 - [run] Five merged feature branches remain on origin (BUG-01, BUG-04, TEST-08, TEST-09, TEST-10); merges ran without --delete-branch per repository rules. Cleanup left to a human.
+- [run] Run publish wave-4: arm=opened merge=merged, PR #1239 → ac325393; pr-tests required on main (same ruleset as wave-2).
