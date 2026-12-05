@@ -14,14 +14,45 @@ describe("fetchBackendVersion", () => {
     vi.resetModules();
   });
 
-  it("returns the version from GET /api/version on the default base URL", async () => {
+  it("returns the version and the commit from GET /api/version", async () => {
     const fetchMock = stubFetch({
       ok: true,
-      json: async () => ({ version: "0.1.0", build: "abc123" }),
+      json: async () => ({ version: "0.1.0", commit: "0123456789ab" }),
     });
 
-    await expect(fetchBackendVersion()).resolves.toBe("0.1.0");
+    await expect(fetchBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: "0123456789ab",
+    });
     expect(fetchMock).toHaveBeenCalledWith("http://localhost:8010/api/version");
+  });
+
+  it("returns a null commit when the backend reports the unknown sentinel", async () => {
+    stubFetch({
+      ok: true,
+      json: async () => ({ version: "0.1.0", commit: "unknown" }),
+    });
+
+    await expect(fetchBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: null,
+    });
+  });
+
+  it("returns a null commit when the commit is empty, missing or not a string", async () => {
+    for (const body of [
+      { version: "0.1.0", commit: "" },
+      { version: "0.1.0" },
+      { version: "0.1.0", commit: 123 },
+      { version: "0.1.0", commit: null },
+    ]) {
+      stubFetch({ ok: true, json: async () => body });
+
+      await expect(fetchBackendVersion()).resolves.toEqual({
+        version: "0.1.0",
+        commit: null,
+      });
+    }
   });
 
   it("throws when the response is not OK", async () => {
@@ -58,7 +89,7 @@ describe("fetchBackendVersion", () => {
 
     const { fetchBackendVersion: freshFetch } = await import("./version");
 
-    await expect(freshFetch()).resolves.toBe("2.0.0");
+    await expect(freshFetch()).resolves.toEqual({ version: "2.0.0", commit: null });
     expect(fetchMock).toHaveBeenCalledWith("https://api.example.test/api/version");
   });
 });
