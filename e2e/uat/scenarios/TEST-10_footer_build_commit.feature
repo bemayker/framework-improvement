@@ -13,7 +13,8 @@ Feature: TEST-10 Footer shows the build commit
     And the element identified by "app-commit" reads " (0123456)"
 
   Scenario: Footer shows the version alone while the request is pending (criterion 2)
-    Given the network is throttled so the "api/version" request stays pending
+    Given "http://localhost:8010/api/version" answers with version "0.1.0" and commit "0123456789ab"
+    And the network is throttled so the "api/version" request stays pending
     When I open "http://localhost:5183/"
     Then the footer reads "Task Notes" with no commit while the request is pending
     And no element identified by "app-commit" exists
