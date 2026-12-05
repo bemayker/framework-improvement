@@ -17,7 +17,8 @@ Feature: TEST-10 Footer shows the build commit
     And "(0123456)" is inside the element identified by "app-footer-commit", right after the version element
 
   Scenario: Footer shows the name alone while the request is pending
-    Given the request to /api/version is slow
+    Given the backend was started with BUILD_COMMIT "0123456789abcdef0123456789abcdef01234567"
+    And the request to /api/version is slow
     When I open the landing page
     Then until the request completes the footer reads exactly "Task Notes"
     And the footer shows no "undefined", "null", "unknown" or "()" text
