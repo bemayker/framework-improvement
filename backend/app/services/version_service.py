@@ -14,7 +14,8 @@ logger = logging.getLogger(__name__)
 
 DISTRIBUTION_NAME = "task-notes-backend"
 UNKNOWN_VERSION = "unknown"
-# TEST-09: a full 40-character sha is what CI passes in; clients get a short one.
+# TEST-09: whoever starts the stack exports BUILD_COMMIT; a full sha is cut to its
+# first COMMIT_LENGTH characters. This repository's CI does not set it today.
 COMMIT_LENGTH = 12
 
 

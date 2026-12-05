@@ -27,7 +27,7 @@ How to start the application is in the README → Running the project. Ports, en
 
 ### Build commit (`BUILD_COMMIT`)
 
-The backend reports the commit it was built from in the version response. It reads the `BUILD_COMMIT` environment variable on each call; `docker-compose.yml` passes it through to the backend as `${BUILD_COMMIT:-}`, so export it before `docker compose up` (CI passes the full sha). When it is unset or blank, the backend reports `unknown`, a default declared only in `backend/app/core/config.py`.
+The backend reports the commit it was built from in the version response. It reads the `BUILD_COMMIT` environment variable on each call; `docker-compose.yml` passes it through to the backend as `${BUILD_COMMIT:-}`, so whoever starts the stack exports it before `docker compose up`. A full sha is cut to its first 12 characters. This repository's CI does not set it today, so CI-started stacks report `unknown`. When it is unset or blank, the backend reports `unknown`, a default declared only in `backend/app/core/config.py`.
 
 ## Testing
 

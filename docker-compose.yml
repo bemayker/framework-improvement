@@ -39,7 +39,8 @@ services:
       # The browser's origin. A handover rebuild on free ports (MDF-284) rewrites
       # this localhost URL to the moved frontend port, so it must live here.
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5183}
-      # TEST-09: the build commit (CI passes the full sha). Blank when unset;
+      # TEST-09: the build commit, exported by whoever starts the stack (this
+      # repository's CI does not set it, so CI-started stacks report unknown). Blank when unset;
       # config.py's DEFAULT_BUILD_COMMIT is the only place "unknown" is named.
       BUILD_COMMIT: ${BUILD_COMMIT:-}
     ports:
