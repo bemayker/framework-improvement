@@ -12,11 +12,38 @@ const fetchBackendVersionMock = vi.mocked(fetchBackendVersion);
 describe("AppFooter", () => {
   beforeEach(() => {
     fetchBackendVersionMock.mockReset();
-    fetchBackendVersionMock.mockResolvedValue("0.1.0");
+    fetchBackendVersionMock.mockResolvedValue({ version: "0.1.0", commit: null });
+  });
+
+  it("shows the first 7 characters of the build commit next to the version", async () => {
+    fetchBackendVersionMock.mockResolvedValue({
+      version: "0.1.0",
+      commit: "4c9353034c00",
+    });
+
+    render(<AppFooter />);
+
+    await waitFor(() =>
+      expect(screen.getByTestId("app-footer").textContent).toBe(
+        "Task Notes v0.1.0 (4c93530)",
+      ),
+    );
+    expect(screen.getByTestId("app-footer-commit").textContent).toBe("4c93530");
+  });
+
+  it("shows the version alone when the commit is unknown or missing", async () => {
+    render(<AppFooter />);
+
+    await waitFor(() =>
+      expect(screen.getByTestId("app-footer").textContent).toBe(
+        "Task Notes v0.1.0",
+      ),
+    );
+    expect(screen.queryByTestId("app-footer-commit")).toBeNull();
   });
 
   it("shows the backend version once GET /api/version resolves", async () => {
-    fetchBackendVersionMock.mockResolvedValue("7.8.9");
+    fetchBackendVersionMock.mockResolvedValue({ version: "7.8.9", commit: null });
 
     render(<AppFooter />);
 

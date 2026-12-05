@@ -30,7 +30,30 @@ describe("fetchBackendVersion", () => {
   it("returns the version the backend reported", async () => {
     fetchMock.mockResolvedValue(jsonResponse({ version: " 0.1.0 " }));
 
-    await expect(fetchBackendVersion()).resolves.toBe("0.1.0");
+    await expect(fetchBackendVersion()).resolves.toMatchObject({
+      version: "0.1.0",
+    });
+  });
+
+  it("returns the commit the backend reported", async () => {
+    fetchMock.mockResolvedValue(
+      jsonResponse({ version: "0.1.0", commit: " 4c9353034c00 " }),
+    );
+
+    await expect(fetchBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: "4c9353034c00",
+    });
+  });
+
+  it("returns a null commit for a missing, blank or unknown commit", async () => {
+    for (const commit of [undefined, "", "   ", 7, null, "unknown"]) {
+      fetchMock.mockResolvedValueOnce(jsonResponse({ version: "0.1.0", commit }));
+      await expect(fetchBackendVersion()).resolves.toEqual({
+        version: "0.1.0",
+        commit: null,
+      });
+    }
   });
 
   it("returns null when the request fails", async () => {
