@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
-import { getBackendVersion } from "../api/version";
+import { getBackendBuild } from "../api/version";
+import type { BackendBuild } from "../api/version";
 
 const APP_NAME = "Task Notes";
 
@@ -11,22 +12,22 @@ const footerStyle: CSSProperties = {
 };
 
 function AppFooter() {
-  const [version, setVersion] = useState<string | null>(null);
+  const [build, setBuild] = useState<BackendBuild | null>(null);
 
   useEffect(() => {
     let isMounted = true;
 
-    // Loading and failure both leave the version null: the footer then shows
+    // Loading and failure both leave the build null: the footer then shows
     // the app name alone, never a placeholder.
-    getBackendVersion()
-      .then((backendVersion) => {
+    getBackendBuild()
+      .then((backendBuild) => {
         if (isMounted) {
-          setVersion(backendVersion);
+          setBuild(backendBuild);
         }
       })
       .catch(() => {
         if (isMounted) {
-          setVersion(null);
+          setBuild(null);
         }
       });
 
@@ -38,7 +39,8 @@ function AppFooter() {
   return (
     <footer data-testid="app-footer" style={footerStyle}>
       {APP_NAME}
-      {version ? ` v${version}` : null}
+      {build?.version ? ` v${build.version}` : null}
+      {build?.version && build.commit ? ` (${build.commit})` : null}
     </footer>
   );
 }
