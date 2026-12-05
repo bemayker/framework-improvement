@@ -8,22 +8,20 @@ type CreatedNote = {
   text: string;
 };
 
-/**
- * Matches the backend notes call on its exact path and method (a substring
- * check also catches Vite's `src/api/notes.ts` module request).
- */
+// Matches the backend notes call on its exact path and method (a substring
+// check also catches Vite's `src/api/notes.ts` module request).
 function isNotesApiRequest(request: Request, method: "GET" | "POST"): boolean {
   return (
     request.method() === method && new URL(request.url()).pathname === NOTES_PATH
   );
 }
 
-/** Unique per test, so specs stay independent and parallel-safe. */
+// Unique per test, so specs stay independent and parallel-safe.
 function uniqueNoteText(label: string): string {
   return `BUG-04 ${label} ${randomUUID().slice(0, 8)}`;
 }
 
-/** Waits for the mount `GET /api/notes`, so a late list load cannot drop a new note. */
+// Waits for the mount `GET /api/notes`, so a late list load cannot drop a new note.
 async function openLandingPage(page: Page): Promise<void> {
   const mountLoad = page.waitForResponse(
     (response) => isNotesApiRequest(response.request(), "GET") && response.ok(),
@@ -36,11 +34,9 @@ async function openLandingPage(page: Page): Promise<void> {
   await expect(page.getByTestId("note-list")).toBeAttached();
 }
 
-/**
- * Holds every `POST /api/notes` at the route until `release` is called, so the
- * second submit is dispatched while the first save is provably still in flight.
- * Each held request is recorded; `release` forwards them to the real backend.
- */
+// Holds every `POST /api/notes` at the route until `release` is called, so the
+// second submit is dispatched while the first save is provably still in flight.
+// Each held request is recorded; `release` forwards them to the real backend.
 async function holdCreateRequests(page: Page): Promise<{
   heldRequests: Request[];
   release: () => Promise<void>;
@@ -68,7 +64,7 @@ async function holdCreateRequests(page: Page): Promise<{
   };
 }
 
-/** Releases the held save and returns the note the backend stored. */
+// Releases the held save and returns the note the backend stored.
 async function releaseAndReadStoredNote(
   page: Page,
   release: () => Promise<void>,

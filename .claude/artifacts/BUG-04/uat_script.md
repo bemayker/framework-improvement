@@ -17,7 +17,7 @@ The guard is client-side only, inside the note form. A duplicate `POST /api/note
 |---|---|---|---|---|
 | 1.1 | Open http://localhost:5183 | The page titled "Task Notes" shows the "New note" field, the "Save note" button and the note list | [ ] | [ ] |
 | 1.2 | Type `BUG-04 double click check` in the "New note" field | The text appears in the field | [ ] | [ ] |
-| 1.3 | Double click "Save note" | The button becomes disabled (greyed by the browser) immediately after the first click, and in the Network tab exactly one `POST /api/notes` request appears | [ ] | [ ] |
+| 1.3 | Double click "Save note" | The second click has no effect: in the Network tab exactly one `POST /api/notes` request appears, and in the DevTools Elements panel the button carries the `disabled` attribute while that request is pending (the button keeps its dark colour, so it does not look greyed out) | [ ] | [ ] |
 | 1.4 | Wait for the request to complete | The field clears, the button is enabled again, and `BUG-04 double click check` appears exactly once in the note list | [ ] | [ ] |
 | 1.5 | Reload the page | After the list loads, `BUG-04 double click check` still appears exactly once | [ ] | [ ] |
 | 1.6 | Type `BUG-04 enter check` in the field, click "Save note" and immediately press Enter while the field still has focus | One `POST /api/notes` in the Network tab, and after reload `BUG-04 enter check` appears exactly once | [ ] | [ ] |
