@@ -25,14 +25,6 @@ See the [README → Running the project](../README.md#running-the-project) for t
 
 How to start the application is in the README → Running the project. Ports, environment files (`.env.example`) and backing services the application needs are listed there or under Development environment.
 
-### Run configuration: `BUILD_COMMIT`
-
-`BUILD_COMMIT` is the commit sha that `GET /api/version` reports as `commit`. It is optional:
-
-- **Build arg:** `docker compose build` passes `BUILD_COMMIT` from your shell or `.env` to `backend/Dockerfile`, which stores it as the `BUILD_COMMIT` environment variable of the image (for example `BUILD_COMMIT=$(git rev-parse HEAD) docker compose up --build`).
-- **Env var:** when running the backend directly on the host, set `BUILD_COMMIT` in the environment of the process.
-- **Default and length:** unset or empty means `unknown`; a longer value is truncated to its first 12 characters. The default lives in `backend/app/core/config.py`, the truncation in `backend/app/services/version_service.py`.
-
 ## Testing
 
 The test gate runs the command in `CLAUDE.md` → `Test gate command:` before every push, and CI runs the suites on every pull request. Test directories, naming and the tier toggles are in `CLAUDE.md` → Test Configuration and Feature Toggles.

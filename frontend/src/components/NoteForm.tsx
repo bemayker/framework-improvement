@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { useState, type CSSProperties, type FormEvent } from "react";
 import { createNote, type Note } from "../api/notes";
 
 const FIELD_LABEL = "New note";
@@ -67,18 +67,9 @@ type NoteFormProps = {
 function NoteForm({ onCreated }: NoteFormProps) {
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [isSaving, setIsSaving] = useState(false);
-  const isSavingRef = useRef(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
-    // The ref closes the window between two submit events dispatched before
-    // React re-renders; the disabled button is the visible, native signal that
-    // also stops implicit (Enter) submission.
-    if (isSavingRef.current) {
-      return;
-    }
 
     // A whitespace-only note counts as empty, and is rejected here so no
     // request is sent at all.
@@ -88,8 +79,6 @@ function NoteForm({ onCreated }: NoteFormProps) {
       return;
     }
 
-    isSavingRef.current = true;
-    setIsSaving(true);
     try {
       const savedNote = await createNote(trimmedText);
       setError(null);
@@ -97,9 +86,6 @@ function NoteForm({ onCreated }: NoteFormProps) {
       onCreated(savedNote);
     } catch {
       setError(SAVE_FAILED_MESSAGE);
-    } finally {
-      isSavingRef.current = false;
-      setIsSaving(false);
     }
   }
 
@@ -119,12 +105,7 @@ function NoteForm({ onCreated }: NoteFormProps) {
           style={inputStyle}
           onChange={(event) => setText(event.target.value)}
         />
-        <button
-          data-testid="note-submit"
-          type="submit"
-          style={buttonStyle}
-          disabled={isSaving}
-        >
+        <button data-testid="note-submit" type="submit" style={buttonStyle}>
           {SUBMIT_LABEL}
         </button>
       </div>
