@@ -41,3 +41,21 @@ This run's section of the repository-root `DECISIONS.md`, which is cumulative ac
   - No registry or map write.
   - The graph is reduced to TEST-10, which is in flight at 6.7 (PR #1216).
 - **Section W step 3:** this wave-3 record is published as `docs/runs/deliver-20261205T100723Z`. The `pr-tests` requirement state at merge is recorded on the publish line.
+
+### Final boundary (wave 4), Section W
+
+- **Wave-3 record publish (Section L):**
+  - Result: `[publish] arm=opened branch=chore/mayker-deliver-20261205T100723Z-wave-3 base=main head-was=main pr=https://github.com/bemayker/framework-improvement/pull/1217 policy=auto merge=merged remote=origin superseded=none`. It merged.
+  - The publish line does not report whether `pr-tests` was a required check at merge time.
+- **TEST-10:**
+  - Merged as #1216 under the orchestrator's `merge` verdict.
+  - The auto-Done run 47510999163 succeeded.
+  - The checkpoint passed at 1bbb1297.
+- **Section W step 1 (follow-ups):** none filed for TEST-10. Its review returned recommended=0, its refactor gate had no findings, and its PR and tracker have no human comment.
+- **Section W step 2 (final re-ingest, 3.orchestrator):**
+  - The re-read returned the same 54 items as the wave-3 re-ingest, none new: 50 tracker items on one page (`has_more=false`) plus 5 `docs/issues/` files, with TEST-02 in both.
+  - `registered=none`.
+  - `[item-status] items=54 nodes=0 done=11 to_verify=1 unmapped=42 link=0 labels-ignored=0`.
+  - The 42 unmapped items are all `cancelled`, which maps to null. BUG-06 carries `mayker:to-verify` but is cancelled, so BUG-01 is the only to_verify.
+  - No map or registry write: `[propose] 54 rows, 0 wave proposals, 0 checkpoint proposals`; the map is valid.
+  - The graph is empty, so the run goes to Section 8.
