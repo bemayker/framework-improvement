@@ -20,7 +20,7 @@ Feature: TEST-08 Footer shows the app version
     And "frontend/package.json" declares a different version
     When I open the landing page
     Then the footer shows version X
-    And the browser's network log shows one "GET /api/version" request answered with status 200
+    And the browser's network log shows a "GET http://localhost:8010/api/version" request answered with status 200 and {"version":"0.1.0"}
     And "frontend/src/components/AppFooter.tsx" contains no version literal and no "package.json" import
 
   Scenario: Footer renders without a version when it cannot be resolved (criterion 3)

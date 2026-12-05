@@ -17,7 +17,13 @@ test.describe("TEST-08 footer shows the app version", () => {
 
   test("reads exactly Task Notes when the version endpoint fails", async ({ page }) => {
     await page.route(VERSION_ENDPOINT, (route) => route.abort());
+    // Wait for the aborted request to be reported, so the assertions below run
+    // after the footer has handled the failure and not just at first render.
+    const failed = page.waitForEvent("requestfailed", (request) =>
+      request.url().endsWith("/api/version"),
+    );
     await page.goto("/");
+    await failed;
 
     const footer = page.getByTestId("app-footer");
     await expect(footer).toBeVisible();
