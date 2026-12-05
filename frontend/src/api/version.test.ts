@@ -15,12 +15,36 @@ describe("fetchBackendVersion", () => {
   it("returns the version the backend reports from /api/version", async () => {
     const fetchMock = stubResponse({
       ok: true,
-      json: async () => ({ version: "0.1.0" }),
+      json: async () => ({ version: "0.1.0", commit: "0123456789ab" }),
     });
 
-    await expect(fetchBackendVersion()).resolves.toBe("0.1.0");
+    await expect(fetchBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: "0123456789ab",
+    });
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(String(fetchMock.mock.calls[0][0])).toMatch(/\/api\/version$/);
+  });
+
+  it("returns a null commit when the backend reports unknown, blank or no commit", async () => {
+    for (const body of [
+      { version: "0.1.0" },
+      { version: "0.1.0", commit: "unknown" },
+      { version: "0.1.0", commit: "   " },
+      { version: "0.1.0", commit: 42 },
+    ]) {
+      stubResponse({ ok: true, json: async () => body });
+      await expect(fetchBackendVersion()).resolves.toEqual({
+        version: "0.1.0",
+        commit: null,
+      });
+    }
+  });
+
+  it("returns null when only the commit is usable", async () => {
+    stubResponse({ ok: true, json: async () => ({ commit: "0123456789ab" }) });
+
+    await expect(fetchBackendVersion()).resolves.toBeNull();
   });
 
   it("returns null when the backend answers non-OK", async () => {

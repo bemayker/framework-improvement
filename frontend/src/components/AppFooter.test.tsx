@@ -12,7 +12,10 @@ const fetchBackendVersionMock = vi.mocked(fetchBackendVersion);
 describe("AppFooter", () => {
   beforeEach(() => {
     fetchBackendVersionMock.mockReset();
-    fetchBackendVersionMock.mockResolvedValue("9.8.7");
+    fetchBackendVersionMock.mockResolvedValue({
+      version: "9.8.7",
+      commit: "0123456789ab",
+    });
   });
 
   it("renders the version returned by the version client", async () => {
@@ -21,7 +24,37 @@ describe("AppFooter", () => {
     expect(await screen.findByTestId("app-footer-version")).toHaveTextContent(
       "v9.8.7",
     );
-    expect(screen.getByTestId("app-footer")).toHaveTextContent("Task Notes v9.8.7");
+  });
+
+  it("renders the first 7 characters of the commit next to the version", async () => {
+    render(<AppFooter />);
+
+    expect(await screen.findByTestId("app-footer-commit")).toHaveTextContent(
+      "(0123456)",
+    );
+    expect(screen.getByTestId("app-footer").textContent).toBe(
+      "Task Notes v9.8.7 (0123456)",
+    );
+  });
+
+  it("renders the version alone when the commit is absent", async () => {
+    fetchBackendVersionMock.mockResolvedValue({ version: "9.8.7", commit: null });
+
+    render(<AppFooter />);
+    await screen.findByTestId("app-footer-version");
+
+    expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes v9.8.7");
+    expect(screen.queryByTestId("app-footer-commit")).toBeNull();
+  });
+
+  it("shows a commit shorter than 7 characters whole", async () => {
+    fetchBackendVersionMock.mockResolvedValue({ version: "9.8.7", commit: "abc" });
+
+    render(<AppFooter />);
+
+    expect(await screen.findByTestId("app-footer-commit")).toHaveTextContent(
+      "(abc)",
+    );
   });
 
   it("renders exactly Task Notes when the version is absent", async () => {
@@ -33,6 +66,7 @@ describe("AppFooter", () => {
     const footer = screen.getByTestId("app-footer");
     expect(footer.textContent).toBe("Task Notes");
     expect(screen.queryByTestId("app-footer-version")).toBeNull();
+    expect(screen.queryByTestId("app-footer-commit")).toBeNull();
   });
 
   it("renders exactly Task Notes while the version is still loading", () => {
