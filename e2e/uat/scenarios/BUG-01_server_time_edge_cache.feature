@@ -28,8 +28,6 @@ Feature: BUG-01 Server time is not served stale by an edge cache
     And the "now" value of the second response differs from the first
     And no cache indicator header ("age", "x-cache", "cf-cache-status") reports a cache hit
 
-  Scenario: A HEAD request does not exercise the fix (edge case)
-    Given the Task Notes backend is running
+  Scenario: A POST request to /api/time is rejected with 405 (edge case)
     When a client sends a POST request to "/api/time"
     Then the response status code is 405
-    And the endpoint is verified with GET only, never HEAD
