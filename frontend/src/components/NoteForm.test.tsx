@@ -105,6 +105,17 @@ describe("NoteForm", () => {
     expect(createNoteMock).toHaveBeenCalledTimes(1);
   });
 
+  it("sends one save request when Enter submits the form after a click while a save is in flight", async () => {
+    createNoteMock.mockReturnValue(new Promise(() => {}));
+    render(<NoteForm onCreated={vi.fn()} />);
+
+    typeNote("Buy milk");
+    submitForm();
+    fireEvent.submit(screen.getByTestId("note-form"));
+
+    expect(createNoteMock).toHaveBeenCalledTimes(1);
+  });
+
   it("disables Save note while a save is in flight", async () => {
     createNoteMock.mockReturnValue(new Promise(() => {}));
     render(<NoteForm onCreated={vi.fn()} />);
