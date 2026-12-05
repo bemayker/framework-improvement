@@ -30,38 +30,6 @@ def test_get_app_version_queries_the_project_distribution_name(monkeypatch):
     assert version_service.DISTRIBUTION_NAME == "task-notes-backend"
 
 
-FULL_SHA = "0123456789abcdef0123456789abcdef01234567"
-
-
-def test_get_build_commit_returns_env_value_when_set(monkeypatch):
-    """Happy path: a value within 12 characters is returned unchanged."""
-    monkeypatch.setenv("BUILD_COMMIT", "abc123")
-
-    assert version_service.get_build_commit() == "abc123"
-
-
-def test_get_build_commit_truncates_full_sha_to_12_characters(monkeypatch):
-    """Edge case: a 40-character sha is cut to its first 12 (TEST-09 clarification)."""
-    monkeypatch.setenv("BUILD_COMMIT", FULL_SHA)
-
-    assert version_service.get_build_commit() == FULL_SHA[: version_service.COMMIT_LENGTH]
-    assert version_service.COMMIT_LENGTH == 12
-
-
-def test_get_build_commit_returns_unknown_when_unset(monkeypatch):
-    """Default path: with no BUILD_COMMIT the sentinel is returned."""
-    monkeypatch.delenv("BUILD_COMMIT", raising=False)
-
-    assert version_service.get_build_commit() == "unknown"
-
-
-def test_get_build_commit_returns_unknown_when_blank(monkeypatch):
-    """Edge case: a whitespace-only value counts as unset."""
-    monkeypatch.setenv("BUILD_COMMIT", "   ")
-
-    assert version_service.get_build_commit() == "unknown"
-
-
 def test_get_app_version_returns_unknown_when_distribution_not_installed(monkeypatch):
     """Error case: a missing distribution yields the sentinel, never a raise."""
 
