@@ -30,6 +30,32 @@ def test_get_app_version_queries_the_project_distribution_name(monkeypatch):
     assert version_service.DISTRIBUTION_NAME == "task-notes-backend"
 
 
+FULL_SHA = "3f9c2a1b7d4e8f60a1b2c3d4e5f60718293a4b5c"
+
+
+def test_get_build_commit_truncates_full_sha_to_first_12_characters(monkeypatch):
+    """A 40-character sha resolves to its first 12 characters."""
+    monkeypatch.setenv("BUILD_COMMIT", FULL_SHA)
+
+    assert version_service.get_build_commit() == "3f9c2a1b7d4e"
+
+
+def test_get_build_commit_returns_short_value_unchanged(monkeypatch):
+    """Values of 12 characters or fewer pass through untouched."""
+    monkeypatch.setenv("BUILD_COMMIT", "abc123")
+    assert version_service.get_build_commit() == "abc123"
+
+    monkeypatch.setenv("BUILD_COMMIT", FULL_SHA[:12])
+    assert version_service.get_build_commit() == FULL_SHA[:12]
+
+
+def test_get_build_commit_returns_unknown_when_build_commit_unset(monkeypatch):
+    """Unset BUILD_COMMIT resolves to the "unknown" default."""
+    monkeypatch.delenv("BUILD_COMMIT", raising=False)
+
+    assert version_service.get_build_commit() == "unknown"
+
+
 def test_get_app_version_returns_unknown_when_distribution_not_installed(monkeypatch):
     """Error case: a missing distribution yields the sentinel, never a raise."""
 
