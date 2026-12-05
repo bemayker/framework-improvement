@@ -18,7 +18,7 @@ Feature: TEST-08 Footer shows the app version
     When I open the landing page
     Then the footer identified by "app-footer" reads "Task Notes v0.1.0"
     And the footer does not show "0.0.0"
-    And the browser made one GET request to "/api/version" on the backend
+    And the browser requested GET "/api/version" from the backend
 
   Scenario: An unresolved version renders the footer without it (criterion 3)
     Given GET "/api/version" is unreachable

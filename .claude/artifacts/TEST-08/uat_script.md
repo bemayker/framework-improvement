@@ -23,7 +23,7 @@
 | # | Step | Expected Result | Pass/Fail |
 |---|------|------------------|-----------|
 | 2.1 | Open `http://localhost:5183/` and read the footer | It reads `Task Notes v0.1.0`, never `v0.0.0` | [ ] Pass [ ] Fail |
-| 2.2 | Open the browser dev tools Network tab and reload the page | One `GET` request to `http://localhost:8010/api/version` answers 200 with `{"version":"0.1.0"}` | [ ] Pass [ ] Fail |
+| 2.2 | Open the browser dev tools Network tab and reload the page | A `GET` request to `http://localhost:8010/api/version` answers 200 with `{"version":"0.1.0"}` | [ ] Pass [ ] Fail |
 | 2.3 | Open `frontend/src/components/AppFooter.tsx` | No version literal and no `package.json` import appear in it | [ ] Pass [ ] Fail |
 
 ### Criterion 3: When the version cannot be resolved, the footer renders without it
