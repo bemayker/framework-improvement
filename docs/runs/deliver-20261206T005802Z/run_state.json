@@ -1,0 +1,1 @@
+{"run":"deliver-20261206T005802Z","round":7,"terminal":true,"items":{"BUG-01":{"phase":"done (to_verify)","pr":1269},"TEST-09":{"phase":"done","pr":1270},"TEST-08":{"phase":"done","pr":1271},"BUG-04":{"phase":"done","pr":1273},"TEST-10":{"phase":"done","pr":1274}},"publishes":[{"purpose":"wave-2","pr":1272,"arm":"merged"},{"purpose":"wave-4","pr":1275,"arm":"merged"}]}
