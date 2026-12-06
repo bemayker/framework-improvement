@@ -1,0 +1,25 @@
+# Decisions (cross-cutting): deliver-20261206T075955Z
+
+This run's section of the repository-root `DECISIONS.md`, which is cumulative across runs. Per-item decisions live in `.claude/artifacts/{ID}/decisions.md`.
+
+## Run deliver-20261206T075955Z
+
+- run=deliver-20261206T075955Z [ingest] nodes=TEST-08,TEST-09,TEST-10,BUG-01,BUG-04 (item-status: items=54 nodes=5 done=7 to_verify=0 unmapped=42 link=0 labels-ignored=1). Statuses and node verdicts are the helper's, mapped through reverse_status_mapping alone.
+- run=deliver-20261206T075955Z [ingest] label-ignored=BUG-01 (mayker:to-verify on todo: the label counts only on done, so the item reads as todo). BUG-01 stays a node and is built.
+- run=deliver-20261206T075955Z [ingest] unmapped=42 items ("cancelled" maps to null in reverse_status_mapping): TEST-06, TEST-07, TEST-11 to TEST-15, BUG-02, BUG-03, BUG-06, CHORE-01 to CHORE-06, CHORE-1, FEAT-2 to FEAT-26. Dropped from the graph, never scheduled.
+- run=deliver-20261206T075955Z [ingest] Tracker "to do" on the five nodes confirmed against main: #1296 (88fbe6e4) removed the code that #1288 to #1293 merged for them, no feature/* head on origin, no open PR, no plan artifact. All five resume at 6.1.
+- run=deliver-20261206T075955Z [ingest] registered=none; feature_map.md valid and unwritten (54 rows, 0 wave proposals, 0 checkpoint proposals, 0 shared-risk notes inferred over the 2 empty cells TEST-01 and FEAT-18).
+- run=deliver-20261206T075955Z [ingest] Labels: the main session's list read (fields tags) shows no tag on TEST-08, TEST-09, TEST-10 or BUG-04; BUG-01 carries mayker:to-verify only.
+- run=deliver-20261206T075955Z [schedule] Order: TEST-09 (wave 2), then wave 3 by chain: TEST-08 (chain 2), BUG-01 (chain 1), BUG-04. Round 1 dispatches TEST-09, TEST-08 and BUG-01 at cap 3.
+- run=deliver-20261206T075955Z [serialize] BUG-04 held behind TEST-08, and TEST-10 against BUG-04: the map notes flag frontend/src/components/LandingPage.tsx on each pair. Re-checked against the File Manifests, whole-feature union, once the plans exist.
+- run=deliver-20261206T075955Z [serialize] TEST-09 and BUG-01 plan concurrently; their builds serialize only if both File Manifests list backend/app/main.py, as the map note conditions it.
+- run=deliver-20261206T075955Z [serialize] TEST-09 and BUG-01 build concurrently: whole-feature File Manifests are disjoint (TEST-09 does not list backend/app/main.py or test_main_unit.py; BUG-01 does not list core/config.py). The map note's conditional hold does not fire.
+- run=deliver-20261206T075955Z [serialize] TEST-08 builds concurrently with TEST-09 and BUG-01: its 12-path manifest is frontend/e2e only, disjoint from both backend manifests. BUG-04 stays held behind TEST-08 (TEST-08 lists LandingPage.test.tsx and notes.ts).
+- run=deliver-20261206T075955Z [repro] BUG-01 classified deployed-only (no Test environments row; the item names the deployed environment); steps in .claude/artifacts/run/test_steps-BUG-01.md.
+- Section W wave-2 boundary, step 1: Follow-ups filed: none (sources read). Read for BUG-01 (#1297), TEST-09 (#1298) and TEST-08 (#1299). known-improvements: TEST-08's only RECOMMENDED finding was applied by the refactor gate (e49129a0), and every remaining known improvement is OPTIONAL, so none is a source. unaddressed-comments: none; every actionable tracker comment was addressed in its plan.
+- Section W step 2 re-ingestion (wave-2 boundary, main 63fdabf4): nodes=TEST-10,BUG-04 per item-status.sh (items=54 nodes=2 done=9 to_verify=1 unmapped=42 link=0 labels-ignored=0). TEST-08 and TEST-09 were dropped as done, and BUG-01 as to_verify (complete plus mayker:to-verify). Confirmed by a fresh clickup_filter_tasks read of list 901524718831 with include_closed: 50 tasks, equal to the registry, no new item, no cancelled item reopened.
+- unmapped: 42 items read "cancelled", which maps to null in reverse_status_mapping, so all are dropped from the graph, unchanged from the first ingestion. label-ignored: none this round.
+- TEST-10 is now ready: both its dependencies merged this run (TEST-08 63fdabf4, TEST-09 68c4857a). BUG-04 and TEST-10 both resume at Section 6.1, since neither has a branch, PR, plan artifact or implementation.
+- registered=none, so no map or registry write. feature-map-validate: valid (54 rows, 54 edges). feature-map-propose: 0 wave and 0 checkpoint proposals. The shared-risk cells of both nodes are already populated; nothing was inferred.
+- BUG-04 and TEST-10 are dispatched concurrently through plan approval, replacing the first ingestion's unconditional serialization. The LandingPage.tsx note is unconfirmed, because TEST-08 did not modify that file. Their builds are serialized (BUG-04 first, wave 3 before wave 4) only if the union of both File Manifests shares a file. LandingPage.test.tsx is the expected candidate.
+- The merged branches feature/BUG-01-server-time-edge-cache, feature/TEST-08-footer-app-version and feature/TEST-09-version-build-commit still exist on origin with no open PR. They are not nodes and do not affect resume.
