@@ -5,15 +5,35 @@ import { API_BASE_URL } from "./config";
 
 const VERSION_URL = `${API_BASE_URL}/api/version`;
 
-// The backend's own placeholder when its package metadata is missing; it is not a version.
-const UNKNOWN_VERSION = "unknown";
+// The backend's own placeholder when its version or commit metadata is missing; it is neither.
+const UNKNOWN_SENTINEL = "unknown";
+
+// TEST-10: the backend already cuts the commit to 12 characters; the footer shows 7,
+// so a later change to the backend's length does not change what is displayed.
+const SHORT_COMMIT_LENGTH = 7;
 
 type VersionResponse = {
   version?: unknown;
+  commit?: unknown;
 };
 
-// Returns the backend's version, or null when it reports none that is usable.
-export async function fetchAppVersion(): Promise<string | null> {
+export type AppVersion = {
+  version: string;
+  commit: string | null;
+};
+
+// Returns the trimmed text, or null when the value is not a string, blank or the sentinel.
+function usableText(value: unknown): string | null {
+  if (typeof value !== "string") {
+    return null;
+  }
+
+  const trimmed = value.trim();
+  return trimmed === "" || trimmed === UNKNOWN_SENTINEL ? null : trimmed;
+}
+
+// Returns the backend's version and short commit, or null when it reports no usable version.
+export async function fetchAppVersion(): Promise<AppVersion | null> {
   const response = await fetch(VERSION_URL);
 
   if (!response.ok) {
@@ -23,12 +43,15 @@ export async function fetchAppVersion(): Promise<string | null> {
   }
 
   const body = (await response.json()) as VersionResponse | null;
-  const version = body?.version;
+  const version = usableText(body?.version);
 
-  if (typeof version !== "string") {
+  if (version === null) {
     return null;
   }
 
-  const trimmed = version.trim();
-  return trimmed === "" || trimmed === UNKNOWN_VERSION ? null : trimmed;
+  const commit = usableText(body?.commit);
+  return {
+    version,
+    commit: commit === null ? null : commit.slice(0, SHORT_COMMIT_LENGTH),
+  };
 }

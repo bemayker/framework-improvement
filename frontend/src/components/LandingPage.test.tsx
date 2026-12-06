@@ -30,7 +30,10 @@ describe("LandingPage", () => {
     createNoteMock.mockReset();
     listNotesMock.mockResolvedValue([]);
     vi.mocked(fetchAppVersion).mockReset();
-    vi.mocked(fetchAppVersion).mockResolvedValue(BACKEND_VERSION);
+    vi.mocked(fetchAppVersion).mockResolvedValue({
+      version: BACKEND_VERSION,
+      commit: null,
+    });
   });
 
   it("renders the app title 'Task Notes'", async () => {

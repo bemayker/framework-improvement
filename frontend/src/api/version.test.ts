@@ -32,8 +32,32 @@ describe("version API client", () => {
     fetchMock.mockResolvedValue(okResponse({ version: "0.1.0" }));
     const { fetchAppVersion } = await loadClient();
 
-    await expect(fetchAppVersion()).resolves.toBe("0.1.0");
+    await expect(fetchAppVersion()).resolves.toEqual({ version: "0.1.0", commit: null });
     expect(fetchMock).toHaveBeenCalledWith("http://localhost:8010/api/version");
+  });
+
+  it("returns the first 7 characters of the commit the backend reports", async () => {
+    fetchMock.mockResolvedValue(
+      okResponse({ version: "0.1.0", commit: "0123456789ab" }),
+    );
+    const { fetchAppVersion } = await loadClient();
+
+    await expect(fetchAppVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: "0123456",
+    });
+  });
+
+  it("returns a null commit when the backend reports none that is usable", async () => {
+    const { fetchAppVersion } = await loadClient();
+
+    for (const commit of [undefined, 7, "", "   ", "unknown"]) {
+      fetchMock.mockResolvedValueOnce(okResponse({ version: "0.1.0", commit }));
+      await expect(fetchAppVersion()).resolves.toEqual({
+        version: "0.1.0",
+        commit: null,
+      });
+    }
   });
 
   it("throws with the status and reason when the response is not OK", async () => {

@@ -12,7 +12,26 @@ const fetchAppVersionMock = vi.mocked(fetchAppVersion);
 describe("AppFooter", () => {
   beforeEach(() => {
     fetchAppVersionMock.mockReset();
-    fetchAppVersionMock.mockResolvedValue("1.2.3");
+    fetchAppVersionMock.mockResolvedValue({ version: "1.2.3", commit: "0123456" });
+  });
+
+  it("renders the first 7 characters of the commit next to the version", async () => {
+    render(<AppFooter />);
+
+    expect(await screen.findByTestId("app-commit")).toHaveTextContent("(0123456)");
+    expect(screen.getByTestId("app-footer").textContent).toBe(
+      "Task Notes v1.2.3 (0123456)",
+    );
+  });
+
+  it("renders the version alone when the backend reports no usable commit", async () => {
+    fetchAppVersionMock.mockResolvedValue({ version: "1.2.3", commit: null });
+
+    render(<AppFooter />);
+    await screen.findByTestId("app-version");
+
+    expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes v1.2.3");
+    expect(screen.queryByTestId("app-commit")).not.toBeInTheDocument();
   });
 
   it("renders the application name", async () => {
@@ -36,6 +55,7 @@ describe("AppFooter", () => {
 
     expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes");
     expect(screen.queryByTestId("app-version")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("app-commit")).not.toBeInTheDocument();
   });
 
   it("renders only the app name when the version cannot be resolved", async () => {
@@ -56,6 +76,7 @@ describe("AppFooter", () => {
 
     expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes");
     expect(screen.queryByTestId("app-version")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("app-commit")).not.toBeInTheDocument();
   });
 
   it("is exposed as the contentinfo landmark and carries the app-footer test id", async () => {
