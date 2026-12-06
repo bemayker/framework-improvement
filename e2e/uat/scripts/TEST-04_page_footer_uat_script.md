@@ -5,8 +5,8 @@
 - Docker and Docker Compose installed and running.
 - Repository checked out locally, on branch `feature/TEST-04-page-footer` (or later, once merged, on `main`).
 - Copy `.env.example` to `.env` in the repository root (defaults are usable as-is for local UAT).
-- No other process bound to ports `5173` (frontend) or `8000` (backend).
-- Have the backend's version at hand: open `http://localhost:8000/api/version` in a browser (the backend's `GET /api/version`) so the tester can read the current `version` field — the footer's expected version comes from that response, not from this document and not from `frontend/package.json`. A later version bump changes the expected text without changing this script.
+- No other process bound to ports `5173` (frontend) or `8010` (backend).
+- Have the backend's version at hand: open `http://localhost:8010/api/version` in a browser (the backend's `GET /api/version`) so the tester can read the current `version` field — the footer's expected version comes from that response, not from this document and not from `frontend/package.json`. A later version bump changes the expected text without changing this script.
 
 ## Test Environment Setup
 
