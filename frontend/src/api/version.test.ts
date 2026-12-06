@@ -17,24 +17,72 @@ describe("fetchBackendVersion", () => {
     vi.unstubAllGlobals();
   });
 
-  it("fetchBackendVersion returns the version field from GET /api/version", async () => {
-    const fetchMock = stubFetch({ json: async () => ({ version: "0.1.0" }) });
+  it("fetchBackendVersion returns the version and the first 7 characters of the commit from GET /api/version", async () => {
+    const fetchMock = stubFetch({
+      json: async () => ({ version: "0.1.0", commit: "0123456789ab" }),
+    });
 
-    await expect(fetchBackendVersion()).resolves.toBe("0.1.0");
+    await expect(fetchBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: "0123456",
+    });
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(String(fetchMock.mock.calls[0][0])).toMatch(/\/api\/version$/);
   });
 
-  it("fetchBackendVersion resolves null for the unknown sentinel", async () => {
-    stubFetch({ json: async () => ({ version: "unknown" }) });
+  it("fetchBackendVersion resolves a null commit for the unknown sentinel", async () => {
+    stubFetch({ json: async () => ({ version: "0.1.0", commit: "unknown" }) });
 
-    await expect(fetchBackendVersion()).resolves.toBeNull();
+    await expect(fetchBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: null,
+    });
   });
 
-  it("fetchBackendVersion resolves null for an empty version", async () => {
+  it("fetchBackendVersion resolves a null commit when the response has no string commit", async () => {
+    stubFetch({ json: async () => ({ version: "0.1.0" }) });
+    await expect(fetchBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: null,
+    });
+
+    stubFetch({ json: async () => ({ version: "0.1.0", commit: 42 }) });
+    await expect(fetchBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: null,
+    });
+  });
+
+  it("fetchBackendVersion resolves a null commit for a blank commit and keeps a short one whole", async () => {
+    stubFetch({ json: async () => ({ version: "0.1.0", commit: "   " }) });
+    await expect(fetchBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: null,
+    });
+
+    stubFetch({ json: async () => ({ version: "0.1.0", commit: " abc " }) });
+    await expect(fetchBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: "abc",
+    });
+  });
+
+  it("fetchBackendVersion resolves a null version for the unknown sentinel", async () => {
+    stubFetch({ json: async () => ({ version: "unknown", commit: "0123456789ab" }) });
+
+    await expect(fetchBackendVersion()).resolves.toEqual({
+      version: null,
+      commit: "0123456",
+    });
+  });
+
+  it("fetchBackendVersion resolves a null version for an empty version", async () => {
     stubFetch({ json: async () => ({ version: "  " }) });
 
-    await expect(fetchBackendVersion()).resolves.toBeNull();
+    await expect(fetchBackendVersion()).resolves.toEqual({
+      version: null,
+      commit: null,
+    });
   });
 
   it("fetchBackendVersion throws when GET /api/version responds non-OK", async () => {

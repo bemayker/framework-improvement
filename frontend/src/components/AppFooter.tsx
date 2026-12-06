@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { fetchBackendVersion } from "../api/version";
+import { fetchBackendVersion, type BackendVersion } from "../api/version";
 
 const APP_NAME = "Task Notes";
 
@@ -10,22 +10,24 @@ const footerStyle: CSSProperties = {
 };
 
 function AppFooter() {
-  const [version, setVersion] = useState<string | null>(null);
+  const [backendVersion, setBackendVersion] = useState<BackendVersion | null>(
+    null,
+  );
 
   useEffect(() => {
     let isMounted = true;
 
     fetchBackendVersion()
-      .then((backendVersion) => {
+      .then((fetched) => {
         if (isMounted) {
-          setVersion(backendVersion);
+          setBackendVersion(fetched);
         }
       })
       .catch(() => {
         // An unreachable or malformed version answer leaves the footer on the
         // app name alone, the same as while the request is pending.
         if (isMounted) {
-          setVersion(null);
+          setBackendVersion(null);
         }
       });
 
@@ -37,8 +39,11 @@ function AppFooter() {
   return (
     <footer data-testid="app-footer" style={footerStyle}>
       {APP_NAME}
-      {version !== null && (
-        <span data-testid="app-footer-version"> v{version}</span>
+      {backendVersion?.version != null && (
+        <span data-testid="app-footer-version"> v{backendVersion.version}</span>
+      )}
+      {backendVersion?.version != null && backendVersion.commit !== null && (
+        <span data-testid="app-footer-commit"> ({backendVersion.commit})</span>
       )}
     </footer>
   );
