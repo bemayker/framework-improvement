@@ -88,11 +88,11 @@ test.describe("BUG-04 double submit of a note", () => {
     const submit = page.getByTestId("note-submit");
     await submit.click();
 
-    // The first click has put the save in flight, so the button is disabled and
-    // the second click must be forced through to exercise the guard rather than
-    // wait on actionability.
+    // The first click has put the save in flight, so the button is disabled. The
+    // second click is forced past Playwright's actionability wait; the native
+    // disabled attribute is what blocks it from submitting the form. The ref
+    // guard in NoteForm is covered by its unit test, not here.
     await expect(submit).toBeDisabled();
-    await submit.dispatchEvent("click");
     await submit.click({ force: true });
 
     release();
