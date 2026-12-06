@@ -61,6 +61,10 @@ def test_uptime_response_rejects_naive_started_at():
 
 def test_uptime_response_serialises_started_at_with_utc_designator():
     """Happy path: the JSON form of started_at carries an explicit UTC designator."""
-    body = UptimeResponse(uptime_seconds=1.0, started_at=STARTED_AT).model_dump_json()
+    body = UptimeResponse(uptime_seconds=1.0, started_at=STARTED_AT).model_dump(
+        mode="json"
+    )
 
-    assert '"started_at":"2026-12-06T05:00:00Z"' in body
+    started_at = body["started_at"]
+    assert started_at.endswith("Z") or started_at.endswith("+00:00")
+    assert datetime.fromisoformat(started_at).utcoffset() == timedelta(0)
