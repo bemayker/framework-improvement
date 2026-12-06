@@ -25,12 +25,35 @@ describe("fetchAppVersion", () => {
   });
 
   it("returns the version the backend reports from /api/version", async () => {
-    fetchMock.mockResolvedValue(okResponse({ version: "3.2.1-test" }));
+    fetchMock.mockResolvedValue(okResponse({ version: "3.2.1-test", commit: "0123456789ab" }));
 
-    await expect(fetchAppVersion()).resolves.toBe("3.2.1-test");
+    await expect(fetchAppVersion()).resolves.toEqual({
+      version: "3.2.1-test",
+      commit: "0123456789ab",
+    });
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(String(fetchMock.mock.calls[0][0])).toMatch(/\/api\/version$/);
+  });
+
+  it("returns the commit the backend reports alongside the version", async () => {
+    fetchMock.mockResolvedValue(okResponse({ version: "1.0.0", commit: " abcdef123456 " }));
+
+    const info = await fetchAppVersion();
+
+    expect(info?.commit).toBe("abcdef123456");
+  });
+
+  it("returns a null commit when it is missing, blank or the unknown sentinel", async () => {
+    for (const body of [
+      { version: "1.0.0" },
+      { version: "1.0.0", commit: "   " },
+      { version: "1.0.0", commit: 42 },
+      { version: "1.0.0", commit: "unknown" },
+    ]) {
+      fetchMock.mockResolvedValueOnce(okResponse(body));
+      await expect(fetchAppVersion()).resolves.toEqual({ version: "1.0.0", commit: null });
+    }
   });
 
   it("returns null when the response is not OK", async () => {
