@@ -1,0 +1,14 @@
+# Decisions (TEST-08, after its final push): deliver-20261206T005802Z
+
+The entries `.claude/artifacts/TEST-08/decisions.md` received after the last push of its branch (71601c31), the head its pull request merged. The entries before them reached the default branch in that file.
+
+- Review closure: no BLOCKING findings (VERDICT: PASS blocking=0 recommended=1 optional=0); RECOMMENDED applied by the refactor gate (1 improvements applied, 9 files examined). Gate verdict: head 71601c3 full; pytest 42 passed, vitest 34 passed. PR: opened https://github.com/bemayker/framework-improvement/pull/1271 (draft). Item-to-PR link: posted on ClickUp 123k99ctgch.
+- CI: #1271 7/7 green. Handover rebuild: status=rebuilt sha=71601c31+dirty health=pass project=framework-improvement-test-08-handover urls=backend=http://localhost:21373,frontend=http://localhost:21375 duration=10s. Converted ready; PR label: #1271 mayker:in-review; status to test.
+- 2026-12-06 [TEST-08] run=deliver-20261206T005802Z merge verdict (orchestrator, /deliver 6.9): MERGE PR #1271 (squash), head 71601c3. Rationale: all five conditions of `autonomy.md` Section 5 hold.
+  - 1 Self-review: `VERDICT: PASS blocking=0 recommended=1 optional=0`; the RECOMMENDED finding was applied by the refactor gate.
+  - 2 Checks: the session's `ci-poll.sh` line re-read after the ready conversion is `verdict=green next=none failed=0 poll=1` (7/7). My own read of the PR's check rollup agrees: 8 check runs, all COMPLETED and SUCCESS, including the second `Notify Slack on PR` run the conversion started (completed 01:15:34Z).
+  - 3 Criteria: the four acceptance criteria, criterion 2 as amended by the tracker correction, are ticked in the PR body against the plan's coverage table; push gate at head 71601c3 reports pytest 42 passed and vitest 34 passed, E2E smoke 6 passed. Judged from the plan, PR body and gate record, not by re-running tests.
+  - 4 Comments: PR has 0 inline comments, 0 conversation comments, 0 reviews, reviewDecision empty. Tracker task 123k99ctgch, first page re-read (25 comments, all reply_count 0): the only comment dated after planning is this run's own `mayker-dev: PR opened ... /pull/1271` notice (01:12Z), which is not actionable and itself answers the correction comment; the next newest (00:17Z) predates planning. No actionable human comment since planning.
+  - 5 Escalation bar: not triggered; a frontend-only change, revertible by a revert PR.
+  - Open point for the executing session: mergeability read UNSTABLE right after the conversion and UNKNOWN on my read (the provider was still recomputing); the session re-reads it before merging and does not merge on anything but a mergeable state.
+- Merged #1271 (squash) after mergeability re-read CLEAN. auto-done: run 47592265963 succeeded. Test checkpoint: due=yes verdict=pass head=cfe69d77. Env teardown: none.
