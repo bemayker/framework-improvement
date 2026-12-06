@@ -12,7 +12,7 @@ Prerequisites for every criterion: the stack is running (frontend on `http://loc
 | 1.4 | Double-click "Save note" quickly | The Network tab lists exactly one `POST` to `/api/notes` | [ ] | [ ] |
 | 1.5 | Wait for that request to finish | Exactly one list item reads `BUG-04 double click`, and the field is empty | [ ] | [ ] |
 | 1.6 | Set throttling back to "No throttling" and reload the page | After the list loads, `BUG-04 double click` still appears exactly once | [ ] | [ ] |
-| 1.7 | Run `npm --prefix frontend exec --no -- vitest run src/components/NoteForm.test.tsx` from the repository root | The run passes: its summary line reports no failed or errored test and the command exits 0 | [ ] | [ ] |
+| 1.7 | Run `npm --prefix frontend exec --no -- vitest run --root frontend src/components/NoteForm.test.tsx` from the repository root | The run passes: its summary line reports no failed or errored test and the command exits 0 | [ ] | [ ] |
 
 ## Criterion 2: While a save is in progress the "Save note" button is disabled
 
