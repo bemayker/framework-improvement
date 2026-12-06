@@ -27,8 +27,8 @@ Prerequisite: the stack from Criterion 1 is running.
 | # | Step | Expected result | Pass | Fail |
 |---|------|-----------------|------|------|
 | 2.1 | Run `docker compose stop backend`, then open `http://localhost:5183/` | The footer reads `Task Notes` alone: no version, no commit, no `undefined`, `null` or error text | [ ] | [ ] |
-| 2.2 | Run `docker compose start backend`. In dev tools, Network, set throttling to "Offline" and reload `http://localhost:5183/` | The footer reads `Task Notes` with no commit and no error text while the request cannot complete | [ ] | [ ] |
-| 2.3 | Set throttling back to "No throttling". Rebuild the backend without a commit: `docker compose up -d --build backend` with `BUILD_COMMIT` unset in the shell, then open `http://localhost:8010/api/version` | The JSON shows `"commit": "unknown"` | [ ] | [ ] |
+| 2.2 | Run `docker compose start backend`. Open `http://localhost:5183/` with dev tools, Network open, and reload once so the `api/version` request is listed. Right-click that request, choose "Block request URL", then reload the page | The page itself still loads with the "Task Notes" heading, and the footer reads `Task Notes` with no version, no commit and no error text while the blocked request fails | [ ] | [ ] |
+| 2.3 | Unblock the URL (Network, Network request blocking, remove the `api/version` entry). Rebuild the backend without a commit: `docker compose up -d --build backend` with `BUILD_COMMIT` unset in the shell, then open `http://localhost:8010/api/version` | The JSON shows `"commit": "unknown"` | [ ] | [ ] |
 | 2.4 | Reload `http://localhost:5183/` | The footer reads `Task Notes v0.1.0`: the version alone, no parentheses, never `(unknown)`; no `app-footer-commit` span in dev tools | [ ] | [ ] |
 
 ## Criterion 3: A component test covers the success, pending and failure paths
