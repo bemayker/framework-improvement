@@ -4,9 +4,14 @@ import { getBackendVersion } from "../api/version";
 
 const APP_NAME = "Task Notes";
 
-// The backend answers "unknown" when its package metadata is missing; that means
-// the version could not be resolved, so the footer renders without it.
-const BACKEND_UNKNOWN_VERSION = "unknown";
+// The backend answers "unknown" when it could not resolve the version or the build
+// commit; the footer renders without whichever one is unresolved.
+const BACKEND_UNKNOWN_SENTINEL = "unknown";
+
+// The footer shows the short commit; the backend sends up to 12 characters.
+const SHORT_COMMIT_LENGTH = 7;
+
+type FooterBuild = { version: string; commit: string | null };
 
 const footerStyle: CSSProperties = {
   fontSize: "0.875rem",
@@ -15,17 +20,23 @@ const footerStyle: CSSProperties = {
 };
 
 function AppFooter() {
-  const [version, setVersion] = useState<string | null>(null);
+  const [build, setBuild] = useState<FooterBuild | null>(null);
 
   useEffect(() => {
     let isMounted = true;
 
     getBackendVersion()
       .then((reported) => {
-        const trimmed = reported.trim();
-        if (isMounted && trimmed !== "" && trimmed !== BACKEND_UNKNOWN_VERSION) {
-          setVersion(trimmed);
+        const version = reported.version.trim();
+        if (!isMounted || version === "" || version === BACKEND_UNKNOWN_SENTINEL) {
+          return;
         }
+        const commit = (reported.commit ?? "").trim();
+        const hasCommit = commit !== "" && commit !== BACKEND_UNKNOWN_SENTINEL;
+        setBuild({
+          version,
+          commit: hasCommit ? commit.slice(0, SHORT_COMMIT_LENGTH) : null,
+        });
       })
       // Loading and failure read the same on purpose: the footer stays "Task Notes".
       .catch(() => undefined);
@@ -37,11 +48,17 @@ function AppFooter() {
 
   return (
     <footer data-testid="app-footer" style={footerStyle}>
-      {version === null ? (
+      {build === null ? (
         APP_NAME
       ) : (
         <>
-          {APP_NAME} <span data-testid="app-version">v{version}</span>
+          {APP_NAME} <span data-testid="app-version">v{build.version}</span>
+          {build.commit !== null && (
+            <>
+              {" "}
+              <span data-testid="app-commit">({build.commit})</span>
+            </>
+          )}
         </>
       )}
     </footer>
