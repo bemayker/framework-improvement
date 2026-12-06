@@ -49,7 +49,7 @@ def test_get_version_returns_unknown_commit_when_build_commit_unset(
 
 
 def test_get_version_answers_when_database_url_is_unset(monkeypatch):
-    """Criterion 3: no database connection is needed; DATABASE_URL may be absent."""
+    """Criterion 1: the endpoint answers 200 with no database; DATABASE_URL may be absent."""
     monkeypatch.delenv("DATABASE_URL", raising=False)
     monkeypatch.delenv("BUILD_COMMIT", raising=False)
 
