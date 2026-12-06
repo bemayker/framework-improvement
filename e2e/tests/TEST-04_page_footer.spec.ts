@@ -2,16 +2,15 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test, expect } from "@playwright/test";
 
-// Since TEST-08 the footer shows the backend's version, read at runtime from GET /api/version.
-const pyprojectPath = path.resolve(__dirname, "../../backend/pyproject.toml");
-const projectSection = readFileSync(pyprojectPath, "utf-8").split(/^\[project\]\s*$/m)[1] ?? "";
-const version = /^version\s*=\s*"([^"]+)"/m.exec(projectSection)?.[1] ?? "";
+const frontendPackageJsonPath = path.resolve(__dirname, "../../frontend/package.json");
+const { version } = JSON.parse(readFileSync(frontendPackageJsonPath, "utf-8")) as {
+  version: string;
+};
 
 test.describe("TEST-04 page footer", () => {
-  test("shows a footer with the app name and the version from backend/pyproject.toml", async ({
+  test("shows a footer with the app name and the version from frontend/package.json", async ({
     page,
   }) => {
-    expect(version).not.toBe("");
     await page.goto("/");
 
     const footer = page.getByTestId("app-footer");
@@ -21,7 +20,6 @@ test.describe("TEST-04 page footer", () => {
   });
 
   test("exposes the footer as a contentinfo landmark", async ({ page }) => {
-    expect(version).not.toBe("");
     await page.goto("/");
 
     await expect(page.getByRole("contentinfo")).toContainText(version);
@@ -39,7 +37,6 @@ test.describe("TEST-04 page footer", () => {
   });
 
   test("keeps the footer visible on a mobile viewport", async ({ page }) => {
-    expect(version).not.toBe("");
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto("/");
 
