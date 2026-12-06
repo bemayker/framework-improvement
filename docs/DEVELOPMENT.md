@@ -25,6 +25,8 @@ See the [README → Running the project](../README.md#running-the-project) for t
 
 How to start the application is in the README → Running the project. Ports, environment files (`.env.example`) and backing services the application needs are listed there or under Development environment.
 
+`GET /api/version` reports the commit the backend image was built from. Set `BUILD_COMMIT` when you build (`BUILD_COMMIT=$(git rev-parse HEAD) docker compose build backend`, or put it in `.env`): `docker-compose.yml` passes it to `backend/Dockerfile` as a build argument, which stores it as an environment variable the app reads at start. Left empty or unset, the endpoint reports `unknown`; a value longer than 12 characters is cut to its first 12.
+
 ## Testing
 
 The test gate runs the command in `CLAUDE.md` → `Test gate command:` before every push, and CI runs the suites on every pull request. Test directories, naming and the tier toggles are in `CLAUDE.md` → Test Configuration and Feature Toggles.
