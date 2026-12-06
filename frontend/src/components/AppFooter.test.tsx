@@ -14,8 +14,20 @@ describe("AppFooter", () => {
     fetchAppVersionMock.mockReset();
   });
 
-  it("renders the version the version client resolves next to the app name", async () => {
-    fetchAppVersionMock.mockResolvedValue("9.8.7-test");
+  it("renders the first 7 characters of the build commit next to the version", async () => {
+    fetchAppVersionMock.mockResolvedValue({ version: "9.8.7-test", commit: "0123456789ab" });
+
+    render(<AppFooter />);
+
+    await waitFor(() =>
+      expect(screen.getByTestId("app-commit")).toHaveTextContent("0123456"),
+    );
+    expect(screen.getByTestId("app-version")).toHaveTextContent("9.8.7-test");
+    expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes v9.8.7-test (0123456)");
+  });
+
+  it("renders the version alone when the build commit is unavailable", async () => {
+    fetchAppVersionMock.mockResolvedValue({ version: "9.8.7-test", commit: null });
 
     render(<AppFooter />);
 
@@ -23,6 +35,7 @@ describe("AppFooter", () => {
       expect(screen.getByTestId("app-version")).toHaveTextContent("9.8.7-test"),
     );
     expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes v9.8.7-test");
+    expect(screen.queryByTestId("app-commit")).not.toBeInTheDocument();
   });
 
   it("renders exactly the app name when the version cannot be resolved", async () => {
@@ -34,6 +47,7 @@ describe("AppFooter", () => {
     await Promise.resolve();
     expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes");
     expect(screen.queryByTestId("app-version")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("app-commit")).not.toBeInTheDocument();
   });
 
   it("renders exactly the app name while the version is loading", () => {
@@ -43,6 +57,7 @@ describe("AppFooter", () => {
 
     expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes");
     expect(screen.queryByTestId("app-version")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("app-commit")).not.toBeInTheDocument();
   });
 
   it("is exposed as the contentinfo landmark and carries the app-footer test id", () => {
