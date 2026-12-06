@@ -7,7 +7,7 @@ Fix direction: Add a unit test in backend/tests/unit/test_config_unit.py (fails 
 Size: S — label mayker:ready-for-fix set
 Questions: none
 Noticed, not pursued: none
-Written: docs/diagnose/BUG-02.md — PUBLISH_ARM
+Written: docs/diagnose/BUG-02.md — opened
 Reproduction: CORS_ORIGINS=http://localhost:5183/ then GET /api/health with `Origin: http://localhost:5183` via Starlette TestClient: `bash ~/.mayker/mayker-dev/hooks/lib/run-env.sh --set CORS_ORIGINS=http://localhost:5183/ -- uv run --directory backend python <script>`, needs backend deps (uv), no DB; ran: access-control-allow-origin header absent (None; status 503 only because DATABASE_URL is unset, irrelevant to CORS)
 
 ## Evidence
