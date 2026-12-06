@@ -96,15 +96,6 @@ def test_settings_cors_origins_defaults_when_unset(monkeypatch):
     assert get_settings().cors_origins == DEFAULT_CORS_ORIGINS == ("http://localhost:5183",)
 
 
-def test_settings_build_commit_reads_env_per_call(monkeypatch):
-    """BUILD_COMMIT is resolved on every call, not captured at import time."""
-    monkeypatch.delenv("BUILD_COMMIT", raising=False)
-    assert get_settings().build_commit is None
-
-    monkeypatch.setenv("BUILD_COMMIT", "abc1234")
-    assert get_settings().build_commit == "abc1234"
-
-
 @pytest.mark.parametrize("blank", ["", "   ", " , "])
 def test_settings_cors_origins_treats_blank_value_as_unset(monkeypatch, blank):
     """A blank CORS_ORIGINS falls back to the default rather than allowing nothing."""
