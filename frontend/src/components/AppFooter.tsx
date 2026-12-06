@@ -1,5 +1,6 @@
+import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
-import { version } from "../../package.json";
+import { fetchAppVersion } from "../api/version";
 
 const APP_NAME = "Task Notes";
 
@@ -10,9 +11,36 @@ const footerStyle: CSSProperties = {
 };
 
 function AppFooter() {
+  // Null covers loading and every unresolved case: the footer then shows only the app name.
+  const [version, setVersion] = useState<string | null>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    fetchAppVersion()
+      .then((resolved) => {
+        if (isMounted && resolved !== null) {
+          setVersion(resolved);
+        }
+      })
+      .catch(() => {
+        // An unreachable endpoint leaves the footer at the app name.
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <footer data-testid="app-footer" style={footerStyle}>
-      {APP_NAME} v{version}
+      {APP_NAME}
+      {version !== null && (
+        <>
+          {" "}
+          <span data-testid="app-version">v{version}</span>
+        </>
+      )}
     </footer>
   );
 }
