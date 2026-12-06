@@ -4,9 +4,9 @@ import { getBackendVersion } from "../api/version";
 
 const APP_NAME = "Task Notes";
 
-// The backend answers "unknown" when its package metadata is missing; that means
-// the version could not be resolved, so the footer renders without it.
-const BACKEND_UNKNOWN_VERSION = "unknown";
+// The backend answers "unknown" when it could not resolve the version or the build
+// commit; the footer renders without whichever one is unresolved.
+const BACKEND_UNKNOWN_SENTINEL = "unknown";
 
 // The footer shows the short commit; the backend sends up to 12 characters.
 const SHORT_COMMIT_LENGTH = 7;
@@ -28,11 +28,11 @@ function AppFooter() {
     getBackendVersion()
       .then((reported) => {
         const version = reported.version.trim();
-        if (!isMounted || version === "" || version === BACKEND_UNKNOWN_VERSION) {
+        if (!isMounted || version === "" || version === BACKEND_UNKNOWN_SENTINEL) {
           return;
         }
         const commit = (reported.commit ?? "").trim();
-        const hasCommit = commit !== "" && commit !== BACKEND_UNKNOWN_VERSION;
+        const hasCommit = commit !== "" && commit !== BACKEND_UNKNOWN_SENTINEL;
         setBuild({
           version,
           commit: hasCommit ? commit.slice(0, SHORT_COMMIT_LENGTH) : null,
