@@ -17,6 +17,19 @@ function typeNote(text: string) {
   fireEvent.change(screen.getByTestId("note-input"), { target: { value: text } });
 }
 
+type StoredNote = Awaited<ReturnType<typeof createNote>>;
+
+// A save the test settles by hand, so it stays in flight while the test acts.
+function deferredNote() {
+  let resolve!: (note: StoredNote) => void;
+  let reject!: (reason: Error) => void;
+  const promise = new Promise<StoredNote>((res, rej) => {
+    resolve = res;
+    reject = rej;
+  });
+  return { promise, resolve, reject };
+}
+
 describe("NoteForm", () => {
   beforeEach(() => {
     createNoteMock.mockReset();
@@ -77,6 +90,77 @@ describe("NoteForm", () => {
     expect(await screen.findByTestId("note-form-error")).toBeInTheDocument();
     expect(screen.getByTestId("note-input")).toHaveValue("Buy milk");
     expect(onCreated).not.toHaveBeenCalled();
+  });
+
+  it("ignores a second submit while the first save is in flight", async () => {
+    const deferred = deferredNote();
+    createNoteMock.mockReturnValue(deferred.promise);
+    const onCreated = vi.fn();
+    render(<NoteForm onCreated={onCreated} />);
+
+    typeNote("Buy milk");
+    submitForm();
+    // A second click and a bare form submit (Enter) before the first save settles.
+    submitForm();
+    fireEvent.submit(screen.getByTestId("note-form"));
+
+    deferred.resolve({ id: 7, text: "Buy milk" });
+
+    await waitFor(() => expect(onCreated).toHaveBeenCalledTimes(1));
+    expect(createNoteMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("disables the save button while a save is in flight", async () => {
+    const deferred = deferredNote();
+    createNoteMock.mockReturnValue(deferred.promise);
+    render(<NoteForm onCreated={vi.fn()} />);
+
+    expect(screen.getByTestId("note-submit")).toBeEnabled();
+
+    typeNote("Buy milk");
+    submitForm();
+
+    await waitFor(() => expect(screen.getByTestId("note-submit")).toBeDisabled());
+
+    deferred.resolve({ id: 7, text: "Buy milk" });
+    await waitFor(() => expect(screen.getByTestId("note-submit")).toBeEnabled());
+  });
+
+  it("re-enables the save button and sends the next submit after a save succeeds", async () => {
+    const first = deferredNote();
+    createNoteMock.mockReturnValueOnce(first.promise);
+    createNoteMock.mockResolvedValueOnce({ id: 8, text: "Walk dog" });
+    const onCreated = vi.fn();
+    render(<NoteForm onCreated={onCreated} />);
+
+    typeNote("Buy milk");
+    submitForm();
+    first.resolve({ id: 7, text: "Buy milk" });
+    await waitFor(() => expect(screen.getByTestId("note-submit")).toBeEnabled());
+
+    typeNote("Walk dog");
+    submitForm();
+
+    await waitFor(() => expect(createNoteMock).toHaveBeenCalledTimes(2));
+    expect(createNoteMock).toHaveBeenLastCalledWith("Walk dog");
+    await waitFor(() => expect(onCreated).toHaveBeenCalledTimes(2));
+  });
+
+  it("re-enables the save button after a save fails", async () => {
+    const deferred = deferredNote();
+    createNoteMock.mockReturnValueOnce(deferred.promise);
+    createNoteMock.mockResolvedValueOnce({ id: 9, text: "Buy milk" });
+    render(<NoteForm onCreated={vi.fn()} />);
+
+    typeNote("Buy milk");
+    submitForm();
+    deferred.reject(new Error("Saving the note failed: 500"));
+
+    expect(await screen.findByTestId("note-form-error")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByTestId("note-submit")).toBeEnabled());
+
+    submitForm();
+    await waitFor(() => expect(createNoteMock).toHaveBeenCalledTimes(2));
   });
 
   it("clears a previous validation message once a valid note is saved", async () => {
