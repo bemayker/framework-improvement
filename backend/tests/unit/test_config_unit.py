@@ -96,6 +96,20 @@ def test_settings_cors_origins_defaults_when_unset(monkeypatch):
     assert get_settings().cors_origins == DEFAULT_CORS_ORIGINS == ("http://localhost:5183",)
 
 
+def test_settings_cors_origins_strips_trailing_slash_from_each_entry(monkeypatch):
+    """BUG-02: a browser's Origin has no trailing slash, so configured entries must not either."""
+    monkeypatch.setenv("CORS_ORIGINS", "http://localhost:5183/, https://b.example/")
+
+    assert get_settings().cors_origins == ("http://localhost:5183", "https://b.example")
+
+
+def test_settings_cors_origins_drops_slash_only_entry_like_a_blank_one(monkeypatch):
+    """Edge case: an entry that is only "/" is empty after stripping, so the default applies."""
+    monkeypatch.setenv("CORS_ORIGINS", "/")
+
+    assert get_settings().cors_origins == DEFAULT_CORS_ORIGINS
+
+
 @pytest.mark.parametrize("blank", ["", "   ", " , "])
 def test_settings_cors_origins_treats_blank_value_as_unset(monkeypatch, blank):
     """A blank CORS_ORIGINS falls back to the default rather than allowing nothing."""
