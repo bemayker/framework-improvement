@@ -1,0 +1,1 @@
+{"run_id":"deliver-20261206T070345Z","round":"final","items":{"BUG-01":{"phase":"to_verify","pr":1288,"repro":"deployed-only"},"TEST-09":{"phase":"done","pr":1289},"TEST-08":{"phase":"done","pr":1290},"BUG-04":{"phase":"done","pr":1292,"repro":"local-automated"},"TEST-10":{"phase":"done","pr":1293}}}
