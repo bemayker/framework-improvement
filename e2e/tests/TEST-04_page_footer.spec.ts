@@ -11,6 +11,7 @@ test.describe("TEST-04 page footer", () => {
   test("shows a footer with the app name and the version from backend/pyproject.toml", async ({
     page,
   }) => {
+    expect(version).not.toBe("");
     await page.goto("/");
 
     const footer = page.getByTestId("app-footer");
@@ -20,6 +21,7 @@ test.describe("TEST-04 page footer", () => {
   });
 
   test("exposes the footer as a contentinfo landmark", async ({ page }) => {
+    expect(version).not.toBe("");
     await page.goto("/");
 
     await expect(page.getByRole("contentinfo")).toContainText(version);
@@ -37,6 +39,7 @@ test.describe("TEST-04 page footer", () => {
   });
 
   test("keeps the footer visible on a mobile viewport", async ({ page }) => {
+    expect(version).not.toBe("");
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto("/");
 
