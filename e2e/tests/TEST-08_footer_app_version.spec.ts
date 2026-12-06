@@ -31,7 +31,8 @@ test.describe("TEST-08 footer app version", () => {
     const backendVersion = await openLandingPageAndReadBackendVersion(page);
 
     const footer = page.getByTestId("app-footer");
-    await expect(footer).toHaveText(`Task Notes v${backendVersion}`);
+    // Contains, not exact: the footer also shows the commit when BUILD_COMMIT is set (TEST-10).
+    await expect(footer).toContainText(`Task Notes v${backendVersion}`);
     await expect(page.getByTestId("app-version")).toHaveText(`v${backendVersion}`);
   });
 
