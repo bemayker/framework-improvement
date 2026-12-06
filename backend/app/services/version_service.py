@@ -8,10 +8,20 @@ any code change when that value is bumped.
 import logging
 from importlib.metadata import PackageNotFoundError, version
 
+from app.core.config import get_settings
+
 logger = logging.getLogger(__name__)
 
 DISTRIBUTION_NAME = "task-notes-backend"
 UNKNOWN_VERSION = "unknown"
+UNKNOWN_COMMIT = "unknown"
+BUILD_COMMIT_LENGTH = 12
+
+
+def get_build_commit() -> str:
+    """Return the build commit: stripped, first 12 characters, `unknown` when unset or blank."""
+    value = (get_settings().build_commit or "").strip()
+    return value[:BUILD_COMMIT_LENGTH] if value else UNKNOWN_COMMIT
 
 
 def get_app_version() -> str:
