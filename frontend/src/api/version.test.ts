@@ -35,12 +35,31 @@ describe("version API client", () => {
   });
 
   it("requests GET /api/version from the default base URL and returns the version", async () => {
-    fetchMock.mockResolvedValue(okResponse({ version: "0.1.0" }));
+    fetchMock.mockResolvedValue(
+      okResponse({ version: "0.1.0", commit: "3f9c2ab71d04" }),
+    );
 
-    await expect(getBackendVersion()).resolves.toBe("0.1.0");
+    await expect(getBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: "3f9c2ab71d04",
+    });
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith(DEFAULT_VERSION_URL);
+  });
+
+  it("returns a null commit when the body has no string commit", async () => {
+    fetchMock.mockResolvedValue(okResponse({ version: "0.1.0", commit: 42 }));
+    await expect(getBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: null,
+    });
+
+    fetchMock.mockResolvedValue(okResponse({ version: "0.1.0" }));
+    await expect(getBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: null,
+    });
   });
 
   it("throws with the status and reason when the response is not OK", async () => {

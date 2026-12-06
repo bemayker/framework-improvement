@@ -16,7 +16,7 @@ describe("AppFooter", () => {
   });
 
   it("renders the backend version once GET /api/version resolves", async () => {
-    getBackendVersionMock.mockResolvedValue("7.8.9");
+    getBackendVersionMock.mockResolvedValue({ version: "7.8.9", commit: null });
 
     render(<AppFooter />);
 
@@ -24,8 +24,49 @@ describe("AppFooter", () => {
     expect(screen.getByTestId("app-footer")).toHaveTextContent("Task Notes v7.8.9");
   });
 
+  it("renders the first 7 characters of the commit after the version", async () => {
+    getBackendVersionMock.mockResolvedValue({
+      version: "7.8.9",
+      commit: "3f9c2ab71d04",
+    });
+
+    render(<AppFooter />);
+
+    expect(await screen.findByTestId("app-commit")).toHaveTextContent("(3f9c2ab)");
+    expect(screen.getByTestId("app-footer").textContent).toBe(
+      "Task Notes v7.8.9 (3f9c2ab)",
+    );
+  });
+
+  it("renders the version alone when the commit is the unknown sentinel", async () => {
+    getBackendVersionMock.mockResolvedValue({ version: "7.8.9", commit: "unknown" });
+
+    render(<AppFooter />);
+
+    await screen.findByTestId("app-version");
+    expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes v7.8.9");
+    expect(screen.queryByTestId("app-commit")).not.toBeInTheDocument();
+  });
+
+  it("renders the version alone when the commit is missing or blank", async () => {
+    getBackendVersionMock.mockResolvedValue({ version: "7.8.9", commit: null });
+    const missing = render(<AppFooter />);
+
+    await missing.findByTestId("app-version");
+    expect(missing.getByTestId("app-footer").textContent).toBe("Task Notes v7.8.9");
+    expect(missing.queryByTestId("app-commit")).not.toBeInTheDocument();
+    missing.unmount();
+
+    getBackendVersionMock.mockResolvedValue({ version: "7.8.9", commit: "   " });
+    const blank = render(<AppFooter />);
+
+    await blank.findByTestId("app-version");
+    expect(blank.getByTestId("app-footer").textContent).toBe("Task Notes v7.8.9");
+    expect(blank.queryByTestId("app-commit")).not.toBeInTheDocument();
+  });
+
   it("does not render the frontend package.json version", async () => {
-    getBackendVersionMock.mockResolvedValue("7.8.9");
+    getBackendVersionMock.mockResolvedValue({ version: "7.8.9", commit: null });
 
     render(<AppFooter />);
 
@@ -41,6 +82,7 @@ describe("AppFooter", () => {
 
     expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes");
     expect(screen.queryByTestId("app-version")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("app-commit")).not.toBeInTheDocument();
   });
 
   it("reads exactly Task Notes when the version request fails", async () => {
@@ -51,10 +93,14 @@ describe("AppFooter", () => {
     await waitFor(() => expect(getBackendVersionMock).toHaveBeenCalledTimes(1));
     expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes");
     expect(screen.queryByTestId("app-version")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("app-commit")).not.toBeInTheDocument();
   });
 
   it("reads exactly Task Notes when the backend reports the unknown sentinel", async () => {
-    getBackendVersionMock.mockResolvedValue("unknown");
+    getBackendVersionMock.mockResolvedValue({
+      version: "unknown",
+      commit: "3f9c2ab71d04",
+    });
 
     render(<AppFooter />);
 
@@ -64,7 +110,7 @@ describe("AppFooter", () => {
   });
 
   it("reads exactly Task Notes when the backend returns a blank version", async () => {
-    getBackendVersionMock.mockResolvedValue("   ");
+    getBackendVersionMock.mockResolvedValue({ version: "   ", commit: null });
 
     render(<AppFooter />);
 
