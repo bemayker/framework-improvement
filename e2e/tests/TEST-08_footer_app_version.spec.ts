@@ -17,7 +17,8 @@ test.describe("TEST-08 footer shows the app version", () => {
 
     const footer = page.getByTestId("app-footer");
     await expect(footer).toBeVisible();
-    await expect(footer).toHaveText(`Task Notes v${version}`);
+    // Contains, not equals: a stack built with BUILD_COMMIT appends the commit (TEST-10).
+    await expect(footer).toContainText(`Task Notes v${version}`);
     await expect(page.getByTestId("app-version")).toHaveText(`v${version}`);
   });
 
