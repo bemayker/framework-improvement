@@ -61,7 +61,7 @@ def test_openapi_declares_version_response_with_commit(client: TestClient):
 
 
 def test_get_version_answers_when_database_url_is_unset(monkeypatch):
-    """Criterion 3: no database connection is needed; DATABASE_URL may be absent."""
+    """TEST-05 edge case: no database connection is needed; DATABASE_URL may be absent."""
     monkeypatch.delenv("DATABASE_URL", raising=False)
 
     app = create_app()
