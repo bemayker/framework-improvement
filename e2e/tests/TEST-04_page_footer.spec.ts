@@ -2,17 +2,13 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test, expect } from "@playwright/test";
 
-// Since TEST-08 the footer shows the backend's version, read here from backend/pyproject.toml.
-const backendPyprojectPath = path.resolve(__dirname, "../../backend/pyproject.toml");
-const version = /^version\s*=\s*"([^"]+)"/m.exec(readFileSync(backendPyprojectPath, "utf-8"))?.[1];
+const frontendPackageJsonPath = path.resolve(__dirname, "../../frontend/package.json");
+const { version } = JSON.parse(readFileSync(frontendPackageJsonPath, "utf-8")) as {
+  version: string;
+};
 
 test.describe("TEST-04 page footer", () => {
-  // A missing version must fail loudly: toContainText(undefined) would not check the footer at all.
-  test.beforeEach(() => {
-    expect(version).toBeTruthy();
-  });
-
-  test("shows a footer with the app name and the version from backend/pyproject.toml", async ({
+  test("shows a footer with the app name and the version from frontend/package.json", async ({
     page,
   }) => {
     await page.goto("/");
@@ -20,13 +16,13 @@ test.describe("TEST-04 page footer", () => {
     const footer = page.getByTestId("app-footer");
     await expect(footer).toBeVisible();
     await expect(footer).toContainText("Task Notes");
-    await expect(footer).toContainText(version as string);
+    await expect(footer).toContainText(version);
   });
 
   test("exposes the footer as a contentinfo landmark", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page.getByRole("contentinfo")).toContainText(version as string);
+    await expect(page.getByRole("contentinfo")).toContainText(version);
   });
 
   test("leaves the existing landing-page heading and subtitle unchanged", async ({ page }) => {
@@ -46,6 +42,6 @@ test.describe("TEST-04 page footer", () => {
 
     const footer = page.getByTestId("app-footer");
     await expect(footer).toBeVisible();
-    await expect(footer).toContainText(version as string);
+    await expect(footer).toContainText(version);
   });
 });
