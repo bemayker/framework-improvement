@@ -24,6 +24,7 @@ Feature: BUG-04 Saving a note twice quickly stores it twice
     Then the save button identified by "note-submit" is disabled while the request is pending
     And further clicks on it send no additional request
     And once the request finishes the note is listed once
+    And the save button identified by "note-submit" is enabled again
 
   Scenario: The Save note button works again after a failed save
     Given the landing page is open

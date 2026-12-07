@@ -49,7 +49,7 @@
 
 | Item | Result |
 |------|--------|
-| Total steps | 11 |
+| Total steps | 12 |
 | Passed | ___ |
 | Failed | ___ |
 | Tester | ___________________ |
