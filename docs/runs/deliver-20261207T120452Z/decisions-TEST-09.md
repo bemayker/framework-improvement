@@ -1,0 +1,11 @@
+# Decisions (TEST-09, after its final push): deliver-20261207T120452Z
+
+The entries `.claude/artifacts/TEST-09/decisions.md` received after the last push of its branch (fea029a0), the head its pull request merged. The entries before them reached the default branch in that file.
+
+- 6.6 push: test-gate: verdict recorded for this push (head fea029a: full after 2s; pytest 53 passed, 0 failed, 14 skipped + vitest 26 passed); upstream-ok; PR #1331 opened draft
+- run=deliver-20261207T120452Z 2026-12-07 [TEST-09] Merge verdict: merge PR #1331 (orchestrator, /deliver 6.9; squash). Rationale: all five conditions of autonomy.md Section 5 hold. (1) self-review `VERDICT: PASS blocking=0 recommended=0 optional=2`, both OPTIONAL findings applied by the refactor gate (fe904d13); (2) `ci-poll.sh` line re-read at the decision: `verdict=green next=none failed=0 poll=1 pr=1331`, 7 of 7 checks, PR not draft, mergeable=MERGEABLE, mergeStateStatus=CLEAN; (3) the 5 criteria are covered by the approved plan's test ids and the push gate ran the full suite at head fea029a (pytest 53 passed, 0 failed, 14 skipped; vitest 26 passed), handover rebuild health=pass; (4) PR surface: 0 inline, 0 general, 0 reviews, no change request; tracker surface: the one actionable comment (BUILD_COMMIT truncated to 12 chars) implemented as criterion 5 and answered on the ticket this run; (5) escalation bar not triggered: an additive, revertible version endpoint change, no data or secret action.
+- run=deliver-20261207T120452Z 2026-12-07 [TEST-09] Notes at merge, not holds: the handover sha `fea029a0+dirty` is dirty only by decision-log entries appended after the push, so the built tree is the pushed head. TEST-08 (in flight) shares the `/api/version` runtime contract but no file and reads only `version`, so no serialization; it should merge the default branch after this lands. TEST-10 becomes ready once TEST-09 is Done.
+- 6.9 merged: PR #1331 squash 92755f32
+- 6.10 auto-done #1331: run 47818922357 succeeded; re-read: complete
+- 6.10 Standards provenance: 8 dispatches; both always-on standards self-reported read by 3 of 8 (self-reported); 0 unbacked provenance claims; 5 of 8 not assessed
+- 6.10 checkpoint: not flagged (test_checkpoint ➖)
