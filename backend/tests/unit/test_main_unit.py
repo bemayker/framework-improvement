@@ -1,5 +1,7 @@
 """Unit tests for the FastAPI app factory (backend/app/main.py)."""
 
+from fastapi.testclient import TestClient
+
 from app.main import create_app
 
 # FastAPI's own routes, present on every app regardless of what this project
@@ -56,6 +58,30 @@ def test_create_app_registers_health_route():
     custom_paths = _collect_route_paths(app.routes) - BUILT_IN_ROUTE_PATHS
 
     assert "/api/health" in custom_paths
+
+
+def test_create_app_registers_uptime_route():
+    """Edge case: the app registers the TEST-07 uptime route."""
+    app = create_app()
+
+    custom_paths = _collect_route_paths(app.routes) - BUILT_IN_ROUTE_PATHS
+
+    assert "/api/uptime" in custom_paths
+
+
+def test_create_app_captures_process_start_once_per_app():
+    """Each app holds one fixed start; separate apps capture their own."""
+    first_app = create_app()
+    captured = first_app.state.process_start
+    # No `with`: the lifespan (and its database setup) stays out of a unit test.
+    client = TestClient(first_app)
+    client.get("/api/uptime")
+    client.get("/api/uptime")
+    second_app = create_app()
+
+    assert first_app.state.process_start is captured
+    assert second_app.state.process_start is not captured
+    assert first_app.state.process_start.started_at.utcoffset().total_seconds() == 0
 
 
 def test_create_app_returns_independent_instances():
