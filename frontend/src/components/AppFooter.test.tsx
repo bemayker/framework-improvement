@@ -25,7 +25,8 @@ describe("AppFooter", () => {
   });
 
   it("renders the backend version even when it differs from the frontend package version", async () => {
-    const backendVersion = `${frontendVersion}-backend`;
+    // Shares no prefix with the frontend version, so the negative check below can fail.
+    const backendVersion = "9.9.9";
     getAppVersionMock.mockResolvedValue(backendVersion);
 
     render(<AppFooter />);
@@ -33,9 +34,7 @@ describe("AppFooter", () => {
     await waitFor(() =>
       expect(screen.getByTestId("app-footer")).toHaveTextContent(`v${backendVersion}`),
     );
-    expect(screen.getByTestId("app-footer")).not.toHaveTextContent(
-      `v${frontendVersion} `,
-    );
+    expect(screen.getByTestId("app-footer")).not.toHaveTextContent(`v${frontendVersion}`);
   });
 
   it("renders only the app name while the version request is pending", () => {
