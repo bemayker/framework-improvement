@@ -102,3 +102,19 @@ def test_settings_cors_origins_treats_blank_value_as_unset(monkeypatch, blank):
     monkeypatch.setenv("CORS_ORIGINS", blank)
 
     assert get_settings().cors_origins == DEFAULT_CORS_ORIGINS
+
+
+def test_settings_cors_origins_strips_trailing_slashes(monkeypatch):
+    """BUG-02: a trailing slash is removed so the entry matches the browser's origin."""
+    monkeypatch.setenv("CORS_ORIGINS", "http://localhost:5183/,https://b.example/")
+
+    assert get_settings().cors_origins == ("http://localhost:5183", "https://b.example")
+
+
+def test_settings_cors_origins_drops_slash_only_entries_and_defaults_when_all_are(monkeypatch):
+    """BUG-02: an entry that is only slashes is dropped; if none remain, the default applies."""
+    monkeypatch.setenv("CORS_ORIGINS", "/,https://a.example")
+    assert get_settings().cors_origins == ("https://a.example",)
+
+    monkeypatch.setenv("CORS_ORIGINS", " / , // ")
+    assert get_settings().cors_origins == DEFAULT_CORS_ORIGINS
