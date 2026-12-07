@@ -1,22 +1,22 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import AppFooter from "./AppFooter";
-import { getBackendVersion } from "../api/version";
+import { getBackendBuildInfo } from "../api/version";
 import { version as packageVersion } from "../../package.json";
 
 vi.mock("../api/version", () => ({
-  getBackendVersion: vi.fn(),
+  getBackendBuildInfo: vi.fn(),
 }));
 
-const getBackendVersionMock = vi.mocked(getBackendVersion);
+const getBuildInfoMock = vi.mocked(getBackendBuildInfo);
 
 describe("AppFooter", () => {
   beforeEach(() => {
-    getBackendVersionMock.mockReset();
+    getBuildInfoMock.mockReset();
   });
 
   it("renders the version the backend reports, not the frontend package version", async () => {
-    getBackendVersionMock.mockResolvedValue("9.8.7");
+    getBuildInfoMock.mockResolvedValue({ version: "9.8.7", commit: null });
 
     render(<AppFooter />);
 
@@ -28,39 +28,82 @@ describe("AppFooter", () => {
     );
   });
 
+  it("renders the first 7 characters of the commit next to the version", async () => {
+    getBuildInfoMock.mockResolvedValue({
+      version: "9.8.7",
+      commit: "0123456789ab",
+    });
+
+    render(<AppFooter />);
+
+    expect(await screen.findByTestId("app-commit")).toHaveTextContent("(0123456)");
+    expect(screen.getByTestId("app-footer").textContent).toBe(
+      "Task Notes v9.8.7 (0123456)",
+    );
+    expect(screen.getByTestId("app-footer")).not.toHaveTextContent("789ab");
+  });
+
   it("renders only the app name while the version request is pending", () => {
-    getBackendVersionMock.mockReturnValue(new Promise(() => {}));
+    getBuildInfoMock.mockReturnValue(new Promise(() => {}));
 
     render(<AppFooter />);
 
     expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes");
     expect(screen.queryByTestId("app-version")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("app-commit")).not.toBeInTheDocument();
   });
 
   it("renders only the app name when the version request fails", async () => {
-    getBackendVersionMock.mockRejectedValue(new Error("down"));
+    getBuildInfoMock.mockRejectedValue(new Error("down"));
 
     render(<AppFooter />);
 
-    await vi.waitFor(() => expect(getBackendVersionMock).toHaveBeenCalledTimes(1));
+    await vi.waitFor(() => expect(getBuildInfoMock).toHaveBeenCalledTimes(1));
     await Promise.resolve();
-    expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes");
+    const footer = screen.getByTestId("app-footer");
+    expect(footer.textContent).toBe("Task Notes");
+    expect(footer).not.toHaveTextContent("undefined");
     expect(screen.queryByTestId("app-version")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("app-commit")).not.toBeInTheDocument();
+  });
+
+  it("renders the version alone when the backend reports no usable commit", async () => {
+    getBuildInfoMock.mockResolvedValue({ version: "9.8.7", commit: null });
+
+    render(<AppFooter />);
+
+    await screen.findByTestId("app-version");
+    const footer = screen.getByTestId("app-footer");
+    expect(footer.textContent).toBe("Task Notes v9.8.7");
+    expect(footer).not.toHaveTextContent("undefined");
+    expect(footer).not.toHaveTextContent("unknown");
+    expect(screen.queryByTestId("app-commit")).not.toBeInTheDocument();
   });
 
   it("renders only the app name when the backend reports the unknown sentinel", async () => {
-    getBackendVersionMock.mockResolvedValue(null);
+    getBuildInfoMock.mockResolvedValue({ version: null, commit: null });
 
     render(<AppFooter />);
 
-    await vi.waitFor(() => expect(getBackendVersionMock).toHaveBeenCalledTimes(1));
+    await vi.waitFor(() => expect(getBuildInfoMock).toHaveBeenCalledTimes(1));
     await Promise.resolve();
     expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes");
     expect(screen.queryByTestId("app-version")).not.toBeInTheDocument();
   });
 
+  it("renders the app name alone when a commit is known but the version is not", async () => {
+    getBuildInfoMock.mockResolvedValue({ version: null, commit: "0123456789ab" });
+
+    render(<AppFooter />);
+
+    await vi.waitFor(() => expect(getBuildInfoMock).toHaveBeenCalledTimes(1));
+    await Promise.resolve();
+    expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes");
+    expect(screen.queryByTestId("app-commit")).not.toBeInTheDocument();
+  });
+
   it("is exposed as the contentinfo landmark and carries the app-footer test id", () => {
-    getBackendVersionMock.mockReturnValue(new Promise(() => {}));
+    getBuildInfoMock.mockReturnValue(new Promise(() => {}));
 
     render(<AppFooter />);
 
