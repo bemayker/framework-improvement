@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import { getAppVersion } from "../api/version";
+import type { AppVersionInfo } from "../api/version";
 
 const APP_NAME = "Task Notes";
 
@@ -12,15 +13,15 @@ const footerStyle: CSSProperties = {
 
 function AppFooter() {
   // Null while loading and after a failure: both show the app name only.
-  const [version, setVersion] = useState<string | null>(null);
+  const [info, setInfo] = useState<AppVersionInfo | null>(null);
 
   useEffect(() => {
     let isMounted = true;
 
     getAppVersion()
-      .then((appVersion) => {
+      .then((appInfo) => {
         if (isMounted) {
-          setVersion(appVersion);
+          setInfo(appInfo);
         }
       })
       .catch(() => {
@@ -35,7 +36,8 @@ function AppFooter() {
   return (
     <footer data-testid="app-footer" style={footerStyle}>
       {APP_NAME}
-      {version && <span data-testid="app-version"> v{version}</span>}
+      {info && <span data-testid="app-version"> v{info.version}</span>}
+      {info?.commit && <span data-testid="app-commit"> ({info.commit})</span>}
     </footer>
   );
 }

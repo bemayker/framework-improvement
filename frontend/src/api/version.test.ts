@@ -18,8 +18,31 @@ describe("getAppVersion", () => {
       json: async () => ({ version: "0.1.0", commit: "abc" }),
     });
 
-    await expect(getAppVersion()).resolves.toBe("0.1.0");
+    await expect(getAppVersion()).resolves.toEqual({ version: "0.1.0", commit: "abc" });
     expect(fetchMock).toHaveBeenCalledWith("http://localhost:8010/api/version");
+  });
+
+  it("returns the version and the commit cut to 7 characters", async () => {
+    stubFetch({
+      ok: true,
+      json: async () => ({ version: "0.1.0", commit: "abc1234def56" }),
+    });
+
+    await expect(getAppVersion()).resolves.toEqual({ version: "0.1.0", commit: "abc1234" });
+  });
+
+  it("returns a null commit when the backend reports the unknown sentinel or no commit", async () => {
+    const bodies = [
+      { version: "0.1.0", commit: "unknown" },
+      { version: "0.1.0" },
+      { version: "0.1.0", commit: "" },
+      { version: "0.1.0", commit: 12345 },
+    ];
+
+    for (const body of bodies) {
+      stubFetch({ ok: true, json: async () => body });
+      await expect(getAppVersion()).resolves.toEqual({ version: "0.1.0", commit: null });
+    }
   });
 
   it("returns null when the backend reports the unknown sentinel", async () => {

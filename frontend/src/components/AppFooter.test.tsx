@@ -16,7 +16,7 @@ describe("AppFooter", () => {
   });
 
   it("renders the version returned by the backend", async () => {
-    getAppVersionMock.mockResolvedValue("0.1.0");
+    getAppVersionMock.mockResolvedValue({ version: "0.1.0", commit: null });
 
     render(<AppFooter />);
 
@@ -24,10 +24,30 @@ describe("AppFooter", () => {
     expect(screen.getByTestId("app-footer")).toHaveTextContent("Task Notes v0.1.0");
   });
 
+  it("renders the first 7 characters of the commit next to the version", async () => {
+    getAppVersionMock.mockResolvedValue({ version: "0.1.0", commit: "abc1234" });
+
+    render(<AppFooter />);
+
+    expect(await screen.findByTestId("app-commit")).toHaveTextContent("(abc1234)");
+    expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes v0.1.0 (abc1234)");
+  });
+
+  it("renders the version alone when the backend reports no usable commit", async () => {
+    getAppVersionMock.mockResolvedValue({ version: "0.1.0", commit: null });
+
+    render(<AppFooter />);
+
+    await screen.findByTestId("app-version");
+    expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes v0.1.0");
+    expect(screen.queryByTestId("app-commit")).not.toBeInTheDocument();
+    expect(screen.getByTestId("app-footer")).not.toHaveTextContent(/unknown|undefined|null|\(/);
+  });
+
   it("renders the backend version even when it differs from the frontend package version", async () => {
     // Shares no prefix with the frontend version, so the negative check below can fail.
     const backendVersion = "9.9.9";
-    getAppVersionMock.mockResolvedValue(backendVersion);
+    getAppVersionMock.mockResolvedValue({ version: backendVersion, commit: "abc1234" });
 
     render(<AppFooter />);
 
@@ -44,6 +64,7 @@ describe("AppFooter", () => {
 
     expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes");
     expect(screen.queryByTestId("app-version")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("app-commit")).not.toBeInTheDocument();
   });
 
   it("renders only the app name when the version request fails", async () => {
@@ -54,6 +75,8 @@ describe("AppFooter", () => {
     await waitFor(() => expect(getAppVersionMock).toHaveBeenCalledTimes(1));
     expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes");
     expect(screen.queryByTestId("app-version")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("app-commit")).not.toBeInTheDocument();
+    expect(screen.getByTestId("app-footer")).not.toHaveTextContent(/unknown|undefined|null|error/i);
   });
 
   it("renders only the app name when the backend reports the unknown sentinel", async () => {
@@ -68,7 +91,7 @@ describe("AppFooter", () => {
   });
 
   it("is exposed as the contentinfo landmark and carries the app-footer test id", async () => {
-    getAppVersionMock.mockResolvedValue("0.1.0");
+    getAppVersionMock.mockResolvedValue({ version: "0.1.0", commit: "abc1234" });
 
     render(<AppFooter />);
     await screen.findByTestId("app-version");
