@@ -39,3 +39,25 @@ def test_get_app_version_returns_unknown_when_distribution_not_installed(monkeyp
     monkeypatch.setattr(version_service, "version", raise_not_found)
 
     assert version_service.get_app_version() == version_service.UNKNOWN_VERSION
+
+
+def test_get_build_commit_returns_configured_commit(monkeypatch):
+    """Happy path: a value of 12 characters or fewer is returned unchanged."""
+    monkeypatch.setenv("BUILD_COMMIT", "abc1234")
+
+    assert version_service.get_build_commit() == "abc1234"
+
+
+def test_get_build_commit_truncates_to_twelve_characters(monkeypatch):
+    """Edge case: a full 40-character sha is cut to its first 12 characters."""
+    monkeypatch.setenv("BUILD_COMMIT", "9e3cd03293f41987350d1d391729430cb501d4aa")
+
+    assert version_service.get_build_commit() == "9e3cd03293f4"
+    assert len(version_service.get_build_commit()) == version_service.COMMIT_LENGTH
+
+
+def test_get_build_commit_returns_unknown_when_unset(monkeypatch):
+    """Unset path: the default is returned, never an empty string or a raise."""
+    monkeypatch.delenv("BUILD_COMMIT", raising=False)
+
+    assert version_service.get_build_commit() == "unknown"
