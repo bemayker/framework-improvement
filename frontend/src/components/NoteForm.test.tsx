@@ -100,18 +100,41 @@ describe("NoteForm", () => {
     await waitFor(() => expect(onCreated).toHaveBeenCalledTimes(1));
   });
 
-  it("re-enables the Save note button after a successful save", async () => {
+  it("disables the Save note button while a save is in flight", async () => {
+    let resolveSave: (note: { id: number; text: string }) => void = () => {};
+    createNoteMock.mockReturnValue(
+      new Promise((resolve) => {
+        resolveSave = resolve;
+      }),
+    );
+    render(<NoteForm onCreated={vi.fn()} />);
+
+    typeNote("Buy milk");
+    expect(screen.getByTestId("note-submit")).toBeEnabled();
+    submitForm();
+
+    expect(screen.getByTestId("note-submit")).toBeDisabled();
+
+    resolveSave({ id: 13, text: "Buy milk" });
+    await waitFor(() => expect(screen.getByTestId("note-submit")).toBeEnabled());
+  });
+
+  it("accepts the next submit after a successful save", async () => {
     createNoteMock.mockResolvedValue({ id: 11, text: "Buy milk" });
     render(<NoteForm onCreated={vi.fn()} />);
 
     typeNote("Buy milk");
     submitForm();
-
     await waitFor(() => expect(screen.getByTestId("note-submit")).toBeEnabled());
-    expect(createNoteMock).toHaveBeenCalledTimes(1);
+
+    typeNote("Walk dog");
+    submitForm();
+
+    await waitFor(() => expect(createNoteMock).toHaveBeenCalledTimes(2));
+    expect(createNoteMock).toHaveBeenLastCalledWith("Walk dog");
   });
 
-  it("re-enables the Save note button after a failed save so the user can retry", async () => {
+  it("accepts a retry after a failed save", async () => {
     createNoteMock.mockRejectedValueOnce(new Error("Saving the note failed: 500"));
     createNoteMock.mockResolvedValueOnce({ id: 12, text: "Buy milk" });
     render(<NoteForm onCreated={vi.fn()} />);
