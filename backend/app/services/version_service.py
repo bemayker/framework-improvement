@@ -2,29 +2,16 @@
 
 The version is read from installed package metadata rather than hardcoded,
 so it always reflects `[project].version` in backend/pyproject.toml without
-any code change when that value is bumped. TEST-09 adds the build commit,
-read from settings and cut to its first 12 characters.
+any code change when that value is bumped.
 """
 
 import logging
 from importlib.metadata import PackageNotFoundError, version
 
-from app.core.config import get_settings
-
 logger = logging.getLogger(__name__)
 
 DISTRIBUTION_NAME = "task-notes-backend"
 UNKNOWN_VERSION = "unknown"
-COMMIT_DISPLAY_LENGTH = 12
-
-
-def get_build_commit() -> str:
-    """Return the configured build commit, cut to its first 12 characters.
-
-    A full 40-character sha is what CI passes in; shorter values, including
-    the "unknown" default, are returned verbatim.
-    """
-    return get_settings().build_commit[:COMMIT_DISPLAY_LENGTH]
 
 
 def get_app_version() -> str:
