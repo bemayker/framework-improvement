@@ -7,3 +7,4 @@
 - move-item: moved=3 appended=0 kept=1 failed=0
 - Self-review: VERDICT: PASS blocking=0 recommended=0 optional=1 (no fix round).
 - Refactor gate: no findings (8 files examined), commit cc537f1f.
+- CI #1361 run 48037759064 red: integration + pr-tests failed with psycopg UniqueViolation on pg_type_typname_nsp_index (concurrent CREATE TABLE race in the notes tests, code TEST-09 does not touch; same suite green on #1360). Classified flake: one re-run (rerun-checks --failed).
