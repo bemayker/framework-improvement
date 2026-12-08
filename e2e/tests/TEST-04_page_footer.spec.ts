@@ -1,17 +1,32 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
-const frontendPackageJsonPath = path.resolve(__dirname, "../../frontend/package.json");
-const { version } = JSON.parse(readFileSync(frontendPackageJsonPath, "utf-8")) as {
-  version: string;
-};
+const VERSION_PATH = "/api/version";
+
+/**
+ * Opens the landing page and returns the version the page's own
+ * `GET /api/version` request received. The footer's version comes from the
+ * backend at runtime (TEST-08), so the expected value is read from that
+ * response rather than from `frontend/package.json`.
+ *
+ * Matched on the exact pathname: a substring check would also catch Vite's
+ * `src/api/version.ts` module request.
+ */
+async function openLandingPageAndReadVersion(page: Page): Promise<string> {
+  const versionResponse = page.waitForResponse(
+    (response) => new URL(response.url()).pathname === VERSION_PATH && response.ok(),
+  );
+
+  await page.goto("/");
+
+  const body = (await (await versionResponse).json()) as { version: string };
+  return body.version;
+}
 
 test.describe("TEST-04 page footer", () => {
-  test("shows a footer with the app name and the version from frontend/package.json", async ({
+  test("shows a footer with the app name and the version from GET /api/version", async ({
     page,
   }) => {
-    await page.goto("/");
+    const version = await openLandingPageAndReadVersion(page);
 
     const footer = page.getByTestId("app-footer");
     await expect(footer).toBeVisible();
@@ -20,7 +35,7 @@ test.describe("TEST-04 page footer", () => {
   });
 
   test("exposes the footer as a contentinfo landmark", async ({ page }) => {
-    await page.goto("/");
+    const version = await openLandingPageAndReadVersion(page);
 
     await expect(page.getByRole("contentinfo")).toContainText(version);
   });
@@ -38,7 +53,7 @@ test.describe("TEST-04 page footer", () => {
 
   test("keeps the footer visible on a mobile viewport", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
-    await page.goto("/");
+    const version = await openLandingPageAndReadVersion(page);
 
     const footer = page.getByTestId("app-footer");
     await expect(footer).toBeVisible();
