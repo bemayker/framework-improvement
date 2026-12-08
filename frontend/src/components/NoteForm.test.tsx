@@ -17,9 +17,73 @@ function typeNote(text: string) {
   fireEvent.change(screen.getByTestId("note-input"), { target: { value: text } });
 }
 
+// A save that stays in flight until the test settles it, so a second submit can
+// arrive while the first is still pending.
+function deferSave() {
+  let resolve!: (note: { id: number; text: string }) => void;
+  let reject!: (reason: Error) => void;
+  const promise = new Promise<{ id: number; text: string }>((res, rej) => {
+    resolve = res;
+    reject = rej;
+  });
+  createNoteMock.mockReturnValue(promise);
+  return { resolve, reject };
+}
+
 describe("NoteForm", () => {
   beforeEach(() => {
     createNoteMock.mockReset();
+  });
+
+  it("sends one save request when the form is submitted twice while saving", async () => {
+    const save = deferSave();
+    render(<NoteForm onCreated={vi.fn()} />);
+
+    typeNote("Buy milk");
+    fireEvent.submit(screen.getByTestId("note-form"));
+    fireEvent.submit(screen.getByTestId("note-form"));
+
+    expect(createNoteMock).toHaveBeenCalledTimes(1);
+    save.resolve({ id: 1, text: "Buy milk" });
+    await waitFor(() => expect(screen.getByTestId("note-submit")).toBeEnabled());
+  });
+
+  it("disables the save button while a save is in flight", async () => {
+    const save = deferSave();
+    render(<NoteForm onCreated={vi.fn()} />);
+
+    typeNote("Buy milk");
+    submitForm();
+
+    await waitFor(() => expect(screen.getByTestId("note-submit")).toBeDisabled());
+    expect(screen.getByTestId("note-submit")).toHaveAttribute("aria-busy", "true");
+    save.resolve({ id: 1, text: "Buy milk" });
+    await waitFor(() => expect(screen.getByTestId("note-submit")).toBeEnabled());
+  });
+
+  it("re-enables the save button after the save succeeds", async () => {
+    const save = deferSave();
+    render(<NoteForm onCreated={vi.fn()} />);
+
+    typeNote("Buy milk");
+    submitForm();
+    save.resolve({ id: 1, text: "Buy milk" });
+
+    await waitFor(() => expect(screen.getByTestId("note-submit")).toBeEnabled());
+    expect(screen.getByTestId("note-input")).toHaveValue("");
+  });
+
+  it("re-enables the save button after the save fails so the user can retry", async () => {
+    const save = deferSave();
+    render(<NoteForm onCreated={vi.fn()} />);
+
+    typeNote("Buy milk");
+    submitForm();
+    save.reject(new Error("Saving the note failed: 500"));
+
+    expect(await screen.findByTestId("note-form-error")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByTestId("note-submit")).toBeEnabled());
+    expect(screen.getByTestId("note-input")).toHaveValue("Buy milk");
   });
 
   it("shows a validation message and makes no API call when the note is empty", async () => {
