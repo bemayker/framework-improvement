@@ -1,0 +1,10 @@
+# Decisions (TEST-10, after its final push): deliver-20261208T100419Z
+
+The entries `.claude/artifacts/TEST-10/decisions.md` received after the last push of its branch (fec9a311), the head its pull request merged. The entries before them reached the default branch in that file.
+
+- 2026-12-08 [TEST-10] Merge verdict: merge PR #1365 (run=deliver-20261208T100419Z, head fec9a31, squash). Rationale: all five conditions of `autonomy.md` Section 5 hold on the inputs the session carried. (1) Self-review `VERDICT: PASS blocking=0 recommended=1 optional=3`, the RECOMMENDED applied in the refactor gate. (2) `ci-poll.sh` re-read after the ready conversion: `verdict=green next=none failed=0 poll=1`, 7/7 checks; PR is OPEN, not draft, MERGEABLE, CLEAN. (3) All 3 acceptance criteria checked in the PR body; push gate full at fec9a31 (pytest 62 passed, 14 skipped; vitest 37 passed), E2E smoke 4 passed. (4) PR inline 0, conversation 0, reviews 0, reviewDecision empty so no change request; tracker 1 comment, this run's own PR link, nothing actionable. (5) Escalation bar not triggered: a frontend-only display change, reversible by a revert PR.
+- 2026-12-08 [TEST-10] Residuals accepted with the merge. Rationale: criterion 2's pending/failure reading stays the plan's recorded assumption; `LandingPage.test.tsx` changed outside the File Manifest (a stale mock of the version client, recorded above and in the PR's Decisions block) and was graded OPTIONAL by the reviewer, not BLOCKING; the refactor gate's Verify line did not run as written (no stack listening) and `playwright --version` was recorded in its place, which is not the same check, but CI's 7/7 green and the handover rebuild (status=rebuilt sha=fec9a311 health=pass) cover the changed code; 3 OPTIONAL findings remain as the PR's known improvements.
+- Merged: PR #1365 squash c4a39c88.
+- auto-done: run 48041681068 succeeded; tracker 123k99cwybm read back: complete
+- [checkpoint] due=yes items=TEST-10 head=c4a39c88 verdict=pass (pytest 62 passed 14 skipped; vitest 41 passed)
+- Standards provenance: 8 dispatches, both always-on self-reported by 2 of 8 (self-reported), 0 unbacked claims, 0 mismatches.
