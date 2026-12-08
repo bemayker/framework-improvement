@@ -13,14 +13,35 @@ describe("getBackendVersion", () => {
     vi.unstubAllEnvs();
   });
 
-  it("returns the version the backend sent from the default base URL", async () => {
+  it("returns the version and the commit the backend sent", async () => {
     const fetchMock = stubFetch({
       ok: true,
-      json: async () => ({ version: "0.1.0" }),
+      json: async () => ({ version: "0.1.0", commit: "0123456789ab" }),
     });
 
-    await expect(getBackendVersion()).resolves.toBe("0.1.0");
+    await expect(getBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: "0123456789ab",
+    });
     expect(fetchMock).toHaveBeenCalledWith("http://localhost:8010/api/version");
+  });
+
+  it("returns a null commit when the commit is missing, blank, not a string or unknown", async () => {
+    const bodies = [
+      { version: "0.1.0" },
+      { version: "0.1.0", commit: "   " },
+      { version: "0.1.0", commit: 12345 },
+      { version: "0.1.0", commit: null },
+      { version: "0.1.0", commit: "unknown" },
+    ];
+
+    for (const body of bodies) {
+      stubFetch({ ok: true, json: async () => body });
+      await expect(getBackendVersion()).resolves.toEqual({
+        version: "0.1.0",
+        commit: null,
+      });
+    }
   });
 
   it("uses VITE_API_BASE_URL instead of the default when it is configured", async () => {
