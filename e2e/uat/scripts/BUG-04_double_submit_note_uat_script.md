@@ -7,7 +7,7 @@
 - The stack running: from the repository root run `docker compose up -d --build`, then `docker compose ps` until `frontend` and `backend` report running.
 - Frontend reachable at http://localhost:5183.
 - A browser with DevTools open on the Network tab, filtered to `notes`.
-- `npm` available and frontend dependencies installed (criterion 3, step 9).
+- `npm` available and frontend dependencies installed (criterion 3, step 15).
 
 ## Steps
 
