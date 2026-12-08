@@ -10,6 +10,11 @@ vi.mock("../api/version", () => ({
 
 const getBackendVersionMock = vi.mocked(getBackendVersion);
 
+// Placeholders that must never leak into the footer text.
+const LEAKED_PLACEHOLDERS = /\(|undefined|null/;
+
+const footerText = () => screen.getByTestId("app-footer").textContent;
+
 describe("AppFooter", () => {
   beforeEach(() => {
     getBackendVersionMock.mockReset();
@@ -24,7 +29,7 @@ describe("AppFooter", () => {
   });
 
   it("shows the backend version once GET /api/version resolves", async () => {
-    getBackendVersionMock.mockResolvedValue("0.1.0");
+    getBackendVersionMock.mockResolvedValue({ version: "0.1.0", commit: null });
 
     render(<AppFooter />);
 
@@ -33,9 +38,53 @@ describe("AppFooter", () => {
     );
   });
 
+  it("shows the first 7 characters of the build commit next to the version", async () => {
+    getBackendVersionMock.mockResolvedValue({
+      version: "0.1.0",
+      commit: "0123456789ab",
+    });
+
+    render(<AppFooter />);
+
+    await waitFor(() =>
+      expect(screen.getByTestId("app-footer").textContent).toBe(
+        "Task Notes v0.1.0 (0123456)",
+      ),
+    );
+  });
+
+  it("shows no commit while the version request is pending", () => {
+    getBackendVersionMock.mockReturnValue(new Promise(() => {}));
+
+    render(<AppFooter />);
+
+    expect(footerText()).toBe("Task Notes");
+    expect(footerText()).not.toMatch(LEAKED_PLACEHOLDERS);
+  });
+
+  it("shows no commit and no undefined when the version request fails", async () => {
+    getBackendVersionMock.mockRejectedValue(new Error("offline"));
+
+    render(<AppFooter />);
+
+    await waitFor(() =>
+      expect(footerText()).toBe("Task Notes · version unavailable"),
+    );
+    expect(footerText()).not.toMatch(LEAKED_PLACEHOLDERS);
+  });
+
+  it("shows the version alone when the backend reports no usable commit", async () => {
+    getBackendVersionMock.mockResolvedValue({ version: "0.1.0", commit: null });
+
+    render(<AppFooter />);
+
+    await waitFor(() => expect(footerText()).toBe("Task Notes v0.1.0"));
+    expect(footerText()).not.toMatch(LEAKED_PLACEHOLDERS);
+  });
+
   it("shows the backend version even when it differs from the frontend package version", async () => {
     const backendVersion = `${packageVersion}-backend`;
-    getBackendVersionMock.mockResolvedValue(backendVersion);
+    getBackendVersionMock.mockResolvedValue({ version: backendVersion, commit: null });
 
     render(<AppFooter />);
 

@@ -12,8 +12,10 @@ const footerStyle: CSSProperties = {
 
 type VersionState =
   | { status: "loading" }
-  | { status: "ready"; version: string }
+  | { status: "ready"; version: string; commit: string | null }
   | { status: "unavailable" };
+
+const SHORT_COMMIT_LENGTH = 7;
 
 // Loading shows the name alone so the footer does not flicker a placeholder on
 // every page load; failure says so explicitly, because a blank footer would be
@@ -23,7 +25,9 @@ function footerText(state: VersionState): string {
     case "loading":
       return APP_NAME;
     case "ready":
-      return `${APP_NAME} v${state.version}`;
+      return state.commit === null
+        ? `${APP_NAME} v${state.version}`
+        : `${APP_NAME} v${state.version} (${state.commit.slice(0, SHORT_COMMIT_LENGTH)})`;
     case "unavailable":
       return `${APP_NAME} · version unavailable`;
   }
@@ -35,8 +39,8 @@ function AppFooter() {
   useEffect(() => {
     let isMounted = true;
     getBackendVersion()
-      .then((version) => {
-        if (isMounted) setState({ status: "ready", version });
+      .then(({ version, commit }) => {
+        if (isMounted) setState({ status: "ready", version, commit });
       })
       .catch(() => {
         if (isMounted) setState({ status: "unavailable" });
