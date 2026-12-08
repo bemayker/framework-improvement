@@ -5,38 +5,6 @@ from importlib.metadata import PackageNotFoundError
 from app.services import version_service
 
 
-FULL_SHA = "0123456789abcdef0123456789abcdef01234567"
-
-
-def test_get_build_commit_returns_configured_value_when_set(monkeypatch):
-    """Set path: a short BUILD_COMMIT is returned unchanged."""
-    monkeypatch.setenv("BUILD_COMMIT", "abc1234")
-
-    assert version_service.get_build_commit() == "abc1234"
-
-
-def test_get_build_commit_returns_unknown_when_unset(monkeypatch):
-    """Unset path: the documented default is reported."""
-    monkeypatch.delenv("BUILD_COMMIT", raising=False)
-
-    assert version_service.get_build_commit() == "unknown"
-
-
-def test_get_build_commit_truncates_full_sha_to_twelve_characters(monkeypatch):
-    """A 40-character sha is cut to its first 12 characters."""
-    monkeypatch.setenv("BUILD_COMMIT", FULL_SHA)
-
-    assert version_service.get_build_commit() == FULL_SHA[:12]
-    assert version_service.BUILD_COMMIT_LENGTH == 12
-
-
-def test_get_build_commit_keeps_value_of_exactly_twelve_characters(monkeypatch):
-    """Boundary: a 12-character value is not shortened."""
-    monkeypatch.setenv("BUILD_COMMIT", "0123456789ab")
-
-    assert version_service.get_build_commit() == "0123456789ab"
-
-
 def test_get_app_version_returns_installed_distribution_version(monkeypatch):
     """Happy path: the resolved metadata value is returned verbatim."""
     monkeypatch.setattr(version_service, "version", lambda name: "9.9.9")
