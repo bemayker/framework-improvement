@@ -4,7 +4,7 @@
 
 - Stack started from the repository root with `BUILD_COMMIT=577e259711e6d38c3127df61952071b0fe0b1cce docker compose up -d --build`; frontend at `http://localhost:5183`, backend at `http://localhost:8010`.
 - Browser with DevTools (Network tab).
-- Frontend dependencies installed (`npm --prefix frontend ci`), needed for steps 3.1 and 2.4.
+- Frontend dependencies installed (`npm --prefix frontend ci`), needed for step 3.1. Root dependencies installed (`npm ci` at the repository root, plus `npx playwright install` if the Playwright browsers are not installed yet), needed for step 2.4.
 - Reference values: read `"version"` from `http://localhost:8010/api/version` (`0.1.0` at the time of writing); a later bump changes the expected text, not this script.
 
 ## Steps
@@ -25,7 +25,7 @@
 | 2.1 | Restore the commit with `BUILD_COMMIT=577e259711e6d38c3127df61952071b0fe0b1cce docker compose up -d`. In DevTools Network, right-click any request, choose Block request URL, enter `*/api/version`, then reload `http://localhost:5183/` | The footer reads exactly `Task Notes`, with no `undefined`, `null`, `NaN` or error text and no parentheses | [ ] Pass [ ] Fail |
 | 2.2 | Remove the block, set Network throttling to Slow 3G and reload | While the `/api/version` request is pending the footer reads `Task Notes` only; once it completes it reads `Task Notes v0.1.0 (577e259)` | [ ] Pass [ ] Fail |
 | 2.3 | Reset throttling, stop the backend with `docker compose stop backend` and reload `http://localhost:5183/` | The landing page still loads and the footer reads `Task Notes`, with no error shown on the page. Start the backend again with `docker compose start backend` afterwards | [ ] Pass [ ] Fail |
-| 2.4 | Added at build time for the commit-less edge case the plan covers only at unit and E2E level: run `npm --prefix frontend exec --no -- playwright test --config playwright.config.ts e2e/tests/TEST-10_footer_build_commit.spec.ts` from the repository root with the stack running | The run passes: its summary line reports no failed or errored test and the command exits 0. Its second test fulfils `/api/version` with `{"version": "0.1.0"}` and asserts the footer reads `Task Notes v0.1.0` with no commit span | [ ] Pass [ ] Fail |
+| 2.4 | Added at build time for the commit-less edge case the plan covers only at unit and E2E level: run `npm exec --no -- playwright test --config playwright.config.ts e2e/tests/TEST-10_footer_build_commit.spec.ts` from the repository root with the stack running | The run passes: its summary line reports no failed or errored test and the command exits 0. Its second test fulfils `/api/version` with `{"version": "0.1.0"}` and asserts the footer reads `Task Notes v0.1.0` with no commit span | [ ] Pass [ ] Fail |
 
 ### Criterion 3: A component test covers the success, pending and failure paths
 
