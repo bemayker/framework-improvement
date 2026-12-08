@@ -1,0 +1,10 @@
+# Decisions (TEST-09, after its final push): deliver-20261208T100419Z
+
+The entries `.claude/artifacts/TEST-09/decisions.md` received after the last push of its branch (902ff8fd), the head its pull request merged. The entries before them reached the default branch in that file.
+
+- 2026-12-08 [TEST-09] Merge verdict: merge PR #1361 (run=deliver-20261208T100419Z, squash). Rationale: all five conditions of autonomy.md Section 5 hold. (1) Self-review `VERDICT: PASS blocking=0 recommended=0 optional=1`; refactor gate no findings (8 files examined). (2) CI re-read after the ready conversion: `verdict=green next=none failed=0 poll=1`, 7 of 7 checks, PR OPEN, not draft, MERGEABLE, CLEAN. (3) All 4 acceptance criteria checked in the PR body; push gate at head 11d9147 full (pytest 68 passed, vitest 26 passed), head 902ff8f skipped as a non-code diff (this log only). (4) PR surface: 0 inline, 0 conversation, 0 reviews, no change request; tracker surface: the one actionable comment (BUILD_COMMIT longer than 12 characters returns its first 12) is implemented and answered on the tracker with a reply naming PR #1361, the other two are framework comments. (5) Escalation bar not triggered: an additive response field and env wiring, reversible by a revert PR.
+- 2026-12-08 [TEST-09] Residual note for the run report, not a merge condition. Rationale: the first CI run was red on integration and pr-tests with a psycopg UniqueViolation on pg_type_typname_nsp_index, a concurrent CREATE TABLE race in the notes tests that TEST-09 does not touch (same suite green on #1360); classified flake. `gh run rerun --failed` was refused ("Resource not accessible by personal access token"), so CI was re-triggered by commit 902ff8fd and went green. The race is a pre-existing test-isolation defect that can recur on any PR and is worth its own work item.
+- Merged: PR #1361 squash 8b782f62.
+- auto-done: run 48038872902 succeeded
+- [checkpoint] due=no reason=none-merged verdict=not-due
+- Standards provenance: 7 dispatches, both always-on self-reported by 3 of 7 (self-reported), 0 unbacked claims, 0 mismatches.
