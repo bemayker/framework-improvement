@@ -1,0 +1,3151 @@
+{
+  "item": "run",
+  "generated_at": 1796723709,
+  "source_digest": {
+    "sha256": "80599ddb47793a4fe4be7728c86d97dcc0d560a8b4e52aadd5c7be458645f75e",
+    "lines": 10,
+    "last_marker_ts": 1796723709.555
+  },
+  "transcript": "/Users/florianserneels/.config/mayker-dev-plugin-loop/measure-home/.claude/projects/-Users-florianserneels-Documents-ai-development-mayker-claude-framework-sandboxes-framework-improvement/74a629f4-f109-49f6-b2bd-beb4ed4064d5.jsonl",
+  "transcript_resolved": true,
+  "token_collection": true,
+  "metrics_available": true,
+  "degraded": [],
+  "marker_schema": {
+    "markers_without_event": 0,
+    "markers_without_event_steps": [],
+    "event_alias_markers": 0,
+    "event_key_aliases": [],
+    "event_alias_steps": [],
+    "run_recovered_steps": [],
+    "run_unattributed_steps": [],
+    "no_run_field_anywhere": false,
+    "markers_without_ts": 0,
+    "markers_without_ts_steps": [],
+    "missing_titles": [],
+    "incomplete_runs": []
+  },
+  "marker_schema_notes": [],
+  "collector_health": {
+    "prior_failure": null,
+    "stale_summary_replaced": {
+      "generated_at": 1796723614,
+      "newest_marker_ts": 1796723709,
+      "lag_s": 96,
+      "case": "recollected_same_session",
+      "reported": false,
+      "scoped": true,
+      "replaced_summary_runs": [
+        "deliver"
+      ],
+      "runs_stale": [
+        "deliver"
+      ],
+      "runs_new_since": [],
+      "covered_lag_s": 96
+    }
+  },
+  "skill_load": {
+    "source": "read",
+    "skill": "deliver",
+    "skills": [
+      "deliver",
+      "build-feature"
+    ]
+  },
+  "config": {
+    "granularity": "command",
+    "context_threshold": null,
+    "context_threshold_mode": "auto",
+    "context_window_headroom": 0.8,
+    "model_windows_checked": "2026-10-01",
+    "model_windows": {
+      "claude-opus-5-5": 1000000,
+      "claude-opus-5": 1000000,
+      "claude-opus-4-8": 1000000,
+      "claude-opus-4-7": 1000000,
+      "claude-opus-4-6": 1000000,
+      "claude-fable-5-1": 1000000,
+      "claude-fable-5": 1000000,
+      "claude-sonnet-5-5": 1000000,
+      "claude-sonnet-5": 1000000,
+      "claude-sonnet-4-6": 1000000,
+      "claude-haiku-4-5": 200000
+    },
+    "models_without_window": [
+      "claude-fable-5-2"
+    ],
+    "threshold_note": "Context threshold: auto, so a turn is flagged when its context exceeded 80% of the context window of the model that SERVED it, not a fixed token count (window table checked 2026-10-01; a model the table has no row for is never flagged and is named below). No cost is estimated: per-token pricing depends on commercial terms this framework cannot know, so tokens and wall time are recorded and money is left to whoever knows the rates (decision record 0004)."
+  },
+  "overlapping_windows": [],
+  "inverted_windows": [],
+  "collapsed_windows": [],
+  "unwritten_steps": [],
+  "unverified_model_steps": [],
+  "runs": [
+    {
+      "run": "deliver",
+      "run_id": "deliver-20261208T091849Z",
+      "step_set_incomplete": false,
+      "steps": [
+        {
+          "step": "0",
+          "title": "Load context and the autonomy gate",
+          "duration_s": 6,
+          "model": "claude-opus-5-5",
+          "models_observed": [
+            "claude-opus-5-5"
+          ],
+          "model_reported": null,
+          "model_mismatch": false,
+          "model_check": null,
+          "models_dispatched": [],
+          "retries": 0,
+          "turns": 3,
+          "tool_calls": 4,
+          "tools_per_turn": 1.33,
+          "turn_classes": {
+            "read": {
+              "turns": 0,
+              "tool_calls": 0,
+              "tools_per_turn": null,
+              "round_trip_s": 0.0
+            },
+            "edit": {
+              "turns": 0,
+              "tool_calls": 0,
+              "tools_per_turn": null,
+              "round_trip_s": 0.0
+            },
+            "exec": {
+              "turns": 3,
+              "tool_calls": 4,
+              "tools_per_turn": 1.33,
+              "round_trip_s": 7.2
+            },
+            "other": {
+              "turns": 0,
+              "tool_calls": 0,
+              "tools_per_turn": null,
+              "round_trip_s": 0.0
+            }
+          },
+          "max_batch": 2,
+          "output_tokens": 803,
+          "input_tokens": 6,
+          "cache_read_tokens": 145738,
+          "cache_creation_tokens": 12193,
+          "cache_hit_ratio": 0.923,
+          "ctx_tokens_avg": 52646,
+          "ctx_tokens_max": 53307,
+          "ctx_threshold_crossed": false,
+          "turns_over_threshold": 0,
+          "flags": []
+        },
+        {
+          "step": "1",
+          "title": "MCP verification",
+          "duration_s": 21,
+          "model": "claude-opus-5-5",
+          "models_observed": [
+            "claude-opus-5-5"
+          ],
+          "model_reported": null,
+          "model_mismatch": false,
+          "model_check": null,
+          "models_dispatched": [],
+          "retries": 0,
+          "turns": 7,
+          "tool_calls": 10,
+          "tools_per_turn": 1.43,
+          "turn_classes": {
+            "read": {
+              "turns": 2,
+              "tool_calls": 4,
+              "tools_per_turn": 2.0,
+              "round_trip_s": 5.7
+            },
+            "edit": {
+              "turns": 0,
+              "tool_calls": 0,
+              "tools_per_turn": null,
+              "round_trip_s": 0.0
+            },
+            "exec": {
+              "turns": 3,
+              "tool_calls": 4,
+              "tools_per_turn": 1.33,
+              "round_trip_s": 6.0
+            },
+            "other": {
+              "turns": 2,
+              "tool_calls": 2,
+              "tools_per_turn": 1.0,
+              "round_trip_s": 95.1
+            }
+          },
+          "max_batch": 3,
+          "output_tokens": 2238,
+          "input_tokens": 16,
+          "cache_read_tokens": 472634,
+          "cache_creation_tokens": 26732,
+          "cache_hit_ratio": 0.946,
+          "ctx_tokens_avg": 71340,
+          "ctx_tokens_max": 80039,
+          "ctx_threshold_crossed": false,
+          "turns_over_threshold": 0,
+          "flags": []
+        },
+        {
+          "step": "3",
+          "title": "Ingest the backlog and build the dependency graph",
+          "duration_s": 122,
+          "model": "claude-fable-5-2",
+          "models_observed": [
+            "claude-fable-5-2",
+            "claude-opus-5-5"
+          ],
+          "model_reported": null,
+          "model_mismatch": false,
+          "model_check": null,
+          "models_dispatched": [
+            "claude-fable-5-2"
+          ],
+          "retries": 0,
+          "turns": 17,
+          "tool_calls": 39,
+          "tools_per_turn": 2.44,
+          "turn_classes": {
+            "read": {
+              "turns": 2,
+              "tool_calls": 6,
+              "tools_per_turn": 3.0,
+              "round_trip_s": 6.0
+            },
+            "edit": {
+              "turns": 5,
+              "tool_calls": 9,
+              "tools_per_turn": 1.8,
+              "round_trip_s": 44.6
+            },
+            "exec": {
+              "turns": 7,
+              "tool_calls": 18,
+              "tools_per_turn": 2.57,
+              "round_trip_s": 36.9
+            },
+            "other": {
+              "turns": 2,
+              "tool_calls": 6,
+              "tools_per_turn": 3.0,
+              "round_trip_s": 23.9
+            }
+          },
+          "max_batch": 5,
+          "output_tokens": 15984,
+          "input_tokens": 34,
+          "cache_read_tokens": 1357934,
+          "cache_creation_tokens": 119776,
+          "cache_hit_ratio": 0.919,
+          "ctx_tokens_avg": 86926,
+          "ctx_tokens_max": 106709,
+          "ctx_threshold_crossed": false,
+          "turns_over_threshold": 0,
+          "flags": []
+        },
+        {
+          "step": "5",
+          "title": "The scheduler loop",
+          "duration_s": 1874,
+          "model": "claude-opus-5-5",
+          "models_observed": [
+            "claude-opus-5-5",
+            "claude-sonnet-5-5",
+            "claude-fable-5-2"
+          ],
+          "model_reported": null,
+          "model_mismatch": false,
+          "model_check": null,
+          "models_dispatched": [
+            "claude-fable-5-2",
+            "claude-opus-5-5",
+            "claude-sonnet-5-5"
+          ],
+          "retries": 0,
+          "turns": 520,
+          "tool_calls": 1041,
+          "tools_per_turn": 2.3,
+          "turn_classes": {
+            "read": {
+              "turns": 76,
+              "tool_calls": 317,
+              "tools_per_turn": 4.17,
+              "round_trip_s": 345.3
+            },
+            "edit": {
+              "turns": 87,
+              "tool_calls": 198,
+              "tools_per_turn": 2.28,
+              "round_trip_s": 988.7
+            },
+            "exec": {
+              "turns": 254,
+              "tool_calls": 457,
+              "tools_per_turn": 1.8,
+              "round_trip_s": 1515.8
+            },
+            "other": {
+              "turns": 35,
+              "tool_calls": 69,
+              "tools_per_turn": 1.97,
+              "round_trip_s": 238.2
+            }
+          },
+          "max_batch": 14,
+          "output_tokens": 365205,
+          "input_tokens": 1058,
+          "cache_read_tokens": 59789650,
+          "cache_creation_tokens": 2905631,
+          "cache_hit_ratio": 0.954,
+          "ctx_tokens_avg": 120570,
+          "ctx_tokens_max": 366079,
+          "ctx_threshold_crossed": false,
+          "turns_over_threshold": 0,
+          "flags": []
+        },
+        {
+          "step": "8",
+          "title": "Final report",
+          "duration_s": 161,
+          "model": "claude-opus-5-5",
+          "models_observed": [
+            "claude-opus-5-5",
+            "claude-fable-5-2"
+          ],
+          "model_reported": null,
+          "model_mismatch": false,
+          "model_check": null,
+          "models_dispatched": [
+            "claude-fable-5-2"
+          ],
+          "retries": 0,
+          "turns": 20,
+          "tool_calls": 34,
+          "tools_per_turn": 1.89,
+          "turn_classes": {
+            "read": {
+              "turns": 4,
+              "tool_calls": 4,
+              "tools_per_turn": 1.0,
+              "round_trip_s": 6.7
+            },
+            "edit": {
+              "turns": 3,
+              "tool_calls": 4,
+              "tools_per_turn": 1.33,
+              "round_trip_s": 48.3
+            },
+            "exec": {
+              "turns": 8,
+              "tool_calls": 23,
+              "tools_per_turn": 2.88,
+              "round_trip_s": 34.4
+            },
+            "other": {
+              "turns": 3,
+              "tool_calls": 3,
+              "tools_per_turn": 1.0,
+              "round_trip_s": 27.4
+            }
+          },
+          "max_batch": 11,
+          "output_tokens": 23349,
+          "input_tokens": 44,
+          "cache_read_tokens": 2673200,
+          "cache_creation_tokens": 115288,
+          "cache_hit_ratio": 0.959,
+          "ctx_tokens_avg": 139427,
+          "ctx_tokens_max": 176400,
+          "ctx_threshold_crossed": false,
+          "turns_over_threshold": 0,
+          "flags": []
+        }
+      ],
+      "totals": {
+        "wall_s": 2183,
+        "steps_sum_s": 2184,
+        "turns": 567,
+        "tool_calls": 1128,
+        "tools_per_turn": 2.27,
+        "turn_classes": {
+          "read": {
+            "turns": 84,
+            "tool_calls": 331,
+            "tools_per_turn": 3.94,
+            "round_trip_s": 363.7
+          },
+          "edit": {
+            "turns": 95,
+            "tool_calls": 211,
+            "tools_per_turn": 2.22,
+            "round_trip_s": 1081.5
+          },
+          "exec": {
+            "turns": 275,
+            "tool_calls": 506,
+            "tools_per_turn": 1.84,
+            "round_trip_s": 1600.3
+          },
+          "other": {
+            "turns": 42,
+            "tool_calls": 80,
+            "tools_per_turn": 1.9,
+            "round_trip_s": 384.6
+          }
+        },
+        "exec_round_trip_s": 1600.3,
+        "exec_wall_share": 0.733,
+        "exec_wall_share_reason": null,
+        "ci_wait_s": 210.4,
+        "framework_wall_s": 1973,
+        "max_batch": 14,
+        "output_tokens": 407579,
+        "input_tokens": 1158,
+        "cache_read_tokens": 64439156,
+        "cache_creation_tokens": 3179620,
+        "cache_hit_ratio": 0.953,
+        "ctx_tokens_avg": 119259,
+        "ctx_tokens_max": 366079,
+        "turns_over_threshold": 0,
+        "models_observed": [
+          "claude-opus-5-5",
+          "claude-sonnet-5-5",
+          "claude-fable-5-2"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    }
+  ],
+  "dispatches": [
+    {
+      "agent": "agent-a0072d98b0036ad27",
+      "role": "mayker-dev:reviewer",
+      "run": "deliver",
+      "window_s": 0.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 5,
+      "tool_calls": 25,
+      "tools_per_turn": 6.25,
+      "turn_classes": {
+        "read": {
+          "turns": 4,
+          "tool_calls": 25,
+          "tools_per_turn": 6.25,
+          "round_trip_s": 34.6
+        },
+        "edit": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "exec": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 13,
+      "output_tokens": 8755,
+      "input_tokens": 10,
+      "cache_read_tokens": 227315,
+      "cache_creation_tokens": 68534,
+      "cache_hit_ratio": 0.768,
+      "ctx_tokens_avg": 59172,
+      "ctx_tokens_max": 77910,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-opus-5-5",
+      "models_observed": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a0ebdfca45b5006d4",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 55.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 11,
+      "tool_calls": 24,
+      "tools_per_turn": 2.4,
+      "turn_classes": {
+        "read": {
+          "turns": 2,
+          "tool_calls": 7,
+          "tools_per_turn": 3.5,
+          "round_trip_s": 6.5
+        },
+        "edit": {
+          "turns": 3,
+          "tool_calls": 10,
+          "tools_per_turn": 3.33,
+          "round_trip_s": 20.5
+        },
+        "exec": {
+          "turns": 5,
+          "tool_calls": 7,
+          "tools_per_turn": 1.4,
+          "round_trip_s": 22.2
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 8,
+      "output_tokens": 7210,
+      "input_tokens": 22,
+      "cache_read_tokens": 632753,
+      "cache_creation_tokens": 73325,
+      "cache_hit_ratio": 0.896,
+      "ctx_tokens_avg": 64191,
+      "ctx_tokens_max": 73327,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a18034551c7487996",
+      "role": "mayker-dev:orchestrator",
+      "run": "deliver",
+      "window_s": 80.8,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "8"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 3,
+      "tool_calls": 16,
+      "tools_per_turn": 8.0,
+      "turn_classes": {
+        "read": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "edit": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "exec": {
+          "turns": 2,
+          "tool_calls": 16,
+          "tools_per_turn": 8.0,
+          "round_trip_s": 13.9
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 11,
+      "output_tokens": 10347,
+      "input_tokens": 6,
+      "cache_read_tokens": 86747,
+      "cache_creation_tokens": 69575,
+      "cache_hit_ratio": 0.555,
+      "ctx_tokens_avg": 52109,
+      "ctx_tokens_max": 69577,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-fable-5-2",
+      "models_observed": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "agent": "agent-a1e9a31a01ee7c188",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 0.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 5,
+      "tool_calls": 13,
+      "tools_per_turn": 3.25,
+      "turn_classes": {
+        "read": {
+          "turns": 2,
+          "tool_calls": 10,
+          "tools_per_turn": 5.0,
+          "round_trip_s": 7.2
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 2,
+          "tools_per_turn": 2.0,
+          "round_trip_s": 6.8
+        },
+        "exec": {
+          "turns": 1,
+          "tool_calls": 1,
+          "tools_per_turn": 1.0,
+          "round_trip_s": 3.8
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 7,
+      "output_tokens": 2723,
+      "input_tokens": 10,
+      "cache_read_tokens": 219998,
+      "cache_creation_tokens": 48271,
+      "cache_hit_ratio": 0.82,
+      "ctx_tokens_avg": 53656,
+      "ctx_tokens_max": 61673,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a280ab7de8c7a5858",
+      "role": "mayker-dev:reviewer",
+      "run": "deliver",
+      "window_s": 0.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 3,
+      "tool_calls": 21,
+      "tools_per_turn": 10.5,
+      "turn_classes": {
+        "read": {
+          "turns": 2,
+          "tool_calls": 21,
+          "tools_per_turn": 10.5,
+          "round_trip_s": 18.0
+        },
+        "edit": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "exec": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 14,
+      "output_tokens": 5896,
+      "input_tokens": 6,
+      "cache_read_tokens": 83389,
+      "cache_creation_tokens": 57054,
+      "cache_hit_ratio": 0.594,
+      "ctx_tokens_avg": 46816,
+      "ctx_tokens_max": 66430,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-opus-5-5",
+      "models_observed": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a2a37fd853d4b5af0",
+      "role": "mayker-dev:orchestrator",
+      "run": "deliver",
+      "window_s": 0.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 7,
+      "tool_calls": 19,
+      "tools_per_turn": 3.17,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 8,
+          "tools_per_turn": 8.0,
+          "round_trip_s": 6.0
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 2,
+          "tools_per_turn": 2.0,
+          "round_trip_s": 10.6
+        },
+        "exec": {
+          "turns": 4,
+          "tool_calls": 9,
+          "tools_per_turn": 2.25,
+          "round_trip_s": 21.7
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 8,
+      "output_tokens": 5779,
+      "input_tokens": 14,
+      "cache_read_tokens": 350154,
+      "cache_creation_tokens": 53296,
+      "cache_hit_ratio": 0.868,
+      "ctx_tokens_avg": 57638,
+      "ctx_tokens_max": 66240,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-fable-5-2",
+      "models_observed": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "agent": "agent-a2c8be9f07da42ad8",
+      "role": "mayker-dev:reviewer",
+      "run": "deliver",
+      "window_s": 0.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 3,
+      "tool_calls": 18,
+      "tools_per_turn": 9.0,
+      "turn_classes": {
+        "read": {
+          "turns": 2,
+          "tool_calls": 18,
+          "tools_per_turn": 9.0,
+          "round_trip_s": 15.2
+        },
+        "edit": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "exec": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 11,
+      "output_tokens": 4111,
+      "input_tokens": 6,
+      "cache_read_tokens": 71964,
+      "cache_creation_tokens": 57943,
+      "cache_hit_ratio": 0.554,
+      "ctx_tokens_avg": 43304,
+      "ctx_tokens_max": 57945,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-opus-5-5",
+      "models_observed": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a2cb744cab8d5d8db",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 33.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 5,
+      "tool_calls": 15,
+      "tools_per_turn": 3.75,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 5,
+          "tools_per_turn": 5.0,
+          "round_trip_s": 3.9
+        },
+        "edit": {
+          "turns": 2,
+          "tool_calls": 9,
+          "tools_per_turn": 4.5,
+          "round_trip_s": 19.4
+        },
+        "exec": {
+          "turns": 1,
+          "tool_calls": 1,
+          "tools_per_turn": 1.0,
+          "round_trip_s": 4.4
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 7,
+      "output_tokens": 4806,
+      "input_tokens": 10,
+      "cache_read_tokens": 204447,
+      "cache_creation_tokens": 60589,
+      "cache_hit_ratio": 0.771,
+      "ctx_tokens_avg": 53009,
+      "ctx_tokens_max": 60591,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a2efd8b71e9ca1f65",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 0.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 14,
+      "tool_calls": 25,
+      "tools_per_turn": 1.92,
+      "turn_classes": {
+        "read": {
+          "turns": 4,
+          "tool_calls": 10,
+          "tools_per_turn": 2.5,
+          "round_trip_s": 10.6
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 3,
+          "tools_per_turn": 3.0,
+          "round_trip_s": 11.9
+        },
+        "exec": {
+          "turns": 8,
+          "tool_calls": 12,
+          "tools_per_turn": 1.5,
+          "round_trip_s": 28.0
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 5,
+      "output_tokens": 6472,
+      "input_tokens": 30,
+      "cache_read_tokens": 861441,
+      "cache_creation_tokens": 61069,
+      "cache_hit_ratio": 0.934,
+      "ctx_tokens_avg": 65896,
+      "ctx_tokens_max": 74471,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a33d1368726b82b9f",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 52.3,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 14,
+      "tool_calls": 28,
+      "tools_per_turn": 2.15,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 4,
+          "tools_per_turn": 4.0,
+          "round_trip_s": 3.3
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 3,
+          "tools_per_turn": 3.0,
+          "round_trip_s": 8.0
+        },
+        "exec": {
+          "turns": 11,
+          "tool_calls": 21,
+          "tools_per_turn": 1.91,
+          "round_trip_s": 34.9
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 4,
+      "output_tokens": 6557,
+      "input_tokens": 28,
+      "cache_read_tokens": 903265,
+      "cache_creation_tokens": 64221,
+      "cache_hit_ratio": 0.934,
+      "ctx_tokens_avg": 69108,
+      "ctx_tokens_max": 77623,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a371b457e0b5dc0f9",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 0.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 11,
+      "tool_calls": 33,
+      "tools_per_turn": 3.3,
+      "turn_classes": {
+        "read": {
+          "turns": 2,
+          "tool_calls": 6,
+          "tools_per_turn": 3.0,
+          "round_trip_s": 5.4
+        },
+        "edit": {
+          "turns": 2,
+          "tool_calls": 11,
+          "tools_per_turn": 5.5,
+          "round_trip_s": 27.1
+        },
+        "exec": {
+          "turns": 6,
+          "tool_calls": 16,
+          "tools_per_turn": 2.67,
+          "round_trip_s": 28.7
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 11,
+      "output_tokens": 9993,
+      "input_tokens": 22,
+      "cache_read_tokens": 664520,
+      "cache_creation_tokens": 61948,
+      "cache_hit_ratio": 0.915,
+      "ctx_tokens_avg": 66045,
+      "ctx_tokens_max": 75350,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a376b2c7de3bab86b",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 34.3,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 7,
+      "tool_calls": 11,
+      "tools_per_turn": 1.83,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 2,
+          "tools_per_turn": 2.0,
+          "round_trip_s": 2.3
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 2,
+          "tools_per_turn": 2.0,
+          "round_trip_s": 14.1
+        },
+        "exec": {
+          "turns": 4,
+          "tool_calls": 7,
+          "tools_per_turn": 1.75,
+          "round_trip_s": 13.5
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 3,
+      "output_tokens": 4750,
+      "input_tokens": 14,
+      "cache_read_tokens": 321259,
+      "cache_creation_tokens": 45913,
+      "cache_hit_ratio": 0.875,
+      "ctx_tokens_avg": 52455,
+      "ctx_tokens_max": 59315,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a39ac9c28a298a628",
+      "role": "mayker-dev:orchestrator",
+      "run": "deliver",
+      "window_s": 0.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 5,
+      "tool_calls": 13,
+      "tools_per_turn": 3.25,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 8,
+          "tools_per_turn": 8.0,
+          "round_trip_s": 7.2
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 2,
+          "tools_per_turn": 2.0,
+          "round_trip_s": 13.8
+        },
+        "exec": {
+          "turns": 2,
+          "tool_calls": 3,
+          "tools_per_turn": 1.5,
+          "round_trip_s": 4.8
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 8,
+      "output_tokens": 4288,
+      "input_tokens": 10,
+      "cache_read_tokens": 205236,
+      "cache_creation_tokens": 58341,
+      "cache_hit_ratio": 0.779,
+      "ctx_tokens_avg": 52717,
+      "ctx_tokens_max": 58343,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-fable-5-2",
+      "models_observed": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "agent": "agent-a404481165b1230b6",
+      "role": "mayker-dev:orchestrator",
+      "run": "deliver",
+      "window_s": 86.1,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "3"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 11,
+      "tool_calls": 25,
+      "tools_per_turn": 2.5,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 4,
+          "tools_per_turn": 4.0,
+          "round_trip_s": 3.4
+        },
+        "edit": {
+          "turns": 4,
+          "tool_calls": 5,
+          "tools_per_turn": 1.25,
+          "round_trip_s": 32.2
+        },
+        "exec": {
+          "turns": 5,
+          "tool_calls": 16,
+          "tools_per_turn": 3.2,
+          "round_trip_s": 27.7
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 5,
+      "output_tokens": 9804,
+      "input_tokens": 22,
+      "cache_read_tokens": 782502,
+      "cache_creation_tokens": 93106,
+      "cache_hit_ratio": 0.894,
+      "ctx_tokens_avg": 79603,
+      "ctx_tokens_max": 93108,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-fable-5-2",
+      "models_observed": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "agent": "agent-a5a0f8b56b27446fd",
+      "role": "mayker-dev:orchestrator",
+      "run": "deliver",
+      "window_s": 30.3,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 5,
+      "tool_calls": 11,
+      "tools_per_turn": 2.75,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 6,
+          "tools_per_turn": 6.0,
+          "round_trip_s": 5.5
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 2,
+          "tools_per_turn": 2.0,
+          "round_trip_s": 12.6
+        },
+        "exec": {
+          "turns": 2,
+          "tool_calls": 3,
+          "tools_per_turn": 1.5,
+          "round_trip_s": 5.5
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 6,
+      "output_tokens": 3477,
+      "input_tokens": 10,
+      "cache_read_tokens": 206377,
+      "cache_creation_tokens": 42667,
+      "cache_hit_ratio": 0.829,
+      "ctx_tokens_avg": 49811,
+      "ctx_tokens_max": 55611,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-fable-5-2",
+      "models_observed": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "agent": "agent-a5a7254b4dc736b29",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 36.1,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 10,
+      "tool_calls": 15,
+      "tools_per_turn": 1.67,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 3,
+          "tools_per_turn": 3.0,
+          "round_trip_s": 3.1
+        },
+        "edit": {
+          "turns": 2,
+          "tool_calls": 5,
+          "tools_per_turn": 2.5,
+          "round_trip_s": 10.4
+        },
+        "exec": {
+          "turns": 6,
+          "tool_calls": 7,
+          "tools_per_turn": 1.17,
+          "round_trip_s": 17.1
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 4,
+      "output_tokens": 4116,
+      "input_tokens": 20,
+      "cache_read_tokens": 445967,
+      "cache_creation_tokens": 38821,
+      "cache_hit_ratio": 0.92,
+      "ctx_tokens_avg": 48481,
+      "ctx_tokens_max": 52223,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a61d5a63e2ae46d89",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 0.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 2,
+      "tool_calls": 1,
+      "tools_per_turn": 1.0,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 1,
+          "tools_per_turn": 1.0,
+          "round_trip_s": 1.8
+        },
+        "edit": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "exec": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 1,
+      "output_tokens": 382,
+      "input_tokens": 4,
+      "cache_read_tokens": 46825,
+      "cache_creation_tokens": 26586,
+      "cache_hit_ratio": 0.638,
+      "ctx_tokens_avg": 36708,
+      "ctx_tokens_max": 39988,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a63663f8b4c9c65bb",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 0.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 2,
+      "tool_calls": 1,
+      "tools_per_turn": 1.0,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 1,
+          "tools_per_turn": 1.0,
+          "round_trip_s": 2.8
+        },
+        "edit": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "exec": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 1,
+      "output_tokens": 534,
+      "input_tokens": 4,
+      "cache_read_tokens": 46830,
+      "cache_creation_tokens": 26598,
+      "cache_hit_ratio": 0.638,
+      "ctx_tokens_avg": 36716,
+      "ctx_tokens_max": 40000,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a65d6574c6a567acb",
+      "role": "mayker-dev:orchestrator",
+      "run": "deliver",
+      "window_s": 27.2,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 5,
+      "tool_calls": 9,
+      "tools_per_turn": 2.25,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 6,
+          "tools_per_turn": 6.0,
+          "round_trip_s": 5.3
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 1,
+          "tools_per_turn": 1.0,
+          "round_trip_s": 8.3
+        },
+        "exec": {
+          "turns": 2,
+          "tool_calls": 2,
+          "tools_per_turn": 1.0,
+          "round_trip_s": 3.6
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 6,
+      "output_tokens": 3325,
+      "input_tokens": 10,
+      "cache_read_tokens": 191746,
+      "cache_creation_tokens": 52838,
+      "cache_hit_ratio": 0.784,
+      "ctx_tokens_avg": 48919,
+      "ctx_tokens_max": 52840,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-fable-5-2",
+      "models_observed": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "agent": "agent-a68a86caf9ff3fd3a",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 32.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 7,
+      "tool_calls": 9,
+      "tools_per_turn": 1.5,
+      "turn_classes": {
+        "read": {
+          "turns": 2,
+          "tool_calls": 3,
+          "tools_per_turn": 1.5,
+          "round_trip_s": 5.1
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 2,
+          "tools_per_turn": 2.0,
+          "round_trip_s": 14.5
+        },
+        "exec": {
+          "turns": 3,
+          "tool_calls": 4,
+          "tools_per_turn": 1.33,
+          "round_trip_s": 8.0
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 2,
+      "output_tokens": 4669,
+      "input_tokens": 14,
+      "cache_read_tokens": 282630,
+      "cache_creation_tokens": 38466,
+      "cache_hit_ratio": 0.88,
+      "ctx_tokens_avg": 45873,
+      "ctx_tokens_max": 51868,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a73146a81f624e050",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 13.6,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 5,
+      "tool_calls": 6,
+      "tools_per_turn": 1.5,
+      "turn_classes": {
+        "read": {
+          "turns": 2,
+          "tool_calls": 3,
+          "tools_per_turn": 1.5,
+          "round_trip_s": 5.7
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 2,
+          "tools_per_turn": 2.0,
+          "round_trip_s": 3.3
+        },
+        "exec": {
+          "turns": 1,
+          "tool_calls": 1,
+          "tools_per_turn": 1.0,
+          "round_trip_s": 1.8
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 2,
+      "output_tokens": 1135,
+      "input_tokens": 10,
+      "cache_read_tokens": 178962,
+      "cache_creation_tokens": 33094,
+      "cache_hit_ratio": 0.844,
+      "ctx_tokens_avg": 42413,
+      "ctx_tokens_max": 46496,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a7823f0466f1669ee",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 44.7,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 10,
+      "tool_calls": 21,
+      "tools_per_turn": 2.33,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 4,
+          "tools_per_turn": 4.0,
+          "round_trip_s": 4.6
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 3,
+          "tools_per_turn": 3.0,
+          "round_trip_s": 8.4
+        },
+        "exec": {
+          "turns": 7,
+          "tool_calls": 14,
+          "tools_per_turn": 2.0,
+          "round_trip_s": 26.5
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 5,
+      "output_tokens": 5307,
+      "input_tokens": 22,
+      "cache_read_tokens": 571912,
+      "cache_creation_tokens": 58175,
+      "cache_hit_ratio": 0.908,
+      "ctx_tokens_avg": 63011,
+      "ctx_tokens_max": 71577,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a78a6acf8700794ab",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 20.3,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 6,
+      "tool_calls": 14,
+      "tools_per_turn": 2.8,
+      "turn_classes": {
+        "read": {
+          "turns": 2,
+          "tool_calls": 11,
+          "tools_per_turn": 5.5,
+          "round_trip_s": 7.9
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 1,
+          "tools_per_turn": 1.0,
+          "round_trip_s": 5.3
+        },
+        "exec": {
+          "turns": 2,
+          "tool_calls": 2,
+          "tools_per_turn": 1.0,
+          "round_trip_s": 4.4
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 7,
+      "output_tokens": 2690,
+      "input_tokens": 12,
+      "cache_read_tokens": 277617,
+      "cache_creation_tokens": 46398,
+      "cache_hit_ratio": 0.857,
+      "ctx_tokens_avg": 54004,
+      "ctx_tokens_max": 59800,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a836f8a97c0536fe6",
+      "role": "mayker-dev:planner",
+      "run": "deliver",
+      "window_s": 133.6,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 12,
+      "tool_calls": 38,
+      "tools_per_turn": 3.45,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 7,
+          "tools_per_turn": 7.0,
+          "round_trip_s": 6.4
+        },
+        "edit": {
+          "turns": 2,
+          "tool_calls": 3,
+          "tools_per_turn": 1.5,
+          "round_trip_s": 56.2
+        },
+        "exec": {
+          "turns": 8,
+          "tool_calls": 28,
+          "tools_per_turn": 3.5,
+          "round_trip_s": 59.1
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 8,
+      "output_tokens": 16410,
+      "input_tokens": 26,
+      "cache_read_tokens": 954050,
+      "cache_creation_tokens": 110375,
+      "cache_hit_ratio": 0.896,
+      "ctx_tokens_avg": 88704,
+      "ctx_tokens_max": 110377,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-opus-5-5",
+      "models_observed": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a8edfcd7f67e759ad",
+      "role": "mayker-dev:orchestrator",
+      "run": "deliver",
+      "window_s": 48.7,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 6,
+      "tool_calls": 16,
+      "tools_per_turn": 3.2,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 2,
+          "tools_per_turn": 2.0,
+          "round_trip_s": 3.3
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 2,
+          "tools_per_turn": 2.0,
+          "round_trip_s": 17.2
+        },
+        "exec": {
+          "turns": 3,
+          "tool_calls": 12,
+          "tools_per_turn": 4.0,
+          "round_trip_s": 18.5
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 8,
+      "output_tokens": 5701,
+      "input_tokens": 12,
+      "cache_read_tokens": 268170,
+      "cache_creation_tokens": 46226,
+      "cache_hit_ratio": 0.853,
+      "ctx_tokens_avg": 52401,
+      "ctx_tokens_max": 59170,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-fable-5-2",
+      "models_observed": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "agent": "agent-a93f88b8d9650e456",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 7.3,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 3,
+      "tool_calls": 3,
+      "tools_per_turn": 1.5,
+      "turn_classes": {
+        "read": {
+          "turns": 2,
+          "tool_calls": 3,
+          "tools_per_turn": 1.5,
+          "round_trip_s": 4.2
+        },
+        "edit": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "exec": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 2,
+      "output_tokens": 600,
+      "input_tokens": 6,
+      "cache_read_tokens": 86678,
+      "cache_creation_tokens": 34447,
+      "cache_hit_ratio": 0.716,
+      "ctx_tokens_avg": 40377,
+      "ctx_tokens_max": 47849,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a958f8ba7b9e88f42",
+      "role": "mayker-dev:planner",
+      "run": "deliver",
+      "window_s": 0.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 9,
+      "tool_calls": 24,
+      "tools_per_turn": 3.0,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 7,
+          "tools_per_turn": 7.0,
+          "round_trip_s": 6.1
+        },
+        "edit": {
+          "turns": 2,
+          "tool_calls": 3,
+          "tools_per_turn": 1.5,
+          "round_trip_s": 46.7
+        },
+        "exec": {
+          "turns": 4,
+          "tool_calls": 7,
+          "tools_per_turn": 1.75,
+          "round_trip_s": 26.3
+        },
+        "other": {
+          "turns": 1,
+          "tool_calls": 7,
+          "tools_per_turn": 7.0,
+          "round_trip_s": 5.1
+        }
+      },
+      "max_batch": 7,
+      "output_tokens": 11269,
+      "input_tokens": 20,
+      "cache_read_tokens": 626418,
+      "cache_creation_tokens": 97412,
+      "cache_hit_ratio": 0.865,
+      "ctx_tokens_avg": 80428,
+      "ctx_tokens_max": 97414,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-opus-5-5",
+      "models_observed": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "agent": "agent-a9ef43f809f250db7",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 0.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 13,
+      "tool_calls": 27,
+      "tools_per_turn": 2.25,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 6,
+          "tools_per_turn": 6.0,
+          "round_trip_s": 4.5
+        },
+        "edit": {
+          "turns": 3,
+          "tool_calls": 11,
+          "tools_per_turn": 3.67,
+          "round_trip_s": 19.6
+        },
+        "exec": {
+          "turns": 8,
+          "tool_calls": 10,
+          "tools_per_turn": 1.25,
+          "round_trip_s": 22.7
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 9,
+      "output_tokens": 6601,
+      "input_tokens": 26,
+      "cache_read_tokens": 663299,
+      "cache_creation_tokens": 46130,
+      "cache_hit_ratio": 0.935,
+      "ctx_tokens_avg": 54573,
+      "ctx_tokens_max": 59532,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-aa149c0586dfc99af",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 35.7,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 7,
+      "tool_calls": 10,
+      "tools_per_turn": 1.67,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 2,
+          "tools_per_turn": 2.0,
+          "round_trip_s": 3.4
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 2,
+          "tools_per_turn": 2.0,
+          "round_trip_s": 14.5
+        },
+        "exec": {
+          "turns": 4,
+          "tool_calls": 6,
+          "tools_per_turn": 1.5,
+          "round_trip_s": 13.8
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 2,
+      "output_tokens": 5131,
+      "input_tokens": 14,
+      "cache_read_tokens": 333082,
+      "cache_creation_tokens": 49176,
+      "cache_hit_ratio": 0.871,
+      "ctx_tokens_avg": 54610,
+      "ctx_tokens_max": 62578,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-aa56dd2a78dc8dc0b",
+      "role": "mayker-dev:reviewer",
+      "run": "deliver",
+      "window_s": 49.4,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 4,
+      "tool_calls": 15,
+      "tools_per_turn": 5.0,
+      "turn_classes": {
+        "read": {
+          "turns": 3,
+          "tool_calls": 15,
+          "tools_per_turn": 5.0,
+          "round_trip_s": 30.2
+        },
+        "edit": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "exec": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 7,
+      "output_tokens": 5749,
+      "input_tokens": 8,
+      "cache_read_tokens": 132735,
+      "cache_creation_tokens": 62484,
+      "cache_hit_ratio": 0.68,
+      "ctx_tokens_avg": 48807,
+      "ctx_tokens_max": 62486,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-opus-5-5",
+      "models_observed": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "agent": "agent-aa8c8a01b3fa0d5d9",
+      "role": "mayker-dev:reviewer",
+      "run": "deliver",
+      "window_s": 0.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 4,
+      "tool_calls": 19,
+      "tools_per_turn": 6.33,
+      "turn_classes": {
+        "read": {
+          "turns": 3,
+          "tool_calls": 19,
+          "tools_per_turn": 6.33,
+          "round_trip_s": 30.1
+        },
+        "edit": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "exec": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 10,
+      "output_tokens": 5798,
+      "input_tokens": 8,
+      "cache_read_tokens": 145419,
+      "cache_creation_tokens": 56701,
+      "cache_hit_ratio": 0.719,
+      "ctx_tokens_avg": 50532,
+      "ctx_tokens_max": 66077,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-opus-5-5",
+      "models_observed": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "agent": "agent-aab926a12e8531583",
+      "role": "mayker-dev:orchestrator",
+      "run": "deliver",
+      "window_s": 27.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 5,
+      "tool_calls": 10,
+      "tools_per_turn": 2.5,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 7,
+          "tools_per_turn": 7.0,
+          "round_trip_s": 5.9
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 1,
+          "tools_per_turn": 1.0,
+          "round_trip_s": 10.8
+        },
+        "exec": {
+          "turns": 2,
+          "tool_calls": 2,
+          "tools_per_turn": 1.0,
+          "round_trip_s": 3.7
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 7,
+      "output_tokens": 3204,
+      "input_tokens": 10,
+      "cache_read_tokens": 223553,
+      "cache_creation_tokens": 44129,
+      "cache_hit_ratio": 0.835,
+      "ctx_tokens_avg": 53538,
+      "ctx_tokens_max": 58626,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-fable-5-2",
+      "models_observed": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "agent": "agent-aba720b60d3840aa3",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 38.5,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 6,
+      "tool_calls": 22,
+      "tools_per_turn": 4.4,
+      "turn_classes": {
+        "read": {
+          "turns": 2,
+          "tool_calls": 10,
+          "tools_per_turn": 5.0,
+          "round_trip_s": 7.8
+        },
+        "edit": {
+          "turns": 2,
+          "tool_calls": 11,
+          "tools_per_turn": 5.5,
+          "round_trip_s": 23.6
+        },
+        "exec": {
+          "turns": 1,
+          "tool_calls": 1,
+          "tools_per_turn": 1.0,
+          "round_trip_s": 3.1
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 8,
+      "output_tokens": 6303,
+      "input_tokens": 12,
+      "cache_read_tokens": 304863,
+      "cache_creation_tokens": 57782,
+      "cache_hit_ratio": 0.841,
+      "ctx_tokens_avg": 60443,
+      "ctx_tokens_max": 71184,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-ac4340db631dd749d",
+      "role": "mayker-dev:orchestrator",
+      "run": "deliver",
+      "window_s": 65.1,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 11,
+      "tool_calls": 26,
+      "tools_per_turn": 2.6,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 4,
+          "tools_per_turn": 4.0,
+          "round_trip_s": 3.9
+        },
+        "edit": {
+          "turns": 3,
+          "tool_calls": 3,
+          "tools_per_turn": 1.0,
+          "round_trip_s": 21.7
+        },
+        "exec": {
+          "turns": 6,
+          "tool_calls": 19,
+          "tools_per_turn": 3.17,
+          "round_trip_s": 23.5
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 7,
+      "output_tokens": 7626,
+      "input_tokens": 22,
+      "cache_read_tokens": 978460,
+      "cache_creation_tokens": 101982,
+      "cache_hit_ratio": 0.906,
+      "ctx_tokens_avg": 98224,
+      "ctx_tokens_max": 116479,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-fable-5-2",
+      "models_observed": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "agent": "agent-ac6c385527e5d01e9",
+      "role": "mayker-dev:orchestrator",
+      "run": "deliver",
+      "window_s": 0.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 10,
+      "tool_calls": 24,
+      "tools_per_turn": 2.67,
+      "turn_classes": {
+        "read": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "edit": {
+          "turns": 3,
+          "tool_calls": 4,
+          "tools_per_turn": 1.33,
+          "round_trip_s": 23.4
+        },
+        "exec": {
+          "turns": 5,
+          "tool_calls": 15,
+          "tools_per_turn": 3.0,
+          "round_trip_s": 25.5
+        },
+        "other": {
+          "turns": 1,
+          "tool_calls": 5,
+          "tools_per_turn": 5.0,
+          "round_trip_s": 4.5
+        }
+      },
+      "max_batch": 6,
+      "output_tokens": 8555,
+      "input_tokens": 20,
+      "cache_read_tokens": 758554,
+      "cache_creation_tokens": 86800,
+      "cache_hit_ratio": 0.897,
+      "ctx_tokens_avg": 84537,
+      "ctx_tokens_max": 99744,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-fable-5-2",
+      "models_observed": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "agent": "agent-acdabbc6b11b10016",
+      "role": "mayker-dev:orchestrator",
+      "run": "deliver",
+      "window_s": 57.2,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 7,
+      "tool_calls": 20,
+      "tools_per_turn": 3.33,
+      "turn_classes": {
+        "read": {
+          "turns": 2,
+          "tool_calls": 11,
+          "tools_per_turn": 5.5,
+          "round_trip_s": 9.6
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 1,
+          "tools_per_turn": 1.0,
+          "round_trip_s": 16.4
+        },
+        "exec": {
+          "turns": 3,
+          "tool_calls": 8,
+          "tools_per_turn": 2.67,
+          "round_trip_s": 20.7
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 8,
+      "output_tokens": 6775,
+      "input_tokens": 14,
+      "cache_read_tokens": 378467,
+      "cache_creation_tokens": 58630,
+      "cache_hit_ratio": 0.866,
+      "ctx_tokens_avg": 62444,
+      "ctx_tokens_max": 71574,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-fable-5-2",
+      "models_observed": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "agent": "agent-acea4a80316b67e7b",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 0.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 12,
+      "tool_calls": 16,
+      "tools_per_turn": 1.45,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 4,
+          "tools_per_turn": 4.0,
+          "round_trip_s": 3.1
+        },
+        "edit": {
+          "turns": 3,
+          "tool_calls": 4,
+          "tools_per_turn": 1.33,
+          "round_trip_s": 13.5
+        },
+        "exec": {
+          "turns": 7,
+          "tool_calls": 8,
+          "tools_per_turn": 1.14,
+          "round_trip_s": 21.8
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 4,
+      "output_tokens": 5571,
+      "input_tokens": 24,
+      "cache_read_tokens": 574243,
+      "cache_creation_tokens": 43119,
+      "cache_hit_ratio": 0.93,
+      "ctx_tokens_avg": 51449,
+      "ctx_tokens_max": 56521,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-aceb1993d7a7a4c66",
+      "role": "mayker-dev:planner",
+      "run": "deliver",
+      "window_s": 0.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 10,
+      "tool_calls": 35,
+      "tools_per_turn": 3.89,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 7,
+          "tools_per_turn": 7.0,
+          "round_trip_s": 6.4
+        },
+        "edit": {
+          "turns": 2,
+          "tool_calls": 3,
+          "tools_per_turn": 1.5,
+          "round_trip_s": 97.9
+        },
+        "exec": {
+          "turns": 5,
+          "tool_calls": 14,
+          "tools_per_turn": 2.8,
+          "round_trip_s": 31.6
+        },
+        "other": {
+          "turns": 1,
+          "tool_calls": 11,
+          "tools_per_turn": 11.0,
+          "round_trip_s": 8.1
+        }
+      },
+      "max_batch": 11,
+      "output_tokens": 18930,
+      "input_tokens": 22,
+      "cache_read_tokens": 773611,
+      "cache_creation_tokens": 96898,
+      "cache_hit_ratio": 0.889,
+      "ctx_tokens_avg": 87053,
+      "ctx_tokens_max": 110591,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-opus-5-5",
+      "models_observed": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "agent": "agent-ad60daef5c769901d",
+      "role": "mayker-dev:orchestrator",
+      "run": "deliver",
+      "window_s": 32.6,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 5,
+      "tool_calls": 15,
+      "tools_per_turn": 3.75,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 7,
+          "tools_per_turn": 7.0,
+          "round_trip_s": 5.3
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 2,
+          "tools_per_turn": 2.0,
+          "round_trip_s": 10.9
+        },
+        "exec": {
+          "turns": 2,
+          "tool_calls": 6,
+          "tools_per_turn": 3.0,
+          "round_trip_s": 8.8
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 7,
+      "output_tokens": 3912,
+      "input_tokens": 10,
+      "cache_read_tokens": 199282,
+      "cache_creation_tokens": 60660,
+      "cache_hit_ratio": 0.767,
+      "ctx_tokens_avg": 51990,
+      "ctx_tokens_max": 60662,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-fable-5-2",
+      "models_observed": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "agent": "agent-ad8d1aa045a307731",
+      "role": "mayker-dev:planner",
+      "run": "deliver",
+      "window_s": 93.1,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 12,
+      "tool_calls": 31,
+      "tools_per_turn": 2.82,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 7,
+          "tools_per_turn": 7.0,
+          "round_trip_s": 6.5
+        },
+        "edit": {
+          "turns": 2,
+          "tool_calls": 3,
+          "tools_per_turn": 1.5,
+          "round_trip_s": 48.3
+        },
+        "exec": {
+          "turns": 8,
+          "tool_calls": 21,
+          "tools_per_turn": 2.62,
+          "round_trip_s": 28.5
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 7,
+      "output_tokens": 11431,
+      "input_tokens": 26,
+      "cache_read_tokens": 986853,
+      "cache_creation_tokens": 93551,
+      "cache_hit_ratio": 0.913,
+      "ctx_tokens_avg": 90036,
+      "ctx_tokens_max": 107244,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-opus-5-5",
+      "models_observed": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "agent": "agent-adab8fa133570dac5",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 26.1,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 6,
+      "tool_calls": 7,
+      "tools_per_turn": 1.4,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 1,
+          "tools_per_turn": 1.0,
+          "round_trip_s": 2.1
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 2,
+          "tools_per_turn": 2.0,
+          "round_trip_s": 10.7
+        },
+        "exec": {
+          "turns": 3,
+          "tool_calls": 4,
+          "tools_per_turn": 1.33,
+          "round_trip_s": 7.2
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 2,
+      "output_tokens": 3420,
+      "input_tokens": 12,
+      "cache_read_tokens": 230805,
+      "cache_creation_tokens": 36130,
+      "cache_hit_ratio": 0.865,
+      "ctx_tokens_avg": 44491,
+      "ctx_tokens_max": 49532,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-ae245dbe67e1d452a",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 0.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 7,
+      "tool_calls": 18,
+      "tools_per_turn": 3.0,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 4,
+          "tools_per_turn": 4.0,
+          "round_trip_s": 3.2
+        },
+        "edit": {
+          "turns": 2,
+          "tool_calls": 7,
+          "tools_per_turn": 3.5,
+          "round_trip_s": 24.4
+        },
+        "exec": {
+          "turns": 3,
+          "tool_calls": 7,
+          "tools_per_turn": 2.33,
+          "round_trip_s": 14.1
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 5,
+      "output_tokens": 7160,
+      "input_tokens": 14,
+      "cache_read_tokens": 364020,
+      "cache_creation_tokens": 55364,
+      "cache_hit_ratio": 0.868,
+      "ctx_tokens_avg": 59914,
+      "ctx_tokens_max": 68766,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-ae326ebb66d841403",
+      "role": "mayker-dev:orchestrator",
+      "run": "deliver",
+      "window_s": 42.3,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 5,
+      "tool_calls": 17,
+      "tools_per_turn": 4.25,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 7,
+          "tools_per_turn": 7.0,
+          "round_trip_s": 5.7
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 2,
+          "tools_per_turn": 2.0,
+          "round_trip_s": 17.4
+        },
+        "exec": {
+          "turns": 2,
+          "tool_calls": 8,
+          "tools_per_turn": 4.0,
+          "round_trip_s": 9.7
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 7,
+      "output_tokens": 4889,
+      "input_tokens": 10,
+      "cache_read_tokens": 213554,
+      "cache_creation_tokens": 48411,
+      "cache_hit_ratio": 0.815,
+      "ctx_tokens_avg": 52395,
+      "ctx_tokens_max": 61355,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-fable-5-2",
+      "models_observed": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "agent": "agent-aea9797ebdecc5e61",
+      "role": "mayker-dev:planner",
+      "run": "deliver",
+      "window_s": 127.1,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 11,
+      "tool_calls": 31,
+      "tools_per_turn": 3.1,
+      "turn_classes": {
+        "read": {
+          "turns": 2,
+          "tool_calls": 10,
+          "tools_per_turn": 5.0,
+          "round_trip_s": 8.4
+        },
+        "edit": {
+          "turns": 2,
+          "tool_calls": 3,
+          "tools_per_turn": 1.5,
+          "round_trip_s": 66.7
+        },
+        "exec": {
+          "turns": 5,
+          "tool_calls": 10,
+          "tools_per_turn": 2.0,
+          "round_trip_s": 33.8
+        },
+        "other": {
+          "turns": 1,
+          "tool_calls": 8,
+          "tools_per_turn": 8.0,
+          "round_trip_s": 5.6
+        }
+      },
+      "max_batch": 9,
+      "output_tokens": 15805,
+      "input_tokens": 24,
+      "cache_read_tokens": 914429,
+      "cache_creation_tokens": 97331,
+      "cache_hit_ratio": 0.904,
+      "ctx_tokens_avg": 91980,
+      "ctx_tokens_max": 111024,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-opus-5-5",
+      "models_observed": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "agent": "agent-af4a6cfedad1c9ac1",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 0.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 6,
+      "tool_calls": 11,
+      "tools_per_turn": 2.2,
+      "turn_classes": {
+        "read": {
+          "turns": 1,
+          "tool_calls": 1,
+          "tools_per_turn": 1.0,
+          "round_trip_s": 1.9
+        },
+        "edit": {
+          "turns": 1,
+          "tool_calls": 5,
+          "tools_per_turn": 5.0,
+          "round_trip_s": 19.0
+        },
+        "exec": {
+          "turns": 3,
+          "tool_calls": 5,
+          "tools_per_turn": 1.67,
+          "round_trip_s": 8.3
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 5,
+      "output_tokens": 5572,
+      "input_tokens": 12,
+      "cache_read_tokens": 232624,
+      "cache_creation_tokens": 37128,
+      "cache_hit_ratio": 0.862,
+      "ctx_tokens_avg": 44961,
+      "ctx_tokens_max": 50530,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "agent": "agent-afa71de8aee9642fe",
+      "role": "mayker-dev:builder",
+      "run": "deliver",
+      "window_s": 0.0,
+      "run_id": "deliver-20261208T091849Z",
+      "steps": [
+        "5"
+      ],
+      "turns_outside_steps": 0,
+      "turns": 3,
+      "tool_calls": 3,
+      "tools_per_turn": 1.5,
+      "turn_classes": {
+        "read": {
+          "turns": 2,
+          "tool_calls": 3,
+          "tools_per_turn": 1.5,
+          "round_trip_s": 3.8
+        },
+        "edit": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "exec": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "max_batch": 2,
+      "output_tokens": 684,
+      "input_tokens": 6,
+      "cache_read_tokens": 87016,
+      "cache_creation_tokens": 34647,
+      "cache_hit_ratio": 0.715,
+      "ctx_tokens_avg": 40556,
+      "ctx_tokens_max": 48049,
+      "ctx_threshold_crossed": false,
+      "turns_over_threshold": 0,
+      "model": "claude-sonnet-5-5",
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ]
+    }
+  ],
+  "dispatch_totals": {
+    "count": 46,
+    "count_by_role": {
+      "mayker-dev:builder": 23,
+      "mayker-dev:orchestrator": 13,
+      "mayker-dev:planner": 5,
+      "mayker-dev:reviewer": 5
+    },
+    "ctx_tokens_max_median": 62080,
+    "ctx_tokens_max_max": 116479,
+    "ctx_tokens_max_distribution": [
+      39988,
+      40000,
+      46496,
+      47849,
+      48049,
+      49532,
+      50530,
+      51868,
+      52223,
+      52840,
+      55611,
+      56521,
+      57945,
+      58343,
+      58626,
+      59170,
+      59315,
+      59532,
+      59800,
+      60591,
+      60662,
+      61355,
+      61673,
+      62486,
+      62578,
+      66077,
+      66240,
+      66430,
+      68766,
+      69577,
+      71184,
+      71574,
+      71577,
+      73327,
+      74471,
+      75350,
+      77623,
+      77910,
+      93108,
+      97414,
+      99744,
+      107244,
+      110377,
+      110591,
+      111024,
+      116479
+    ],
+    "over_threshold": 0
+  },
+  "dispatch_totals_by_run": [
+    {
+      "run": "deliver",
+      "run_id": "deliver-20261208T091849Z",
+      "count": 46,
+      "count_by_role": {
+        "mayker-dev:builder": 23,
+        "mayker-dev:orchestrator": 13,
+        "mayker-dev:planner": 5,
+        "mayker-dev:reviewer": 5
+      },
+      "ctx_tokens_max_median": 62080,
+      "ctx_tokens_max_max": 116479,
+      "ctx_tokens_max_distribution": [
+        39988,
+        40000,
+        46496,
+        47849,
+        48049,
+        49532,
+        50530,
+        51868,
+        52223,
+        52840,
+        55611,
+        56521,
+        57945,
+        58343,
+        58626,
+        59170,
+        59315,
+        59532,
+        59800,
+        60591,
+        60662,
+        61355,
+        61673,
+        62486,
+        62578,
+        66077,
+        66240,
+        66430,
+        68766,
+        69577,
+        71184,
+        71574,
+        71577,
+        73327,
+        74471,
+        75350,
+        77623,
+        77910,
+        93108,
+        97414,
+        99744,
+        107244,
+        110377,
+        110591,
+        111024,
+        116479
+      ],
+      "over_threshold": 0
+    }
+  ],
+  "totals": {
+    "runs": 1,
+    "wall_s": 2183,
+    "turns": 567,
+    "tool_calls": 1128,
+    "turn_classes": {
+      "read": {
+        "turns": 84,
+        "tool_calls": 331,
+        "tools_per_turn": 3.94,
+        "round_trip_s": 363.7
+      },
+      "edit": {
+        "turns": 95,
+        "tool_calls": 211,
+        "tools_per_turn": 2.22,
+        "round_trip_s": 1081.5
+      },
+      "exec": {
+        "turns": 275,
+        "tool_calls": 506,
+        "tools_per_turn": 1.84,
+        "round_trip_s": 1600.3
+      },
+      "other": {
+        "turns": 42,
+        "tool_calls": 80,
+        "tools_per_turn": 1.9,
+        "round_trip_s": 384.6
+      }
+    },
+    "exec_round_trip_s": 1600.3,
+    "exec_wall_share": 0.733,
+    "exec_wall_share_reason": null,
+    "ci_wait_s": 210.4,
+    "framework_wall_s": 1973,
+    "output_tokens": 407579,
+    "input_tokens": 1158,
+    "cache_read_tokens": 64439156,
+    "cache_creation_tokens": 3179620,
+    "cache_hit_ratio": 0.953,
+    "ctx_tokens_max": 366079,
+    "turns_over_threshold": 0,
+    "turns_outside_steps": 0,
+    "outside_steps": {
+      "turns": 0,
+      "tool_calls": 0,
+      "turn_classes": {
+        "read": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "edit": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "exec": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      },
+      "ctx_tokens_max": null
+    },
+    "turns_outside_runs": 2,
+    "outside_runs": {
+      "turns": 2,
+      "tool_calls": 3,
+      "turn_classes": {
+        "read": {
+          "turns": 2,
+          "tool_calls": 3,
+          "tools_per_turn": 1.5,
+          "round_trip_s": 4.0
+        },
+        "edit": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "exec": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        },
+        "other": {
+          "turns": 0,
+          "tool_calls": 0,
+          "tools_per_turn": null,
+          "round_trip_s": 0.0
+        }
+      }
+    }
+  },
+  "dispatch_attribution": {
+    "owner": "run",
+    "rule": "run-unit",
+    "subagent_transcripts": 46
+  }
+}
