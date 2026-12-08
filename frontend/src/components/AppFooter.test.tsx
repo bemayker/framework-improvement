@@ -10,6 +10,11 @@ vi.mock("../api/version", () => ({
 
 const getBackendVersionMock = vi.mocked(getBackendVersion);
 
+// Placeholders that must never leak into the footer text.
+const LEAKED_PLACEHOLDERS = /\(|undefined|null/;
+
+const footerText = () => screen.getByTestId("app-footer").textContent;
+
 describe("AppFooter", () => {
   beforeEach(() => {
     getBackendVersionMock.mockReset();
@@ -53,9 +58,8 @@ describe("AppFooter", () => {
 
     render(<AppFooter />);
 
-    const text = screen.getByTestId("app-footer").textContent;
-    expect(text).toBe("Task Notes");
-    expect(text).not.toMatch(/\(|undefined|null/);
+    expect(footerText()).toBe("Task Notes");
+    expect(footerText()).not.toMatch(LEAKED_PLACEHOLDERS);
   });
 
   it("shows no commit and no undefined when the version request fails", async () => {
@@ -64,13 +68,9 @@ describe("AppFooter", () => {
     render(<AppFooter />);
 
     await waitFor(() =>
-      expect(screen.getByTestId("app-footer").textContent).toBe(
-        "Task Notes · version unavailable",
-      ),
+      expect(footerText()).toBe("Task Notes · version unavailable"),
     );
-    expect(screen.getByTestId("app-footer").textContent).not.toMatch(
-      /\(|undefined|null/,
-    );
+    expect(footerText()).not.toMatch(LEAKED_PLACEHOLDERS);
   });
 
   it("shows the version alone when the backend reports no usable commit", async () => {
@@ -78,10 +78,8 @@ describe("AppFooter", () => {
 
     render(<AppFooter />);
 
-    await waitFor(() =>
-      expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes v0.1.0"),
-    );
-    expect(screen.getByTestId("app-footer").textContent).not.toMatch(/\(|undefined|null/);
+    await waitFor(() => expect(footerText()).toBe("Task Notes v0.1.0"));
+    expect(footerText()).not.toMatch(LEAKED_PLACEHOLDERS);
   });
 
   it("shows the backend version even when it differs from the frontend package version", async () => {
