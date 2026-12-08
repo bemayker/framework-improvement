@@ -41,7 +41,7 @@
 | # | Step | Expected Result | Pass/Fail |
 |---|------|------------------|-----------|
 | 4.1 | Run `npm --prefix frontend exec --no -- vitest run src/components/AppFooter.test.tsx src/api/version.test.ts` | The run passes: its summary line reports no failed or errored test, and the command exits 0 | [ ] Pass [ ] Fail |
-| 4.2 | Open `frontend/src/components/AppFooter.test.tsx` | It contains a test named `renders the version reported by the backend` (version present) and one named `renders only the app name when the version request fails` (version absent), and no import of `package.json` | [ ] Pass [ ] Fail |
+| 4.2 | Open `frontend/src/components/AppFooter.test.tsx` | It contains a test named `renders the version reported by the backend` (version present) and one named `renders only the app name when the version request fails` (version absent). `frontend/src/components/AppFooter.tsx` contains no import of `package.json` (the test file may import it, to compare against the backend's version) | [ ] Pass [ ] Fail |
 
 ## Summary
 

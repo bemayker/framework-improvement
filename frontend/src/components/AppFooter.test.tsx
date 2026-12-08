@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import AppFooter from "./AppFooter";
 import { getBackendVersion } from "../api/version";
 import { version as frontendPackageVersion } from "../../package.json";
@@ -55,7 +55,9 @@ describe("AppFooter", () => {
 
     render(<AppFooter />);
 
-    await waitFor(() => expect(getBackendVersionMock).toHaveBeenCalledTimes(1));
+    // Let the rejection reach the component's catch before inspecting the footer.
+    await act(async () => {});
+    expect(getBackendVersionMock).toHaveBeenCalledTimes(1);
     const footer = screen.getByTestId("app-footer");
     expect(footer.textContent).toBe("Task Notes");
     expect(footer).not.toHaveTextContent(/undefined|null|unknown/);
