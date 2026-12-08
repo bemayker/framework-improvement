@@ -112,10 +112,19 @@ describe("NoteForm", () => {
 
     await waitFor(() => expect(screen.getByTestId("note-input")).toHaveValue(""));
     await waitFor(() => expect(screen.getByTestId("note-submit")).toBeEnabled());
+
+    // A second save must go through, not just look enabled: the in-flight guard
+    // is a ref, so a ref left set would drop this submit silently.
+    typeNote("Walk dog");
+    submitForm();
+
+    await waitFor(() => expect(createNoteMock).toHaveBeenCalledTimes(2));
   });
 
   it("re-enables the save button after the save fails so the user can retry", async () => {
-    createNoteMock.mockRejectedValue(new Error("Saving the note failed: 500"));
+    createNoteMock
+      .mockRejectedValueOnce(new Error("Saving the note failed: 500"))
+      .mockResolvedValueOnce({ id: 11, text: "Buy milk" });
     render(<NoteForm onCreated={vi.fn()} />);
 
     typeNote("Buy milk");
@@ -124,6 +133,10 @@ describe("NoteForm", () => {
     expect(await screen.findByTestId("note-form-error")).toBeInTheDocument();
     expect(screen.getByTestId("note-input")).toHaveValue("Buy milk");
     await waitFor(() => expect(screen.getByTestId("note-submit")).toBeEnabled());
+
+    submitForm();
+
+    await waitFor(() => expect(createNoteMock).toHaveBeenCalledTimes(2));
   });
 
   it("clears a previous validation message once a valid note is saved", async () => {
