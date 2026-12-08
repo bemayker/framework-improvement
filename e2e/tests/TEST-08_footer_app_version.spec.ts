@@ -16,7 +16,8 @@ test.describe("TEST-08 footer app version", () => {
 
     await page.goto("/");
 
-    await expect(page.getByTestId("app-footer")).toHaveText(`Task Notes v${backendVersion}`);
+    // The version span, not the whole footer: TEST-10 appends the build commit after it.
+    await expect(page.getByTestId("app-footer-version")).toHaveText(`v${backendVersion}`);
   });
 
   test("shows only the app name when /api/version is unreachable", async ({ page }) => {

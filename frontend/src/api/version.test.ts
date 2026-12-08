@@ -25,10 +25,32 @@ describe("version API client", () => {
   });
 
   it("returns the version the backend sent, from the default base URL", async () => {
-    fetchMock.mockResolvedValue(okResponse({ version: "0.1.0" }));
+    fetchMock.mockResolvedValue(okResponse({ version: "0.1.0", commit: "577e259711e6" }));
 
-    await expect(getBackendVersion()).resolves.toBe("0.1.0");
+    await expect(getBackendVersion()).resolves.toMatchObject({ version: "0.1.0" });
     expect(fetchMock).toHaveBeenCalledWith(DEFAULT_VERSION_URL);
+  });
+
+  it("returns the commit the backend sent alongside the version", async () => {
+    fetchMock.mockResolvedValue(okResponse({ version: "0.1.0", commit: "577e259711e6" }));
+
+    await expect(getBackendVersion()).resolves.toEqual({
+      version: "0.1.0",
+      commit: "577e259711e6",
+    });
+  });
+
+  it("returns a null commit when the response carries no commit string", async () => {
+    for (const body of [
+      { version: "0.1.0" },
+      { version: "0.1.0", commit: 42 },
+      { version: "0.1.0", commit: "  " },
+      { version: "0.1.0", commit: null },
+    ]) {
+      fetchMock.mockResolvedValue(okResponse(body));
+
+      await expect(getBackendVersion()).resolves.toEqual({ version: "0.1.0", commit: null });
+    }
   });
 
   it("throws when the backend answers with a non-OK status", async () => {

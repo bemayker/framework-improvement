@@ -13,7 +13,25 @@ const getBackendVersionMock = vi.mocked(getBackendVersion);
 describe("AppFooter", () => {
   beforeEach(() => {
     getBackendVersionMock.mockReset();
-    getBackendVersionMock.mockResolvedValue("9.8.7");
+    getBackendVersionMock.mockResolvedValue({ version: "9.8.7", commit: "abcdef1234567890" });
+  });
+
+  it("renders the first 7 characters of the build commit next to the version", async () => {
+    render(<AppFooter />);
+
+    expect(await screen.findByTestId("app-footer-commit")).toHaveTextContent("(abcdef1)");
+    expect(screen.getByTestId("app-footer-commit")).not.toHaveTextContent("abcdef12");
+    expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes v9.8.7 (abcdef1)");
+  });
+
+  it("renders the version alone when the response carries no commit", async () => {
+    getBackendVersionMock.mockResolvedValue({ version: "9.8.7", commit: null });
+
+    render(<AppFooter />);
+
+    await screen.findByTestId("app-footer-version");
+    expect(screen.queryByTestId("app-footer-commit")).not.toBeInTheDocument();
+    expect(screen.getByTestId("app-footer").textContent).toBe("Task Notes v9.8.7");
   });
 
   it("renders the application name", async () => {
@@ -40,7 +58,7 @@ describe("AppFooter", () => {
     expect(footer).not.toHaveTextContent(`v${frontendPackageVersion}`);
   });
 
-  it("renders only the app name while the version request is pending", () => {
+  it("renders no commit while the version request is pending", () => {
     getBackendVersionMock.mockReturnValue(new Promise(() => {}));
 
     render(<AppFooter />);
@@ -48,9 +66,10 @@ describe("AppFooter", () => {
     const footer = screen.getByTestId("app-footer");
     expect(footer.textContent).toBe("Task Notes");
     expect(screen.queryByTestId("app-footer-version")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("app-footer-commit")).not.toBeInTheDocument();
   });
 
-  it("renders only the app name when the version request fails", async () => {
+  it("renders no commit when the version request fails", async () => {
     getBackendVersionMock.mockRejectedValue(new Error("Loading the version failed: 500"));
 
     render(<AppFooter />);
@@ -62,6 +81,7 @@ describe("AppFooter", () => {
     expect(footer.textContent).toBe("Task Notes");
     expect(footer).not.toHaveTextContent(/undefined|null|unknown/);
     expect(screen.queryByTestId("app-footer-version")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("app-footer-commit")).not.toBeInTheDocument();
   });
 
   it("is exposed as the contentinfo landmark and carries the app-footer test id", async () => {

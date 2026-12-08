@@ -3,12 +3,19 @@ import { API_BASE_URL } from "./baseUrl";
 
 export type VersionResponse = {
   version: string;
+  commit: string;
+};
+
+/** The version plus the build commit; the commit is null when the backend sent no usable one. */
+export type BackendVersion = {
+  version: string;
+  commit: string | null;
 };
 
 const VERSION_URL = `${API_BASE_URL}/api/version`;
 
-/** Fetches the version the running backend reports. Rejects when it cannot be resolved. */
-export async function getBackendVersion(): Promise<string> {
+/** Fetches the version and commit the running backend reports. Rejects when the version cannot be resolved. */
+export async function getBackendVersion(): Promise<BackendVersion> {
   const response = await fetch(VERSION_URL);
 
   if (!response.ok) {
@@ -23,5 +30,8 @@ export async function getBackendVersion(): Promise<string> {
     throw new Error("Unexpected version response");
   }
 
-  return body.version;
+  // A missing commit (a backend older than the commit field) must not cost the footer its version.
+  const hasCommit = typeof body.commit === "string" && body.commit.trim() !== "";
+
+  return { version: body.version, commit: hasCommit ? (body.commit as string) : null };
 }
